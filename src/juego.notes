@@ -337,7 +337,7 @@ C 0x40a5 si: adelante, a 0x40A9: el mando
 C 0x40a7 espera a que suelten STOP, lo pulsen y lo suelten
 C 0x40a9 el mando
 C 0x40ac ESC?
-C 0x40ae si: la vuelta principal
+C 0x40ae no: la vuelta principal
 C 0x40b0 el record, en BCD
 C 0x40b3 los puntos, en BCD
 C 0x40b6 cuantos bytes: 4
@@ -360,7 +360,7 @@ C 0x40df no: atras, a 0x40DC: y a que la suelte
 C 0x40e1 la vuelta principal
 C 0x40e4 la ficha de la nave
 C 0x40e8 nave y base unidas?
-C 0x40ec no: adelante, a 0x40FD: sin acarreo si la nave toca a un enemigo
+C 0x40ec si: adelante, a 0x40FD: sin acarreo si la nave toca a un enemigo
 C 0x40ee la sala donde esta la base
 C 0x40f1 la sala donde esta la base, a C
 C 0x40f2 la sala
@@ -376,7 +376,7 @@ C 0x4109 en la demostracion, el mando sale de una grabacion
 C 0x410c cada cuatro vueltas, la nave baja como si se pulsara abajo
 C 0x410f el mando
 C 0x4112 derecha?
-C 0x4114 si: adelante, a 0x4126: el mando
+C 0x4114 no: adelante, a 0x4126: el mando
 C 0x4116 un paso a la derecha
 C 0x4119 NZ si algo corta el paso por la derecha
 C 0x411c si: adelante, a 0x4126: el mando
@@ -385,7 +385,7 @@ C 0x4120 no: una vida menos
 C 0x4123 la nave y la base se quedan en su columna
 C 0x4126 el mando
 C 0x4129 izquierda?
-C 0x412b si: adelante, a 0x413D: el mando
+C 0x412b no: adelante, a 0x413D: el mando
 C 0x412d un paso a la izquierda
 C 0x4130 NZ si algo corta el paso por la izquierda
 C 0x4133 si: adelante, a 0x413D: el mando
@@ -394,7 +394,7 @@ C 0x4137 no: una vida menos
 C 0x413a la nave y la base se quedan en su columna
 C 0x413d el mando
 C 0x4140 abajo?
-C 0x4142 si: adelante, a 0x4159: el mando
+C 0x4142 no: adelante, a 0x4159: el mando
 C 0x4144 baja
 C 0x4147 entra en la sala de abajo, y un nivel menos
 C 0x414a si: adelante, a 0x4159: el mando
@@ -405,7 +405,7 @@ C 0x4153 no: una vida menos
 C 0x4156 la nave y la base se quedan en su linea
 C 0x4159 el mando
 C 0x415c arriba?
-C 0x415e si: adelante, a 0x4175: el mando
+C 0x415e no: adelante, a 0x4175: el mando
 C 0x4160 sube
 C 0x4163 entra en la sala de arriba, y un nivel mas
 C 0x4166 si: adelante, a 0x4175: el mando
@@ -438,7 +438,7 @@ C 0x41a1 columna
 C 0x41a4 columna + 1
 C 0x41a6 guarda columna nueva
 C 0x41a9 nave y base unidas?
-C 0x41ad no: adelante, a 0x41C1: columna de la base
+C 0x41ad si: adelante, a 0x41C1: columna de la base
 C 0x41af NZ si la base corta el paso por la derecha
 C 0x41b2 si: adelante, a 0x41BC: si la nave esta justo encima de la base
 C 0x41b4 columna
@@ -470,7 +470,7 @@ C 0x41f3 columna
 C 0x41f6 columna + 0xFF
 C 0x41f8 guarda columna nueva
 C 0x41fb nave y base unidas?
-C 0x41ff no: adelante, a 0x4213: columna de la base
+C 0x41ff si: adelante, a 0x4213: columna de la base
 C 0x4201 NZ si la base corta el paso por la izquierda
 C 0x4204 si: adelante, a 0x420E: si la nave esta justo encima de la base
 C 0x4206 columna
@@ -502,7 +502,7 @@ C 0x4246 linea
 C 0x4249 linea + 0xFE
 C 0x424b guarda linea nueva
 C 0x424e nave y base unidas?
-C 0x4252 si: adelante, a 0x4267: la ficha de la nave
+C 0x4252 no: adelante, a 0x4267: la ficha de la nave
 C 0x4254 NZ si la base esta sobre la trampilla de la sala
 C 0x4257 no: adelante, a 0x4261: linea
 C 0x4259 el sonido de separarse
@@ -981,7 +981,7 @@ C 0x466f cambia al otro juego de registros: 12 vueltas
 C 0x4670 12 vueltas
 C 0x4672 33: para sumarlo
 C 0x4675 viva?
-C 0x4679 si: adelante, a 0x467F: pinta las doce fichas
+C 0x4679 no: adelante, a 0x467F: pinta las doce fichas
 C 0x467b pone la marca: para borrar
 C 0x467f IX, 33 mas: a lo que sigue
 C 0x4681 repite desde 0x4675, 12 vueltas: viva
@@ -1029,7 +1029,7 @@ C 0x46f3 A a cero, para vueltas hasta gastar fuerza
 C 0x46f4 guarda vueltas hasta gastar fuerza
 C 0x46f7 la ficha de la nave
 C 0x46fb nave y base unidas?
-C 0x46ff si: adelante, a 0x4702: la fuerza, en BCD
+C 0x46ff no: adelante, a 0x4702: la fuerza, en BCD
 C 0x4701 fin de gasta_fuerza
 C 0x4702 lo que se suma, en BCD: 0x9996
 C 0x4705 la fuerza, en BCD
@@ -1191,7 +1191,7 @@ C 0x488a 12 vueltas
 C 0x488c 33 bytes por ficha
 C 0x488f la ficha de la nave
 C 0x4893 viva?
-C 0x4897 si: adelante, a 0x48A0: A = 1: no hay trampilla
+C 0x4897 no: adelante, a 0x48A0: A = 1: no hay trampilla
 C 0x4899 tipo
 C 0x489c tipo: montacargas o trampilla?
 C 0x489e si: adelante, a 0x48A7
@@ -1877,7 +1877,7 @@ C 0x5826 busca la sala en la lista
 C 0x5828 no: adelante, a 0x583F: la ficha de la nave
 C 0x582a la ficha de la nave
 C 0x582e nave y base unidas?
-C 0x5832 si: adelante, a 0x583F: la ficha de la nave
+C 0x5832 no: adelante, a 0x583F: la ficha de la nave
 C 0x5834 columna nueva
 C 0x5837 columna nueva: 0x2A?
 C 0x5839 si: adelante, a 0x583F: la ficha de la nave
@@ -1887,7 +1887,7 @@ C 0x583e fin de hay_pared_derecha
 C 0x583f la ficha de la nave
 C 0x5843 columna nueva
 C 0x5846 nave y base unidas?
-C 0x584a si: adelante, a 0x584E: ancho, en columnas dobles
+C 0x584a no: adelante, a 0x584E: ancho, en columnas dobles
 C 0x584c columna nueva + 2
 C 0x584e ancho, en columnas dobles
 C 0x5851 ancho, en columnas dobles
@@ -1927,7 +1927,7 @@ C 0x588e busca la sala en la lista
 C 0x5890 no: adelante, a 0x58A7: columna nueva
 C 0x5892 la ficha de la nave
 C 0x5896 nave y base unidas?
-C 0x589a si: adelante, a 0x58A7: columna nueva
+C 0x589a no: adelante, a 0x58A7: columna nueva
 C 0x589c columna nueva
 C 0x589f columna nueva: 0x10?
 C 0x58a1 no: adelante, a 0x58A7: columna nueva
@@ -1936,7 +1936,7 @@ C 0x58a5 sin acarreo; Z si A es cero
 C 0x58a6 fin de hay_pared_izquierda
 C 0x58a7 columna nueva
 C 0x58aa nave y base unidas?
-C 0x58ae si: adelante, a 0x58B2: dato de paso 1
+C 0x58ae no: adelante, a 0x58B2: dato de paso 1
 C 0x58b0 columna nueva - 1
 C 0x58b2 columna nueva, a L
 C 0x58b3 guarda dato de paso 1
@@ -1966,7 +1966,7 @@ C 0x58dc sin acarreo; Z si A es cero
 C 0x58dd fin de hay_pared_izquierda
 C 0x58de la ficha de la nave
 C 0x58e2 nave y base unidas?
-C 0x58e6 si: adelante, a 0x58EA: columna nueva
+C 0x58e6 no: adelante, a 0x58EA: columna nueva
 C 0x58e8 A a cero y Z
 C 0x58e9 sale con A a cero y Z de hay_techo
 C 0x58ea columna nueva
@@ -1989,7 +1989,7 @@ C 0x5905 sin acarreo; Z si A es cero
 C 0x5906 fin de hay_techo
 C 0x5907 la ficha de la nave
 C 0x590b nave y base unidas?
-C 0x590f si: adelante, a 0x5913: columna nueva
+C 0x590f no: adelante, a 0x5913: columna nueva
 C 0x5911 A a cero y Z
 C 0x5912 sale con A a cero y Z de hay_suelo
 C 0x5913 columna nueva
@@ -2160,7 +2160,7 @@ C 0x5a4b la ficha de la base
 C 0x5a4f 33 bytes por ficha
 C 0x5a52 12 vueltas
 C 0x5a54 viva?
-C 0x5a58 si: adelante, a 0x5A67
+C 0x5a58 no: adelante, a 0x5A67
 C 0x5a5a guarda IX mientras llama a punta_dentro
 C 0x5a5c guarda DE mientras llama a punta_dentro
 C 0x5a5d guarda BC mientras llama a punta_dentro
@@ -2286,7 +2286,7 @@ C 0x5b61 las fichas de los enemigos
 C 0x5b65 10 vueltas
 C 0x5b67 33 bytes por ficha
 C 0x5b6a viva?
-C 0x5b6e si: adelante, a 0x5B8F
+C 0x5b6e no: adelante, a 0x5B8F
 C 0x5b70 tipo
 C 0x5b73 tipo: reventando?
 C 0x5b75 si: adelante, a 0x5B8F
@@ -2339,7 +2339,7 @@ C 0x5bd4 sin acarreo, para restar bien
 C 0x5bd5 HL - DE
 C 0x5bd7 si: adelante, a 0x5BE4
 C 0x5bd9 viva?
-C 0x5bdd si: adelante, a 0x5BE4
+C 0x5bdd no: adelante, a 0x5BE4
 C 0x5bdf sin acarreo si se cortan los rectangulos de IX e IY
 C 0x5be2 no: adelante, a 0x5BF2: tipo
 C 0x5be4 33: para sumarlo
@@ -2382,7 +2382,7 @@ C 0xb435 IX + DE
 C 0xb437 IX + DE
 C 0xb439 IX + DE
 C 0xb43b viva?
-C 0xb43f no: adelante, a 0xB450
+C 0xb43f si: adelante, a 0xB450
 C 0xb441 BC otra vez, como en 0xB41F
 C 0xb442 DE otra vez, como en 0xB41E
 C 0xb443 HL otra vez, como en 0xB41D
@@ -2512,7 +2512,7 @@ C 0xb563 mira el bit 6: marcas
 C 0xb567 si: adelante, a 0xB573: tipo
 C 0xb569 la ficha de la nave
 C 0xb56c unida a la base?
-C 0xb56e si: adelante, a 0xB57C: las rutinas propias de la sala
+C 0xb56e no: adelante, a 0xB57C: las rutinas propias de la sala
 C 0xb570 marca como suelo las cinco losetas de la trampilla
 C 0xb573 tipo
 C 0xb576 IX, una ficha libre para el tipo A
@@ -2574,7 +2574,7 @@ C 0xb5f7 fin de ficha_de_sala
 C 0xb5f8 la ficha de la nave
 C 0xb5fc columna
 C 0xb5ff nave y base unidas?
-C 0xb603 no: adelante, a 0xB607: la ficha de la sala
+C 0xb603 si: adelante, a 0xB607: la ficha de la sala
 C 0xb605 columna - 2
 C 0xb607 columna: 0x36?
 C 0xb609 sale de sale_por_la_derecha si es menor
@@ -2591,7 +2591,7 @@ C 0xb624 la ficha de la nave
 C 0xb628 2, para columna nueva
 C 0xb62a guarda columna nueva
 C 0xb62d nave y base unidas?
-C 0xb631 si: adelante, a 0xB63D: quita la marca: la base esta en esta sala
+C 0xb631 no: adelante, a 0xB63D: quita la marca: la base esta en esta sala
 C 0xb633 1, para columna nueva de la base
 C 0xb635 guarda columna nueva de la base
 C 0xb638 guarda la sala y el sitio de la base
@@ -2622,7 +2622,7 @@ C 0xb679 guarda columna nueva
 C 0xb67c 0x34, para columna nueva + 1
 C 0xb67d guarda columna
 C 0xb680 nave y base unidas?
-C 0xb684 si: atras, a 0xB63D: quita la marca: la base esta en esta sala
+C 0xb684 no: atras, a 0xB63D: quita la marca: la base esta en esta sala
 C 0xb686 0x33, para columna nueva de la base
 C 0xb688 guarda columna nueva de la base
 C 0xb68b 0x33, para columna nueva de la base + 1
@@ -2695,7 +2695,7 @@ C 0xb71d 33 bytes por ficha
 C 0xb720 la ficha de la nave
 C 0xb724 tipo
 C 0xb727 viva?
-C 0xb72b si: adelante, a 0xB732
+C 0xb72b no: adelante, a 0xB732
 C 0xb72d tipo nuevo
 C 0xb730 si: adelante, a 0xB73C
 C 0xb732 IX + DE
@@ -2747,7 +2747,7 @@ C 0xb789 las fichas de los enemigos
 C 0xb78d 33 bytes por ficha; se repite mas abajo
 C 0xb790 10 vueltas
 C 0xb792 viva?
-C 0xb796 si: adelante, a 0xB7A1
+C 0xb796 no: adelante, a 0xB7A1
 C 0xb798 guarda IX mientras llama a mueve_enemigo
 C 0xb79a guarda BC mientras llama a mueve_enemigo
 C 0xb79b anima al enemigo y llama a la rutina de su guion
@@ -2975,7 +2975,7 @@ C 0xb98f la ficha de la nave
 C 0xb993 33 bytes por ficha
 C 0xb996 12 vueltas
 C 0xb998 viva?
-C 0xb99c si: adelante, a 0xB9A8
+C 0xb99c no: adelante, a 0xB9A8
 C 0xb99e tipo nuevo
 C 0xb9a1 tipo nuevo: la bola?
 C 0xb9a3 no: adelante, a 0xB9A8
@@ -3252,7 +3252,7 @@ C 0xbdab BC bytes de VRAM con A
 C 0xbdae la ficha de la nave
 C 0xbdb2 12 vueltas
 C 0xbdb4 viva?
-C 0xbdb8 si: adelante, a 0xBDD1
+C 0xbdb8 no: adelante, a 0xBDD1
 C 0xbdba guarda IX mientras llama a pinta_ficha
 C 0xbdbc guarda BC mientras llama a pinta_ficha
 C 0xbdbd pinta una ficha en su sitio nuevo
@@ -3260,7 +3260,7 @@ C 0xbdc0 BC otra vez: quita la marca: recien puesta
 C 0xbdc1 IX otra vez: quita la marca: recien puesta
 C 0xbdc3 quita la marca: recien puesta
 C 0xbdc7 para borrar?
-C 0xbdcb si: adelante, a 0xBDD1
+C 0xbdcb no: adelante, a 0xBDD1
 C 0xbdcd estado, a cero
 C 0xbdd1 33: para sumarlo
 C 0xbdd4 IX, 33 mas: a lo que sigue
@@ -3305,7 +3305,7 @@ C 0xbe30 acarreo si la ficha esta igual que antes
 C 0xbe33 sale de pinta_trabajo si no_ha_cambiado vuelve con C
 C 0xbe34 monta la figura y la vuelca, borrando la de antes
 C 0xbe37 para borrar?
-C 0xbe3b no: los cuatro sprites de la nave, fuera de la pantalla
+C 0xbe3b si: los cuatro sprites de la nave, fuera de la pantalla
 C 0xbe3d linea nueva
 C 0xbe40 BC, el alto en C
 C 0xbe43 linea nueva, a L
@@ -3376,9 +3376,9 @@ C 0xbec1 los cuatro sprites de la nave + 4: para sumarlo
 C 0xbec2 repite desde 0xBEC0, 4 vueltas
 C 0xbec4 atras, a 0xBE8F: los cuatro sprites de la nave
 C 0xbed6 recien puesta?
-C 0xbeda no: adelante, a 0xBF0B
+C 0xbeda si: adelante, a 0xBF0B
 C 0xbedc para borrar?
-C 0xbee0 no: adelante, a 0xBF0B
+C 0xbee0 si: adelante, a 0xBF0B
 C 0xbee2 la ficha que se pinta: columna anterior
 C 0xbee5 columna nueva
 C 0xbee8 la ficha que se pinta: columna anterior, contra columna nueva, byte bajo
@@ -3428,7 +3428,7 @@ C 0xbf35 las losetas que cogen la posicion vieja y la nueva
 C 0xbf38 sale de dibuja_figura si rectangulo vuelve con C
 C 0xbf39 el ancho del rectangulo, por ocho
 C 0xbf3c para borrar?
-C 0xbf40 no: lleva a la VRAM lo montado
+C 0xbf40 si: lleva a la VRAM lo montado
 C 0xbf43 columna nueva
 C 0xbf46 entre 2: columna nueva
 C 0xbf48 columna del rectangulo
@@ -3479,7 +3479,7 @@ C 0xbf9c sale de el_mayor si no llega
 C 0xbf9d si: pasa a ser B
 C 0xbf9e fin de el_mayor
 C 0xbf9f recien puesta?
-C 0xbfa3 si: adelante, a 0xBFB8: la ficha que se pinta: columna anterior
+C 0xbfa3 no: adelante, a 0xBFB8: la ficha que se pinta: columna anterior
 C 0xbfa5 columna nueva
 C 0xbfa8 guarda la ficha que se pinta: columna anterior
 C 0xbfab linea nueva
@@ -4246,7 +4246,7 @@ C 0xc895 IX otra vez, como en 0xC871
 C 0xc897 fin de toca
 C 0xc898 el canal A
 C 0xc89c en silencio?
-C 0xc8a0 no: adelante, a 0xC8C0: el canal B
+C 0xc8a0 si: adelante, a 0xC8C0: el canal B
 C 0xc8a2 volumen del canal A
 C 0xc8a4 volumen que suena
 C 0xc8a7 escribe C en el registro A del PSG
@@ -4262,7 +4262,7 @@ C 0xc8bb y su byte alto, con lo que se lleva
 C 0xc8bd escribe C en el registro A del PSG
 C 0xc8c0 el canal B
 C 0xc8c4 en silencio?
-C 0xc8c8 no: adelante, a 0xC8E8: el canal C
+C 0xc8c8 si: adelante, a 0xC8E8: el canal C
 C 0xc8ca volumen del canal B
 C 0xc8cc volumen que suena
 C 0xc8cf escribe C en el registro A del PSG
@@ -4278,7 +4278,7 @@ C 0xc8e3 y su byte alto
 C 0xc8e5 escribe C en el registro A del PSG
 C 0xc8e8 el canal C
 C 0xc8ec en silencio?
-C 0xc8f0 no: adelante, a 0xC910: la mezcla del PSG: registro 7
+C 0xc8f0 si: adelante, a 0xC910: la mezcla del PSG: registro 7
 C 0xc8f2 volumen del canal C
 C 0xc8f4 volumen que suena
 C 0xc8f7 escribe C en el registro A del PSG
@@ -4306,7 +4306,7 @@ C 0xc925 registro del PSG: 6
 C 0xc927 escribe C en el registro A del PSG
 C 0xc92a fin de escribe_psg
 C 0xc92b sonando?
-C 0xc92f no: adelante, a 0xC936: que canal se esta tocando
+C 0xc92f si: adelante, a 0xC936: que canal se esta tocando
 C 0xc931 pone la marca: en silencio
 C 0xc935 fin de paso_canal
 C 0xc936 guarda que canal se esta tocando

@@ -99,7 +99,7 @@ mira_s_y_pausa:		; S quita el truco y STOP para la partida
 mira_s_y_pausa_1:
 	ld a,(0de51h)		;40a9   ; el mando
 	bit 5,a		;40ac   ; ESC?
-	jr z,vuelta		;40ae   ; si: la vuelta principal
+	jr z,vuelta		;40ae   ; no: la vuelta principal
 acaba_partida:		; Guarda el record y vuelve al titulo
 	ld de,0de40h		;40b0   ; el record, en BCD
 	ld hl,0de3ch		;40b3   ; los puntos, en BCD
@@ -129,7 +129,7 @@ pausa_2:
 mueve_al_jugador:		; Lee el mando y mueve la nave, con la base o sin ella
 	ld ix,0dc3ch		;40e4   ; la ficha de la nave
 	bit 0,(ix+000h)		;40e8   ; nave y base unidas?
-	jr nz,mueve_al_jugador_1		;40ec   ; no: adelante, a 0x40FD: sin acarreo si la nave toca a un enemigo
+	jr nz,mueve_al_jugador_1		;40ec   ; si: adelante, a 0x40FD: sin acarreo si la nave toca a un enemigo
 	ld a,(05d58h)		;40ee   ; la sala donde esta la base
 	ld c,a			;40f1   ; la sala donde esta la base, a C
 	ld a,(0e08dh)		;40f2   ; la sala
@@ -146,7 +146,7 @@ mueve_al_jugador_1:
 	call gravedad		;410c   ; cada cuatro vueltas, la nave baja como si se pulsara abajo
 	ld a,(0de51h)		;410f   ; el mando
 	bit 3,a		;4112   ; derecha?
-	jr z,mueve_al_jugador_2		;4114   ; si: adelante, a 0x4126: el mando
+	jr z,mueve_al_jugador_2		;4114   ; no: adelante, a 0x4126: el mando
 	call derecha		;4116   ; un paso a la derecha
 	call hay_pared_derecha		;4119   ; NZ si algo corta el paso por la derecha
 	jr z,mueve_al_jugador_2		;411c   ; si: adelante, a 0x4126: el mando
@@ -156,7 +156,7 @@ mueve_al_jugador_1:
 mueve_al_jugador_2:
 	ld a,(0de51h)		;4126   ; el mando
 	bit 2,a		;4129   ; izquierda?
-	jr z,mueve_al_jugador_3		;412b   ; si: adelante, a 0x413D: el mando
+	jr z,mueve_al_jugador_3		;412b   ; no: adelante, a 0x413D: el mando
 	call izquierda		;412d   ; un paso a la izquierda
 	call hay_pared_izquierda		;4130   ; NZ si algo corta el paso por la izquierda
 	jr z,mueve_al_jugador_3		;4133   ; si: adelante, a 0x413D: el mando
@@ -166,7 +166,7 @@ mueve_al_jugador_2:
 mueve_al_jugador_3:
 	ld a,(0de51h)		;413d   ; el mando
 	bit 1,a		;4140   ; abajo?
-	jr z,mueve_al_jugador_4		;4142   ; si: adelante, a 0x4159: el mando
+	jr z,mueve_al_jugador_4		;4142   ; no: adelante, a 0x4159: el mando
 	call abajo		;4144   ; baja
 	call sale_por_abajo		;4147   ; entra en la sala de abajo, y un nivel menos
 	jr z,mueve_al_jugador_4		;414a   ; si: adelante, a 0x4159: el mando
@@ -178,7 +178,7 @@ mueve_al_jugador_3:
 mueve_al_jugador_4:
 	ld a,(0de51h)		;4159   ; el mando
 	bit 0,a		;415c   ; arriba?
-	jr z,mueve_al_jugador_5		;415e   ; si: adelante, a 0x4175: el mando
+	jr z,mueve_al_jugador_5		;415e   ; no: adelante, a 0x4175: el mando
 	call arriba		;4160   ; sube
 	call sale_por_arriba		;4163   ; entra en la sala de arriba, y un nivel mas
 	jr z,mueve_al_jugador_5		;4166   ; si: adelante, a 0x4175: el mando
@@ -215,7 +215,7 @@ derecha:		; Un paso a la derecha
 	add a,001h		;41a4   ; columna + 1
 	ld (ix+007h),a		;41a6   ; guarda columna nueva
 	bit 0,(ix+000h)		;41a9   ; nave y base unidas?
-	jr nz,derecha_2		;41ad   ; no: adelante, a 0x41C1: columna de la base
+	jr nz,derecha_2		;41ad   ; si: adelante, a 0x41C1: columna de la base
 	call base_a_la_derecha		;41af   ; NZ si la base corta el paso por la derecha
 	jr z,derecha_1		;41b2   ; si: adelante, a 0x41BC: si la nave esta justo encima de la base
 	ld a,(ix+001h)		;41b4   ; columna
@@ -252,7 +252,7 @@ izquierda:		; Un paso a la izquierda
 	add a,0ffh		;41f6   ; columna + 0xFF
 	ld (ix+007h),a		;41f8   ; guarda columna nueva
 	bit 0,(ix+000h)		;41fb   ; nave y base unidas?
-	jr nz,izquierda_2		;41ff   ; no: adelante, a 0x4213: columna de la base
+	jr nz,izquierda_2		;41ff   ; si: adelante, a 0x4213: columna de la base
 	call base_a_la_izquierda		;4201   ; NZ si la base corta el paso por la izquierda
 	jr z,izquierda_1		;4204   ; si: adelante, a 0x420E: si la nave esta justo encima de la base
 	ld a,(ix+001h)		;4206   ; columna
@@ -289,7 +289,7 @@ arriba:		; Sube; si estaba en la base, se separa
 	add a,0feh		;4249   ; linea + 0xFE
 	ld (ix+008h),a		;424b   ; guarda linea nueva
 	bit 0,(ix+000h)		;424e   ; nave y base unidas?
-	jr z,arriba_2		;4252   ; si: adelante, a 0x4267: la ficha de la nave
+	jr z,arriba_2		;4252   ; no: adelante, a 0x4267: la ficha de la nave
 	call en_la_trampilla		;4254   ; NZ si la base esta sobre la trampilla de la sala
 	jr nz,arriba_1		;4257   ; no: adelante, a 0x4261: linea
 	call suena_despegue		;4259   ; el sonido de separarse
@@ -853,7 +853,7 @@ borra_sala:		; Quita todas las fichas y los disparos, menos la nave
 	ld de,00021h		;4672   ; 33: para sumarlo
 borra_sala_1:
 	bit 7,(ix+000h)		;4675   ; viva?
-	jr z,borra_sala_2		;4679   ; si: adelante, a 0x467F: pinta las doce fichas
+	jr z,borra_sala_2		;4679   ; no: adelante, a 0x467F: pinta las doce fichas
 	set 4,(ix+000h)		;467b   ; pone la marca: para borrar
 borra_sala_2:
 	add ix,de		;467f   ; IX, 33 mas: a lo que sigue
@@ -919,7 +919,7 @@ gasta_fuerza:		; Con la nave suelta, cada 160 vueltas gasta 4 de fuerza
 	ld (0de4dh),a		;46f4   ; guarda vueltas hasta gastar fuerza
 	ld ix,0dc3ch		;46f7   ; la ficha de la nave
 	bit 0,(ix+000h)		;46fb   ; nave y base unidas?
-	jr z,gasta_fuerza_1		;46ff   ; si: adelante, a 0x4702: la fuerza, en BCD
+	jr z,gasta_fuerza_1		;46ff   ; no: adelante, a 0x4702: la fuerza, en BCD
 	ret			;4701   ; fin de gasta_fuerza
 gasta_fuerza_1:
 	ld bc,09996h		;4702   ; lo que se suma, en BCD: 0x9996
@@ -1101,7 +1101,7 @@ ya_hay_trampilla:		; Z si la trampilla ya esta puesta
 	ld ix,0dc3ch		;488f   ; la ficha de la nave
 ya_hay_trampilla_1:
 	bit 7,(ix+000h)		;4893   ; viva?
-	jr z,ya_hay_trampilla_2		;4897   ; si: adelante, a 0x48A0: A = 1: no hay trampilla
+	jr z,ya_hay_trampilla_2		;4897   ; no: adelante, a 0x48A0: A = 1: no hay trampilla
 	ld a,(ix+005h)		;4899   ; tipo
 	cp 015h		;489c   ; tipo: montacargas o trampilla?
 	jr z,ya_hay_trampilla_3		;489e   ; si: adelante, a 0x48A7
@@ -2143,7 +2143,7 @@ hay_pared_derecha:		; NZ si algo corta el paso por la derecha
 	jr nz,hay_pared_derecha_1		;5828   ; no: adelante, a 0x583F: la ficha de la nave
 	ld ix,0dc3ch		;582a   ; la ficha de la nave
 	bit 0,(ix+000h)		;582e   ; nave y base unidas?
-	jr z,hay_pared_derecha_1		;5832   ; si: adelante, a 0x583F: la ficha de la nave
+	jr z,hay_pared_derecha_1		;5832   ; no: adelante, a 0x583F: la ficha de la nave
 	ld a,(ix+007h)		;5834   ; columna nueva
 	cp 02ah		;5837   ; columna nueva: 0x2A?
 	jr c,hay_pared_derecha_1		;5839   ; si: adelante, a 0x583F: la ficha de la nave
@@ -2154,7 +2154,7 @@ hay_pared_derecha_1:
 	ld ix,0dc3ch		;583f   ; la ficha de la nave
 	ld a,(ix+007h)		;5843   ; columna nueva
 	bit 0,(ix+000h)		;5846   ; nave y base unidas?
-	jr z,hay_pared_derecha_2		;584a   ; si: adelante, a 0x584E: ancho, en columnas dobles
+	jr z,hay_pared_derecha_2		;584a   ; no: adelante, a 0x584E: ancho, en columnas dobles
 	add a,002h		;584c   ; columna nueva + 2
 hay_pared_derecha_2:
 	add a,(ix+011h)		;584e   ; ancho, en columnas dobles
@@ -2197,7 +2197,7 @@ hay_pared_izquierda:		; NZ si algo corta el paso por la izquierda
 	jr nz,hay_pared_izquierda_1		;5890   ; no: adelante, a 0x58A7: columna nueva
 	ld ix,0dc3ch		;5892   ; la ficha de la nave
 	bit 0,(ix+000h)		;5896   ; nave y base unidas?
-	jr z,hay_pared_izquierda_1		;589a   ; si: adelante, a 0x58A7: columna nueva
+	jr z,hay_pared_izquierda_1		;589a   ; no: adelante, a 0x58A7: columna nueva
 	ld a,(ix+007h)		;589c   ; columna nueva
 	cp 010h		;589f   ; columna nueva: 0x10?
 	jr nz,hay_pared_izquierda_1		;58a1   ; no: adelante, a 0x58A7: columna nueva
@@ -2207,7 +2207,7 @@ hay_pared_izquierda:		; NZ si algo corta el paso por la izquierda
 hay_pared_izquierda_1:
 	ld a,(ix+007h)		;58a7   ; columna nueva
 	bit 0,(ix+000h)		;58aa   ; nave y base unidas?
-	jr z,hay_pared_izquierda_2		;58ae   ; si: adelante, a 0x58B2: dato de paso 1
+	jr z,hay_pared_izquierda_2		;58ae   ; no: adelante, a 0x58B2: dato de paso 1
 	sub 001h		;58b0   ; columna nueva - 1
 hay_pared_izquierda_2:
 	ld l,a			;58b2   ; columna nueva, a L
@@ -2240,7 +2240,7 @@ hay_pared_izquierda_3:
 hay_techo:		; NZ si algo corta el paso por arriba
 	ld ix,0dc3ch		;58de   ; la ficha de la nave
 	bit 0,(ix+000h)		;58e2   ; nave y base unidas?
-	jr z,hay_techo_1		;58e6   ; si: adelante, a 0x58EA: columna nueva
+	jr z,hay_techo_1		;58e6   ; no: adelante, a 0x58EA: columna nueva
 	xor a			;58e8   ; A a cero y Z
 	ret			;58e9   ; sale con A a cero y Z de hay_techo
 hay_techo_1:
@@ -2267,7 +2267,7 @@ hay_techo_3:
 hay_suelo:		; NZ si algo corta el paso por abajo
 	ld ix,0dc3ch		;5907   ; la ficha de la nave
 	bit 0,(ix+000h)		;590b   ; nave y base unidas?
-	jr z,hay_suelo_1		;590f   ; si: adelante, a 0x5913: columna nueva
+	jr z,hay_suelo_1		;590f   ; no: adelante, a 0x5913: columna nueva
 	xor a			;5911   ; A a cero y Z
 	ret			;5912   ; sale con A a cero y Z de hay_suelo
 hay_suelo_1:
@@ -2476,7 +2476,7 @@ laser_da_en_algo:		; Mira si el disparo toca a alguien, y lo revienta
 	ld b,00ch		;5a52   ; 12 vueltas
 laser_da_en_algo_1:
 	bit 7,(ix+000h)		;5a54   ; viva?
-	jr z,laser_da_en_algo_2		;5a58   ; si: adelante, a 0x5A67
+	jr z,laser_da_en_algo_2		;5a58   ; no: adelante, a 0x5A67
 	push ix		;5a5a   ; guarda IX mientras llama a punta_dentro
 	push de			;5a5c   ; guarda DE mientras llama a punta_dentro
 	push bc			;5a5d   ; guarda BC mientras llama a punta_dentro
@@ -2617,7 +2617,7 @@ choca_con_alguien:		; Sin acarreo si la nave toca a un enemigo
 	ld de,00021h		;5b67   ; 33 bytes por ficha
 choca_con_alguien_1:
 	bit 7,(ix+000h)		;5b6a   ; viva?
-	jr z,choca_con_alguien_2		;5b6e   ; si: adelante, a 0x5B8F
+	jr z,choca_con_alguien_2		;5b6e   ; no: adelante, a 0x5B8F
 	ld a,(ix+005h)		;5b70   ; tipo
 	cp 002h		;5b73   ; tipo: reventando?
 	jr z,choca_con_alguien_2		;5b75   ; si: adelante, a 0x5B8F
@@ -2674,7 +2674,7 @@ choca_entre_ellos_1:
 	sbc hl,de		;5bd5   ; HL - DE
 	jr z,choca_entre_ellos_2		;5bd7   ; si: adelante, a 0x5BE4
 	bit 7,(iy+000h)		;5bd9   ; viva?
-	jr z,choca_entre_ellos_2		;5bdd   ; si: adelante, a 0x5BE4
+	jr z,choca_entre_ellos_2		;5bdd   ; no: adelante, a 0x5BE4
 	call se_tocan		;5bdf   ; sin acarreo si se cortan los rectangulos de IX e IY
 	jr nc,choca_entre_ellos_4		;5be2   ; no: adelante, a 0x5BF2: tipo
 choca_entre_ellos_2:
@@ -4256,7 +4256,7 @@ busca_hueco:		; IX, una ficha libre para el tipo A; acarreo si no hay
 	add ix,de		;b439   ; IX + DE
 busca_hueco_1:
 	bit 7,(ix+000h)		;b43b   ; viva?
-	jr nz,busca_hueco_5		;b43f   ; no: adelante, a 0xB450
+	jr nz,busca_hueco_5		;b43f   ; si: adelante, a 0xB450
 busca_hueco_2:
 	pop bc			;b441   ; BC otra vez, como en 0xB41F
 	pop de			;b442   ; DE otra vez, como en 0xB41E
@@ -4416,7 +4416,7 @@ crea_gente_2:
 	jr z,crea_gente_3		;b567   ; si: adelante, a 0xB573: tipo
 	ld a,(0dc3ch)		;b569   ; la ficha de la nave
 	bit 0,a		;b56c   ; unida a la base?
-	jr z,crea_gente_4		;b56e   ; si: adelante, a 0xB57C: las rutinas propias de la sala
+	jr z,crea_gente_4		;b56e   ; no: adelante, a 0xB57C: las rutinas propias de la sala
 	call abre_hueco		;b570   ; marca como suelo las cinco losetas de la trampilla
 crea_gente_3:
 	ld a,(iy+001h)		;b573   ; tipo
@@ -4486,7 +4486,7 @@ sale_por_la_derecha:		; Si la nave pasa del borde, entra en la sala de la derech
 	ld ix,0dc3ch		;b5f8   ; la ficha de la nave
 	ld a,(ix+001h)		;b5fc   ; columna
 	bit 0,(ix+000h)		;b5ff   ; nave y base unidas?
-	jr nz,sale_por_la_derecha_1		;b603   ; no: adelante, a 0xB607: la ficha de la sala
+	jr nz,sale_por_la_derecha_1		;b603   ; si: adelante, a 0xB607: la ficha de la sala
 	sub 002h		;b605   ; columna - 2
 sale_por_la_derecha_1:
 	cp 036h		;b607   ; columna: 0x36?
@@ -4504,7 +4504,7 @@ sale_por_la_derecha_1:
 	ld a,002h		;b628   ; 2, para columna nueva
 	ld (ix+007h),a		;b62a   ; guarda columna nueva
 	bit 0,(ix+000h)		;b62d   ; nave y base unidas?
-	jr z,sale_por_la_derecha_2		;b631   ; si: adelante, a 0xB63D: quita la marca: la base esta en esta sala
+	jr z,sale_por_la_derecha_2		;b631   ; no: adelante, a 0xB63D: quita la marca: la base esta en esta sala
 	ld a,001h		;b633   ; 1, para columna nueva de la base
 	ld (ix+028h),a		;b635   ; guarda columna nueva de la base
 	call apunta_base		;b638   ; guarda la sala y el sitio de la base
@@ -4538,7 +4538,7 @@ sale_por_la_izquierda:		; Si la nave llega al borde, entra en la sala de la izqu
 	inc a			;b67c   ; 0x34, para columna nueva + 1
 	ld (ix+001h),a		;b67d   ; guarda columna
 	bit 0,(ix+000h)		;b680   ; nave y base unidas?
-	jr z,sale_por_la_derecha_2		;b684   ; si: atras, a 0xB63D: quita la marca: la base esta en esta sala
+	jr z,sale_por_la_derecha_2		;b684   ; no: atras, a 0xB63D: quita la marca: la base esta en esta sala
 	ld a,033h		;b686   ; 0x33, para columna nueva de la base
 	ld (ix+028h),a		;b688   ; guarda columna nueva de la base
 	inc a			;b68b   ; 0x33, para columna nueva de la base + 1
@@ -4618,7 +4618,7 @@ ya_esta_ese_tipo:		; Acarreo si ya hay una ficha de ese tipo
 	ld a,(iy+001h)		;b724   ; tipo
 ya_esta_ese_tipo_1:
 	bit 7,(ix+000h)		;b727   ; viva?
-	jr z,ya_esta_ese_tipo_2		;b72b   ; si: adelante, a 0xB732
+	jr z,ya_esta_ese_tipo_2		;b72b   ; no: adelante, a 0xB732
 	cp (ix+00bh)		;b72d   ; tipo nuevo
 	jr z,ya_esta_ese_tipo_4		;b730   ; si: adelante, a 0xB73C
 ya_esta_ese_tipo_2:
@@ -4678,7 +4678,7 @@ mueve_enemigos:		; Los diez enemigos, uno a uno
 	ld b,00ah		;b790   ; 10 vueltas
 mueve_enemigos_1:
 	bit 7,(ix+000h)		;b792   ; viva?
-	jr z,mueve_enemigos_2		;b796   ; si: adelante, a 0xB7A1
+	jr z,mueve_enemigos_2		;b796   ; no: adelante, a 0xB7A1
 	push ix		;b798   ; guarda IX mientras llama a mueve_enemigo
 	push bc			;b79a   ; guarda BC mientras llama a mueve_enemigo
 	call mueve_enemigo		;b79b   ; anima al enemigo y llama a la rutina de su guion
@@ -4953,7 +4953,7 @@ ya_hay_bola:		; Acarreo si ya hay una cayendo
 	ld b,00ch		;b996   ; 12 vueltas
 ya_hay_bola_1:
 	bit 7,(ix+000h)		;b998   ; viva?
-	jr z,ya_hay_bola_2		;b99c   ; si: adelante, a 0xB9A8
+	jr z,ya_hay_bola_2		;b99c   ; no: adelante, a 0xB9A8
 	ld a,(ix+00bh)		;b99e   ; tipo nuevo
 	cp 022h		;b9a1   ; tipo nuevo: la bola?
 	jr nz,ya_hay_bola_2		;b9a3   ; no: adelante, a 0xB9A8
@@ -5308,7 +5308,7 @@ pinta_fichas:		; Pinta las doce fichas
 	ld b,00ch		;bdb2   ; 12 vueltas
 pinta_fichas_1:
 	bit 7,(ix+000h)		;bdb4   ; viva?
-	jr z,pinta_fichas_2		;bdb8   ; si: adelante, a 0xBDD1
+	jr z,pinta_fichas_2		;bdb8   ; no: adelante, a 0xBDD1
 	push ix		;bdba   ; guarda IX mientras llama a pinta_ficha
 	push bc			;bdbc   ; guarda BC mientras llama a pinta_ficha
 	call pinta_ficha		;bdbd   ; pinta una ficha en su sitio nuevo
@@ -5316,7 +5316,7 @@ pinta_fichas_1:
 	pop ix		;bdc1   ; IX otra vez: quita la marca: recien puesta
 	res 6,(ix+000h)		;bdc3   ; quita la marca: recien puesta
 	bit 4,(ix+000h)		;bdc7   ; para borrar?
-	jr z,pinta_fichas_2		;bdcb   ; si: adelante, a 0xBDD1
+	jr z,pinta_fichas_2		;bdcb   ; no: adelante, a 0xBDD1
 	ld (ix+000h),000h		;bdcd   ; estado, a cero
 pinta_fichas_2:
 	ld de,00021h		;bdd1   ; 33: para sumarlo
@@ -5367,7 +5367,7 @@ pinta_trabajo:		; Losetas o sprites, segun el tipo
 	jp dibuja_figura		;be34   ; monta la figura y la vuelca, borrando la de antes
 pinta_trabajo_1:
 	bit 4,(ix+000h)		;be37   ; para borrar?
-	jr nz,esconde_nave		;be3b   ; no: los cuatro sprites de la nave, fuera de la pantalla
+	jr nz,esconde_nave		;be3b   ; si: los cuatro sprites de la nave, fuera de la pantalla
 	ld a,(0ddd1h)		;be3d   ; linea nueva
 	ld bc,00004h		;be40   ; BC, el alto en C
 	ld l,a			;be43   ; linea nueva, a L
@@ -5455,9 +5455,9 @@ DATA_sprites_nave:
 
 no_ha_cambiado:		; Acarreo si la ficha esta igual que antes
 	bit 6,(ix+000h)		;bed6   ; recien puesta?
-	jr nz,no_ha_cambiado_1		;beda   ; no: adelante, a 0xBF0B
+	jr nz,no_ha_cambiado_1		;beda   ; si: adelante, a 0xBF0B
 	bit 4,(ix+000h)		;bedc   ; para borrar?
-	jr nz,no_ha_cambiado_1		;bee0   ; no: adelante, a 0xBF0B
+	jr nz,no_ha_cambiado_1		;bee0   ; si: adelante, a 0xBF0B
 	ld a,(0ddcah)		;bee2   ; la ficha que se pinta: columna anterior
 	ld hl,(0ddd0h)		;bee5   ; columna nueva
 	cp l			;bee8   ; la ficha que se pinta: columna anterior, contra columna nueva, byte bajo
@@ -5512,7 +5512,7 @@ dibuja_figura:		; Monta la figura y la vuelca, borrando la de antes
 	ret c			;bf38   ; sale de dibuja_figura si rectangulo vuelve con C
 	call ancho_en_puntos		;bf39   ; el ancho del rectangulo, por ocho
 	bit 4,(ix+000h)		;bf3c   ; para borrar?
-	jp nz,vuelca_rectangulo		;bf40   ; no: lleva a la VRAM lo montado
+	jp nz,vuelca_rectangulo		;bf40   ; si: lleva a la VRAM lo montado
 	ld a,(0ddd0h)		;bf43   ; columna nueva
 	srl a		;bf46   ; entre 2: columna nueva
 	ld hl,(0dddeh)		;bf48   ; columna del rectangulo
@@ -5567,7 +5567,7 @@ el_mayor:		; B, el mayor de A y B
 	ret			;bf9e   ; fin de el_mayor
 rectangulo:		; Las losetas que cogen la posicion vieja y la nueva; acarreo si no se ve
 	bit 6,(ix+000h)		;bf9f   ; recien puesta?
-	jr z,rectangulo_1		;bfa3   ; si: adelante, a 0xBFB8: la ficha que se pinta: columna anterior
+	jr z,rectangulo_1		;bfa3   ; no: adelante, a 0xBFB8: la ficha que se pinta: columna anterior
 	ld a,(0ddd0h)		;bfa5   ; columna nueva
 	ld (0ddcah),a		;bfa8   ; guarda la ficha que se pinta: columna anterior
 	ld a,(0ddd1h)		;bfab   ; linea nueva
@@ -6588,7 +6588,7 @@ toca:		; Un paso de los tres canales y sus registros del PSG
 escribe_psg:		; Periodos, volumenes, mezcla y ruido
 	ld ix,0e099h		;c898   ; el canal A
 	bit 6,(ix+000h)		;c89c   ; en silencio?
-	jr nz,escribe_psg_1		;c8a0   ; no: adelante, a 0xC8C0: el canal B
+	jr nz,escribe_psg_1		;c8a0   ; si: adelante, a 0xC8C0: el canal B
 	ld a,00ah		;c8a2   ; volumen del canal A
 	ld c,(ix+015h)		;c8a4   ; volumen que suena
 	call pon_psg		;c8a7   ; escribe C en el registro A del PSG
@@ -6605,7 +6605,7 @@ escribe_psg:		; Periodos, volumenes, mezcla y ruido
 escribe_psg_1:
 	ld ix,0e0b2h		;c8c0   ; el canal B
 	bit 6,(ix+000h)		;c8c4   ; en silencio?
-	jr nz,escribe_psg_2		;c8c8   ; no: adelante, a 0xC8E8: el canal C
+	jr nz,escribe_psg_2		;c8c8   ; si: adelante, a 0xC8E8: el canal C
 	ld a,009h		;c8ca   ; volumen del canal B
 	ld c,(ix+015h)		;c8cc   ; volumen que suena
 	call pon_psg		;c8cf   ; escribe C en el registro A del PSG
@@ -6622,7 +6622,7 @@ escribe_psg_1:
 escribe_psg_2:
 	ld ix,0e0cbh		;c8e8   ; el canal C
 	bit 6,(ix+000h)		;c8ec   ; en silencio?
-	jr nz,escribe_psg_3		;c8f0   ; no: adelante, a 0xC910: la mezcla del PSG: registro 7
+	jr nz,escribe_psg_3		;c8f0   ; si: adelante, a 0xC910: la mezcla del PSG: registro 7
 	ld a,008h		;c8f2   ; volumen del canal C
 	ld c,(ix+015h)		;c8f4   ; volumen que suena
 	call pon_psg		;c8f7   ; escribe C en el registro A del PSG
@@ -6652,7 +6652,7 @@ escribe_psg_3:
 	ret			;c92a   ; fin de escribe_psg
 paso_canal:		; Un paso de un canal: dura la nota o lee la orden siguiente
 	bit 7,(ix+000h)		;c92b   ; sonando?
-	jr nz,paso_canal_1		;c92f   ; no: adelante, a 0xC936: que canal se esta tocando
+	jr nz,paso_canal_1		;c92f   ; si: adelante, a 0xC936: que canal se esta tocando
 	set 6,(ix+000h)		;c931   ; pone la marca: en silencio
 	ret			;c935   ; fin de paso_canal
 paso_canal_1:

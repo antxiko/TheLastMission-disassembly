@@ -330,6 +330,23 @@ def hereda(mod, otro, todo):
     return out
 
 
+def endereza(mod, todo, com):
+    """Tras un bit que se pregunta, el salto con Z es el "no" y el salto con NZ es el "si"."""
+    for i, a in enumerate(mod.ins[:-1]):
+        op, op2 = mod.b(a), mod.b(a, 1)
+        x = op2 if op == 0xCB else mod.b(a, 3) if op in (0xDD, 0xFD) and op2 == 0xCB else 0
+        if x >> 6 != 1 or not todo.get(a, "").endswith("?"):
+            continue
+        for b in mod.ins[i + 1:i + 3]:
+            o = mod.b(b)
+            if o not in (0x20, 0x28, 0xC2, 0xCA, 0xC0, 0xC8, 0xC4, 0xCC):
+                break
+            bien = "no" if o in (0x28, 0xCA, 0xC8, 0xCC) else "si"
+            t = todo.get(b, "")
+            if b not in com and re.match(r"(si|no): ", t):
+                todo[b] = bien + t[2:]
+
+
 def procesa():
     va, hecho = {int(x[:4], 16): re.split(r": bit ", x[5:])[0] or x[5:] for x in lee("variables.txt")}, {}
     for m in ORG:
@@ -360,6 +377,8 @@ def procesa():
                 for a, c in Valores(mod, {a: n for a, (n, _d) in r.items()}, todo, fijos, set(FICHA.values())).pasa().items():
                     if a not in todo or generico(todo[a]):
                         todo[a] = c
+    for mod, _L, com, todo in hecho.values():
+        endereza(mod, todo, com)
     return hecho
 
 
