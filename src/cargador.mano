@@ -1,0 +1,93 @@
+L 0xDD00 cargador Busca RAM para 0x4000, lee el juego y lo arranca
+L 0xDD03 ranura_primaria Prueba las cuatro ranuras, de la 3 a la 0
+L 0xDD0B ranura_secundaria Y sus cuatro secundarias
+L 0xDD33 lee_el_juego Lee 40193 bytes de 0xDD00 hacia abajo: la cinta va del reves
+L 0xDD47 lee_byte Un byte, y el borde cambia de color
+L 0xDD6E espera_guia Pasa la guia: 200 bytes y los que haya hasta un cero
+L 0xDD7E enciende_motor Pone en marcha el motor de la cinta
+L 0xDD83 para_motor Lo apaga
+L 0xDD88 color_del_borde Escribe A en el registro 7 del VDP
+C 0xdd00 nadie debe interrumpir mientras se cambian ranuras
+C 0xdd01 cuatro ranuras
+C 0xdd03 guarda cuantas quedan
+C 0xdd04 la ranura
+C 0xdd05 de 3 a 0
+C 0xdd06 el bit 7: ranura expandida
+C 0xdd08 con su primaria
+C 0xdd09 cuatro secundarias
+C 0xdd0b guarda cuantas quedan
+C 0xdd0c guarda la ranura
+C 0xdd0d la secundaria
+C 0xdd0e quita la secundaria anterior
+C 0xdd10 de 3 a 0
+C 0xdd11 a los bits 2 y 3
+C 0xdd13 ya en su sitio
+C 0xdd15 junta las dos
+C 0xdd16 la pagina de 0x4000
+C 0xdd19 ENASLT: pone esa ranura
+C 0xdd1c el primer byte
+C 0xdd1f un dato de prueba
+C 0xdd21 lo escribe
+C 0xdd22 el mismo giro en A
+C 0xdd24 y en la memoria
+C 0xdd26 si es RAM, son iguales
+C 0xdd27 hay RAM: a leer
+C 0xdd29 la ranura, otra vez
+C 0xdd2a las secundarias que quedan
+C 0xdd2b a la secundaria siguiente
+C 0xdd2d las ranuras que quedan
+C 0xdd2e a la ranura siguiente
+C 0xdd30 sin RAM no hay juego: reinicia el ordenador
+C 0xdd33 quita de la pila la ranura
+C 0xdd34 las secundarias que quedaban
+C 0xdd35 y las primarias
+C 0xdd36 ENASLT ha dejado pasar las interrupciones
+C 0xdd37 pone en marcha la cinta
+C 0xdd3a la pila, fuera del juego
+C 0xdd3d pasa la guia
+C 0xdd40 el ultimo byte del juego
+C 0xdd44 40193 bytes
+C 0xdd47 TAPIN estropea los registros
+C 0xdd49 y la cuenta
+C 0xdd4a TAPIN: un byte de la cinta
+C 0xdd4d la cuenta, otra vez
+C 0xdd4e y la direccion
+C 0xdd50 a su sitio
+C 0xdd53 par o impar?
+C 0xdd55 rojo oscuro
+C 0xdd57 impar: rojo
+C 0xdd59 par: blanco
+C 0xdd5b el borde, a rayas
+C 0xdd5e hacia abajo
+C 0xdd60 un byte menos por leer
+C 0xdd61 quedan bytes?
+C 0xdd62 cero si no queda ninguno
+C 0xdd63 a por el siguiente
+C 0xdd65 apaga la cinta
+C 0xdd68 no sirve de nada: el juego pone HL enseguida
+C 0xdd6b arranca el juego
+C 0xdd6e 200 bytes
+C 0xdd70 TAPIN lo estropea
+C 0xdd71 TAPIN: un byte de la guia
+C 0xdd74 los que quedan
+C 0xdd75 hasta 200
+C 0xdd77 TAPIN: y sigue
+C 0xdd7a un cero acaba la guia
+C 0xdd7b hasta encontrarlo
+C 0xdd7d detras va el juego
+C 0xdd7e PC4 a cero: motor en marcha
+C 0xdd80 al 8255
+C 0xdd82 la cinta ya anda
+C 0xdd83 PC4 a uno: motor parado
+C 0xdd85 al 8255
+C 0xdd87 la cinta ya esta quieta
+C 0xdd88 el color
+C 0xdd8a el registro 7
+C 0xdd8c ahi va
+C 0xdd8e el borde ya ha cambiado
+D 0xDD8F 0xDDA8 restos_1 Sin uso: numeros de otro programa
+D 0xDDA8 0xDE7C restos_ranuras Sin uso: rutinas de llamada entre ranuras, como las de la BIOS, cortadas
+D 0xDE7C 0xDE92 restos_2 Sin uso: un trozo de otro programa
+D 0xDE92 0xDE9E restos_nombre Sin uso: el nombre LAST-MISION
+D 0xDE9E 0xDEBC restos_3 Sin uso: ceros y numeros sueltos
+D 0xDEBC 0xDEF1 restos_ranuras_2 Sin uso: mas trozos de las rutinas de ranuras

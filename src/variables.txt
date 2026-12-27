@@ -1,0 +1,170 @@
+# las variables del juego: direccion y que guarda
+4728 el principio de muere: nop o ret
+47f8 el principio de base_perdida: nop o ret
+450f los dibujos de una barra a medio llenar
+4a6a la grabacion de la demostracion
+5450 linea del rotulo, con fraccion
+5451 linea del rotulo que se copia
+5452 linea donde se monta el rotulo
+5454 cuanto se salta en cada linea del rotulo
+5456 altura del rotulo ahora
+5458 el rotulo crece o mengua
+5459 el rotulo, del derecho o del reves
+545a vueltas que ha dado el rotulo
+5654 las figuras
+5bfc las salidas de una sala
+5c02 los tipos a los que no hace nada el laser
+5c0e las teclas del juego
+5c1b salas con el pozo a la derecha
+5c21 salas con el pozo a la izquierda
+5c27 las fichas de las 91 salas
+5cef los puntos de cada tipo
+5d27 las entradas de zona
+5d33 las salas con trampilla
+5d48 donde se escriben los puntos
+5d49 donde se escriben los puntos, columna
+5d4a donde se escribe el record
+5d4b donde se escribe el record, fila
+5d4c donde se escribe la fuerza
+5d4d donde se escribe la fuerza, fila
+5d4e el texto del nivel
+5d50 las decenas del nivel
+5d51 las unidades del nivel
+5d53 el texto de las vidas
+5d55 las decenas de las vidas
+5d56 las unidades de las vidas
+5d58 la sala donde esta la base
+678d la bola que cae, recien soltada
+6794 la bala, recien disparada
+67b7 el guion de lo que no se mueve
+68c1 el guion de reventar
+6905 la base que revienta
+690c los sprites de la nave
+80b5 el dibujo del rotulo LAST MISSION
+843f los dibujos de las losetas
+943f las piezas de los decorados
+9b71 los decorados
+b352 donde empieza cada decorado
+ba11 los dos misiles
+bbc2 donde va cada linea en la VRAM
+bec6 los cuatro sprites de la nave
+c24f lineas que coge la fila partida
+c250 columnas del rectangulo, guardadas
+c251 linea de abajo del rectangulo
+c252 donde empieza lo montado
+c4e2 los dibujos de las letras
+c7a2 el silencio
+c7a4 las rutinas de las ordenes de musica
+c7bc una envolvente que no hace nada
+ce5c la musica, canal A
+cecb la musica, canal C
+d5fd la musica, canal B
+d6d8 el efecto de reventar
+d6fc el efecto del laser
+d71c el efecto de llegar a la planta
+d734 el efecto del montacargas al llegar
+d753 el efecto del montacargas
+d75e el efecto de soltar la bola
+d7a5 el efecto de posarse
+d7b1 el efecto de separarse
+d7bd el texto del marcador
+d8b2 el texto de las teclas
+d92b el mensaje final
+dc3c la ficha de la nave
+dc3b las variables
+dc3d la columna de la nave
+dc3e la linea de la nave
+dc43 la columna nueva de la nave
+dc44 la linea nueva de la nave
+dc5d la ficha de la base
+dc5e la columna de la base
+dc64 la columna nueva de la base
+dc65 la linea nueva de la base
+dc7e las fichas de los enemigos
+dc7f las fichas de los enemigos, una despues
+dc9f las fichas de los enemigos, menos la primera
+ddc9 la ficha que se pinta, una antes
+ddca la ficha que se pinta: columna anterior
+ddcb linea anterior
+ddce tipo anterior
+ddcf postura anterior
+ddd0 columna nueva
+ddd1 linea nueva
+ddd4 tipo de la ficha que se pinta
+ddd5 postura de la ficha que se pinta
+ddd8 el dibujo de la figura
+ddda ancho y alto de la figura
+dddb alto de la figura
+dddc los colores de la figura
+ddde columna del rectangulo
+dddf fila del rectangulo
+ddf5 ya se ha escrito una cifra que no es cero
+ddf6 1, es la demostracion
+ddf7 cuanto queda de este mando grabado
+ddf8 el mando grabado
+ddf9 por donde va la grabacion
+ddfd por donde va el mensaje final
+ddff un dato que solo se borra
+de00 cuantas veces ha pasado el mensaje
+de01 los siete disparos
+de32 retardo hasta el disparo siguiente
+de34 la temperatura del laser
+de37 vueltas sin que se enfrie el laser
+de38 cuenta de la gravedad, que solo se escribe
+de39 vueltas hasta que tire la gravedad
+de3a la fuerza, en BCD
+de3c los puntos, en BCD
+de40 el record, en BCD
+de44 dato de paso 1
+de45 dato de paso 2
+de46 la columna del montacargas
+de4d vueltas hasta gastar fuerza
+de51 el mando
+de66 el rotulo esta girando
+de68 el mapa de losetas, una antes
+de69 el mapa de losetas de la sala
+de6a el mapa de losetas de la sala, una despues
+dc3b las variables del juego
+dc3d la columna de la nave
+e049 la fila 15 del mapa
+e089 la ficha de la sala
+e08b las rutinas propias de la sala
+e08d la sala
+e08e columna de la loseta
+e08f fila de la loseta
+e090 la semilla del azar
+e092 columna donde se escribe
+e093 fila donde se escribe
+e094 el numero que se suma, en BCD
+e095 el numero que se suma, un byte despues
+e099 el canal A
+e09a el canal A, una despues
+e0b2 el canal B
+e0cb el canal C
+e0e4 periodo del ruido, con el bit 7 si ha cambiado
+e0e5 la mezcla del PSG: registro 7
+e0e7 que canal se esta tocando
+e0e8 la pila del canal A
+e0f2 la pila del canal B
+e0fc la pila del canal C
+e110 ancho y alto que tenia la figura
+e112 columnas del rectangulo
+e113 columnas del rectangulo, por ocho
+e114 4 si la figura va corrida media loseta
+e115 donde se estampa
+e117 lineas hasta la loseta siguiente
+e118 columna derecha del rectangulo
+e119 fila de abajo del rectangulo
+e11a filas del rectangulo
+e11e el mapa anterior, una antes
+e11f el mapa anterior, y el sitio donde se montan las figuras
+e120 el sitio donde se montan las figuras, una despues
+e127 la banda del mensaje, una letra mas a la derecha
+e21f los colores de lo que se monta
+e220 los colores de lo que se monta, una despues
+e227 los colores de la banda del mensaje
+f3e0 el registro 1 del VDP, en la copia de la BIOS
+f3eb el color del borde
+fcc0 la ranura de la BIOS
+fd9f el gancho de la interrupcion
+fda0 el gancho de la interrupcion

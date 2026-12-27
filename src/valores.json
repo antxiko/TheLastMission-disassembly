@@ -1,0 +1,202 @@
+{
+ "bios": {
+  "4d": "WRTVRM: un byte a la VRAM",
+  "56": "FILVRM: llena un trozo de VRAM",
+  "5c": "LDIRVM: de la RAM a la VRAM",
+  "5f": "CHGMOD: cambia de pantalla",
+  "62": "CHGCLR: cambia los colores",
+  "141": "SNSMAT: una fila del teclado",
+  "d5": "GTSTCK: la palanca",
+  "d8": "GTTRIG: el disparo"
+ },
+ "clase": {
+  "e08d": "sala",
+  "5d58": "sala",
+  "de51": "mando",
+  "dc3c": "nave",
+  "dc5d": "base"
+ },
+ "campo": {
+  "5": "tipo",
+  "b": "tipo",
+  "0": "nave"
+ },
+ "enum": {
+  "sala": {
+   "45": "la que sale a la superficie",
+   "0": "la del titulo"
+  },
+  "tipo": {
+   "0": "la nave",
+   "1": "la base",
+   "2": "reventando",
+   "6": "los ladrillos rojos",
+   "7": "humo",
+   "15": "montacargas o trampilla",
+   "17": "la base reventando",
+   "20": "la bombilla que suelta la bola",
+   "22": "la bola",
+   "28": "misil",
+   "29": "misil",
+   "2a": "el canon",
+   "2b": "la bala",
+   "2c": "suelo del montacargas"
+  }
+ },
+ "bits": {
+  "mando": {
+   "0": "arriba",
+   "1": "abajo",
+   "2": "izquierda",
+   "3": "derecha",
+   "4": "disparo",
+   "5": "ESC"
+  },
+  "nave": {
+   "0": "unida a la base",
+   "4": "para borrar",
+   "6": "recien puesta",
+   "7": "viva"
+  },
+  "base": {
+   "4": "para borrar",
+   "6": "recien puesta",
+   "7": "esta en esta sala"
+  }
+ },
+ "param": {
+  "5965": {
+   "E": "cuadros por postura",
+   "B": "ultima postura",
+   "C": "primera postura"
+  },
+  "b41d": {
+   "A": "tipo"
+  },
+  "c290": {
+   "A": "fila del teclado",
+   "E": "bit de la tecla"
+  },
+  "c42c": {
+   "A": "letra",
+   "B": "columna",
+   "C": "fila"
+  },
+  "57f7": {
+   "H": "linea",
+   "L": "columna, de dos en dos puntos"
+  },
+  "580a": {
+   "H": "linea",
+   "L": "columna"
+  },
+  "c46e": {
+   "HL": "direccion de la VRAM",
+   "BC": "cuantos bytes",
+   "A": "con que"
+  },
+  "c488": {
+   "HL": "de donde",
+   "DE": "direccion de la VRAM",
+   "BC": "cuantos bytes"
+  },
+  "c4a6": {
+   "HL": "direccion de la VRAM",
+   "A": "el byte"
+  },
+  "c4b9": {
+   "HL": "direccion de la VRAM"
+  },
+  "c81d": {
+   "A": "en que canal",
+   "HL": "la partitura"
+  },
+  "bd92": {
+   "A": "registro del PSG",
+   "C": "valor"
+  },
+  "5a04": {
+   "A": "por cuanto",
+   "DE": "lo que se multiplica"
+  },
+  "5a14": {
+   "C": "entre cuanto",
+   "HL": "lo que se divide"
+  },
+  "55bd": {
+   "HL": "el numero",
+   "A": "cuantos bytes tiene",
+   "BC": "lo que se suma, en BCD"
+  },
+  "55b4": {
+   "HL": "desde donde",
+   "BC": "cuantos bytes"
+  },
+  "c25d": {
+   "C": "tipo",
+   "A": "postura"
+  },
+  "c326": {
+   "B": "fila",
+   "C": "columna"
+  },
+  "527b": {
+   "HL": "direccion de la VRAM",
+   "BC": "cuantos bytes",
+   "A": "con que"
+  },
+  "5282": {
+   "HL": "de donde",
+   "DE": "direccion de la VRAM",
+   "BC": "cuantos bytes"
+  },
+  "551b": {
+   "A": "columna"
+  },
+  "5638": {
+   "HL": "el nuevo",
+   "DE": "el que se guarda",
+   "B": "cuantos bytes"
+  },
+  "485d": {
+   "A": "tipo"
+  },
+  "46b8": {
+   "B": "tipo"
+  }
+ },
+ "deja": {
+  "57f7": {
+   "HL": [
+    "la loseta del mapa",
+    "*loseta"
+   ]
+  },
+  "59ac": {
+   "A": "numero al azar"
+  },
+  "5a04": {
+   "HL": "el producto"
+  },
+  "5a14": {
+   "HL": "el cociente"
+  },
+  "c25d": {
+   "DE": "sus colores",
+   "HL": "su dibujo",
+   "BC": "alto y ancho"
+  },
+  "c326": {
+   "HL": "direccion de la VRAM"
+  },
+  "4846": {
+   "A": "la entrada de la zona"
+  },
+  "c4b9": {
+   "A": "lo que hay pintado"
+  },
+  "485d": {
+   "BC": "sus puntos"
+  }
+ }
+}

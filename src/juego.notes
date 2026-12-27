@@ -1,0 +1,4848 @@
+# Generado por tools/anota.py a partir de src/juego.mano. No se edita.
+L 0x4003 arranque Pone la pila y borra las variables
+L 0x4017 a_empezar El titulo y otra partida
+L 0x405E vuelta La vuelta principal
+L 0x409D mira_s_y_pausa S quita el truco y STOP para la partida
+L 0x40B0 acaba_partida Guarda el record y vuelve al titulo
+L 0x40BE pone_truco O, P, E, R y A a la vez: morir pasa a no hacer nada
+L 0x40C8 quita_truco La S: se vuelve a morir
+L 0x40D2 pausa Espera a que suelten STOP, lo pulsen y lo suelten
+L 0x40E4 mueve_al_jugador Lee el mando y mueve la nave, con la base o sin ella
+L 0x417E gravedad Cada cuatro vueltas, la nave baja como si se pulsara abajo
+L 0x4194 derecha Un paso a la derecha
+L 0x41E5 izquierda Un paso a la izquierda
+L 0x4237 arriba Sube; si estaba en la base, se separa
+L 0x4268 abajo Baja; si cae justo encima de la base, se posa
+L 0x4289 dispara Un laser mas, y sube la temperatura
+L 0x4322 mueve_lasers Enfria el laser y mueve los disparos dos veces
+L 0x4345 paso_de_lasers Los siete disparos, un paso
+L 0x4364 mueve_laser Alarga la raya por delante y la borra por detras
+L 0x4450 borra_lasers Borra de la pantalla los siete disparos
+L 0x4461 borra_laser Borra la raya entera de un disparo
+L 0x44AF pinta_temperatura La barra del laser en el marcador
+L 0x4517 borra_fichas Las doce fichas, a cero
+L 0x4540 olvida_pantalla El mapa anterior a 0xFF, para que se pinte todo
+L 0x454E se_posa Si la nave esta justo encima de la base, queda unida
+L 0x4578 mira_base_debajo Mira si la base estorba a la nave
+L 0x4588 a_la_altura_de_la_base NZ si la nave llega a la altura de la base
+L 0x45A1 a_la_altura_de_la_base_2 Lo mismo, contando el borde
+L 0x45B7 base_a_la_derecha NZ si la base corta el paso por la derecha
+L 0x45D2 base_a_la_izquierda NZ si la base corta el paso por la izquierda
+L 0x45ED apunta_base Guarda la sala y el sitio de la base
+L 0x4627 partida_nueva Base en la sala 1, 5000 de fuerza y nivel 0
+L 0x4657 borra_sala Quita todas las fichas y los disparos, menos la nave
+L 0x46B8 da_puntos Suma los puntos del tipo B
+L 0x46D1 pinta_record Escribe el record
+L 0x46E9 gasta_fuerza Con la nave suelta, cada 160 vueltas gasta 4 de fuerza
+L 0x4721 pinta_nivel Escribe el nivel
+L 0x4728 muere Una vida menos; sin vidas, al titulo
+L 0x475D explota_la_nave La nave revienta, en cuatro posturas
+L 0x4783 espera_16384 Cuenta 16384
+L 0x478C vuelve_a_salir Nave y base en la entrada de la ultima zona
+L 0x47F8 base_perdida Un laser ha dado a la base: vuelve a la entrada de la zona
+L 0x4821 pone_base Crea la base y la hace explotar donde estaba
+L 0x4846 busca_entrada A, la ultima entrada de zona por la que ha pasado la base
+L 0x485D puntos_de_tipo BC, los puntos del tipo A
+L 0x486A se_abre_la_trampilla Al posarse en una sala con trampilla, la pone
+L 0x4886 ya_hay_trampilla Z si la trampilla ya esta puesta
+L 0x48AC pone_trampilla Crea la trampilla de la sala
+L 0x48D6 abre_hueco Marca como suelo las cinco losetas de la trampilla
+L 0x48EC suena_despegue El sonido de separarse
+L 0x48F2 en_la_trampilla NZ si la base esta sobre la trampilla de la sala
+L 0x4925 final El mensaje a la nave Explorer, que corre por la pantalla
+L 0x498A borra_dos_tercios Borra la banda del mensaje
+L 0x49AC corre_mensaje Mete la letra A por la derecha y corre el texto
+L 0x49F5 demo En la demostracion, el mando sale de una grabacion
+L 0x4A0A graba_demo Lee de la grabacion cuanto dura cada mando
+L 0x527B llena_vram FILVRM
+L 0x5282 copia_a_vram LDIRVM
+L 0x5289 colores_del_rotulo Colores de la banda del rotulo del titulo
+L 0x5297 rotulo_que_gira El rotulo LAST MISSION da vueltas hasta que pulsan S
+L 0x537A paso_de_escala Cuantas lineas del rotulo se saltan
+L 0x5389 monta_rotulo Monta el rotulo con la altura de este momento
+L 0x53C0 linea_del_rotulo Copia una linea del rotulo
+L 0x53DC linea_origen HL, la linea A del dibujo del rotulo
+L 0x53E9 linea_destino HL, la linea A del sitio donde se monta
+L 0x53FE nada Un ret: no hace nada
+L 0x5429 vuelca_rotulo El rotulo montado, a la VRAM
+L 0x5442 borra_montaje El sitio donde se monta, a cero
+L 0x545B sube_por_la_izquierda El montacargas de las salas que suben por la izquierda
+L 0x5472 sube_por_la_derecha El montacargas de las salas que suben por la derecha
+L 0x5487 sube_de_planta Lleva la nave y la base a la planta de arriba
+L 0x54E3 espera_subida Una espera mas corta cada vez
+L 0x54F6 una_vida_mas Otra vida, y la escribe
+L 0x551B pone_montacargas La ficha del montacargas, en la columna A
+L 0x5539 sube_un_punto Nave, base y montacargas, una linea mas arriba
+L 0x5550 llega_arriba Z si la nave esta en la linea 0
+L 0x555A coloca_en_la_nueva Coloca la nave, la base y el montacargas en la sala de arriba
+L 0x55A2 quita_las_demas Marca para borrar las otras nueve fichas
+L 0x55B4 pon_a_cero BC bytes a cero desde HL
+L 0x55BD suma_y_escribe Suma BC a la cifra BCD de HL y la escribe
+L 0x55E2 suma_bcd Suma B bytes en BCD
+L 0x55F5 escribe_bcd Escribe B bytes en BCD, sin los ceros de delante
+L 0x5601 dos_cifras Escribe las dos cifras del byte HL
+L 0x5613 una_cifra Escribe la cifra A
+L 0x5638 guarda_el_mayor Copia HL en DE si es mayor
+L 0x57D4 letra_del_marcador Escribe la letra A y avanza una columna
+L 0x57E8 escribe_texto Escribe el texto HL: columna, fila, letras y un 0
+L 0x57F5 escribe_teclas Lo mismo
+L 0x57F7 dir_mapa HL, la loseta donde caen los puntos H y L
+L 0x580A a_losetas B y C, la fila y la columna de H y L
+L 0x581C hay_pared_derecha NZ si algo corta el paso por la derecha
+L 0x5880 hay_pared_izquierda NZ si algo corta el paso por la izquierda
+L 0x58DE hay_techo NZ si algo corta el paso por arriba
+L 0x5907 hay_suelo NZ si algo corta el paso por abajo
+L 0x5923 columna_siguiente Z si se acaba la pantalla
+L 0x5933 no_se_mueve_en_x La nave y la base se quedan en su columna
+L 0x594C no_se_mueve_en_y La nave y la base se quedan en su linea
+L 0x5965 anima_una Postura siguiente, de C a B, cada E pasos; con acarreo al cambiar
+L 0x59AC azar Un numero al azar en A
+L 0x59CD mueve_enemigo Anima al enemigo y llama a la rutina de su guion
+L 0x5A04 multiplica HL = A x DE
+L 0x5A14 divide HL = HL entre C
+L 0x5A41 laser_da_en_algo Mira si el disparo toca a alguien, y lo revienta
+L 0x5B27 punta_dentro Z si la punta del laser cae dentro de la ficha
+L 0x5B56 entre_b_y_c Z si E esta entre B y C
+L 0x5B60 nada_2 Un ret: no hace nada
+L 0x5B61 choca_con_alguien Sin acarreo si la nave toca a un enemigo
+L 0x5B95 se_tocan Sin acarreo si se cortan los rectangulos de IX e IY
+L 0x5BC0 choca_entre_ellos Acarreo si el enemigo toca a otro; si es la base, la pierde
+L 0xB40A avanza Suma las dos velocidades a la posicion
+L 0xB41D busca_hueco IX, una ficha libre para el tipo A; acarreo si no hay
+L 0xB459 repinta_ficha Borra la ficha de la pantalla sin quitarla
+L 0xB4A7 monta_decorado Monta el decorado de la sala con sus piezas
+L 0xB51D crea_gente Crea a los enemigos de la sala
+L 0xB589 rutinas_sala Ejecuta las rutinas propias de la sala
+L 0xB5A5 rutina_iy Salta a la que apunta IY
+L 0xB5AC ficha_de_sala Llena una ficha con los siete bytes de la sala
+L 0xB5F8 sale_por_la_derecha Si la nave pasa del borde, entra en la sala de la derecha
+L 0xB64F sale_por_la_izquierda Si la nave llega al borde, entra en la sala de la izquierda
+L 0xB694 sale_por_arriba Entra en la sala de arriba, y un nivel mas
+L 0xB6CF sale_por_abajo Entra en la sala de abajo, y un nivel menos
+L 0xB709 borra_enemigos Las diez fichas de los demas, a cero
+L 0xB717 ya_esta_ese_tipo Acarreo si ya hay una ficha de ese tipo
+L 0xB73F pasa_por_la_izquierda Z si la base estorba en la salida de la izquierda
+L 0xB767 pasa_por_la_derecha Z si la base estorba en la salida de la derecha
+L 0xB789 mueve_enemigos Los diez enemigos, uno a uno
+L 0xB7A9 g_recorrido Sigue su recorrido, tramo a tramo
+L 0xB7E8 g_al_azar Anda al azar y se vuelve al chocar
+L 0xB830 avanza_si_puede Avanza; si choca, se queda; Z si ha avanzado
+L 0xB83E ha_chocado Z si no toca nada: ni ficha, ni borde, ni pared
+L 0xB89B vuelve_atras La posicion nueva vuelve a ser la anterior
+L 0xB8C1 g_se_acaba Acaba de reventar: desaparece
+L 0xB8CB g_persigue Va hacia la nave; si choca, un rato al azar
+L 0xB943 g_quieto No se mueve
+L 0xB944 g_suelta_bola Al llegar a su ultima postura suelta algo que cae
+L 0xB98D ya_hay_bola Acarreo si ya hay una cayendo
+L 0xB9B0 g_misil Viene de la derecha, a la altura de la nave
+L 0xBA13 g_canon El canon del suelo: apunta y dispara
+L 0xBA1A apunta_canon La postura del canon, segun donde esta la nave
+L 0xBA57 dispara_canon A veces suelta una bala desde la boca del canon
+L 0xBACE g_bala La bala del canon: sube cada vez menos y luego cae
+L 0xBB20 titulo El titulo: musica, teclas y rotulo; luego el marcador
+L 0xBD52 interrupcion Toca la musica y descuenta el retardo del laser
+L 0xBD5E inicia_pantalla SCREEN 2, la interrupcion y los sprites
+L 0xBD84 nada_3 Un ret: no hace nada
+L 0xBD85 pon_interrupcion Pone el gancho 0xFD9F
+L 0xBD92 pon_psg Escribe C en el registro A del PSG
+L 0xBD9A borra_vram Dibujos y colores, a cero
+L 0xBDAE pinta_fichas Pinta las doce fichas
+L 0xBDD9 pinta_ficha Pinta una ficha en su sitio nuevo
+L 0xBDE5 trae_ficha La ficha, a la zona de trabajo 0xDDCA
+L 0xBDF2 devuelve_ficha La zona de trabajo, a su ficha
+L 0xBDFF pinta_trabajo Losetas o sprites, segun el tipo
+L 0xBEB6 esconde_nave Los cuatro sprites de la nave, fuera de la pantalla
+L 0xBED6 no_ha_cambiado Acarreo si la ficha esta igual que antes
+L 0xBF0D lo_nuevo_a_viejo La posicion nueva pasa a ser la anterior
+L 0xBF1A lo_viejo_a_nuevo La anterior vuelve a ser la nueva
+L 0xBF28 ancho_en_puntos El ancho del rectangulo, por ocho
+L 0xBF35 dibuja_figura Monta la figura y la vuelca, borrando la de antes
+L 0xBF97 el_menor B, el menor de A y B
+L 0xBF9B el_mayor B, el mayor de A y B
+L 0xBF9F rectangulo Las losetas que cogen la posicion vieja y la nueva; acarreo si no se ve
+L 0xC06D estampa Estampa la figura linea a linea
+L 0xC0AF linea_de_figura Una linea de puntos de la figura, con su color
+L 0xC105 vuelca_rectangulo Lleva a la VRAM lo montado
+L 0xC14A bordes_del_rectangulo Las filas que no empiezan o no acaban en loseta entera
+L 0xC25D busca_dibujo Del tipo y la postura, el dibujo y su tamano
+L 0xC290 mira_tecla Fila A del teclado, teclas E: NZ si estan pulsadas
+L 0xC29D tecla_pausa Fila 7, bit 4: STOP
+L 0xC2AB tecla_s Fila 5, bit 0: la S
+L 0xC2B2 lee_mando 0xDE51: los dos mandos, el cursor y las teclas de 0x5C0E
+L 0xC2F1 suma_direccion Anade la direccion A del mando
+L 0xC300 suma_disparo Anade el disparo
+L 0xC311 pon_pantalla SCREEN 2 y sprites de 16 x 16
+L 0xC326 dir_vram HL, la direccion de la VRAM de la columna C y la fila B
+L 0xC3CC pinta_cambios Pinta las losetas que han cambiado
+L 0xC42C pon_letra Una letra, con su color, en la columna B y la fila C
+L 0xC46E llena_vram_a BC bytes de VRAM con A
+L 0xC488 vuelca BC bytes de HL a la VRAM
+L 0xC4A6 un_byte_a_vram A en la direccion HL de la VRAM
+L 0xC4B9 lee_vram A, el byte HL de la VRAM
+L 0xC4C8 chgmod Cambia de pantalla
+L 0xC4CB chgclr Cambia los colores
+L 0xC4CE gtstck La palanca del mando A
+L 0xC4D1 gttrig El disparo del mando A
+L 0xC4DD snsmat Una fila del teclado
+L 0xC4E0 salta_ix jp (ix)
+L 0xC7BD pon_musica HL, DE y BC, las tres partituras
+L 0xC7EB pon_efecto Efecto en el canal que este libre
+L 0xC801 canal_libre Z si el canal A no esta sonando
+L 0xC81D pon_canal La partitura HL en el canal A
+L 0xC871 toca Un paso de los tres canales y sus registros del PSG
+L 0xC898 escribe_psg Periodos, volumenes, mezcla y ruido
+L 0xC92B paso_canal Un paso de un canal: dura la nota o lee la orden siguiente
+L 0xC961 envolvente_volumen Suma al volumen el dato siguiente; 0x80 repite y 0x81 acaba
+L 0xC9A7 envolvente_tono Lo mismo con el periodo
+L 0xC9F8 lee_orden Ejecuta la orden siguiente de la partitura
+L 0xCA0B mus_fin Orden 0: fin
+L 0xCA15 mus_llama Orden 2: llama a otra partitura
+L 0xCA26 mus_nota Orden 4: nota, con su periodo y lo que dura
+L 0xCA6D mus_volumen Orden 6: volumen
+L 0xCA76 mus_sin_ruido Orden 10: quita el ruido del canal
+L 0xCA93 mus_ruido Orden 8: pone el ruido en el canal
+L 0xCAB0 mus_periodo_ruido Orden 12: periodo del ruido
+L 0xCABB mus_env_volumen Orden 14: envolvente de volumen
+L 0xCACE mus_env_tono Orden 16: envolvente de tono
+L 0xCAE1 mus_salta Orden 18: sigue en otra direccion
+L 0xCAED mus_vuelve Orden 20: vuelve de la llamada
+L 0xCB12 mus_registro Orden 22: escribe un registro del PSG
+L 0xCB1E sigue_partitura Apunta por donde va la partitura
+L 0xCB27 mete_vuelta Guarda DE en la pila del canal
+L 0xCB38 saca_vuelta Saca DE de la pila del canal
+D 0x4000 0x4003 entrada Un jp a 0x4003, que nadie usa: el cargador salta derecho alli
+D 0x450F 0x4517 medias_barras La linea de una loseta a medio llenar, de 0 a 7 puntos
+D 0x4525 0x4540 restos_borra Codigo que nadie llama: el mapa de losetas y lo montado, a cero
+D 0x46A9 0x46B8 restos_repinta Codigo que nadie llama: borra de la pantalla la nave y la base
+D 0x4976 0x4977 suelto Un ret que nadie ejecuta
+D 0x497A 0x498A restos_final Codigo que nadie llama: el mensaje final se repetia y a la segunda acababa
+D 0x4A30 0x4A5B restos_grabador Codigo que nadie llama: grababa la demostracion mientras se jugaba
+D 0x4A5B 0x4A6A restos_grabador_2 Sigue: al cambiar el mando apunta el nuevo
+D 0x4A6A 0x526C demostracion La demostracion: cuanto dura cada mando, y cual es
+D 0x526C 0x527B restos_bios Restos: dos saltos a la BIOS de otra version
+D 0x53FF 0x5429 restos_rotulo Codigo que nadie llama: borraba las lineas de encima y de debajo del rotulo
+D 0x5450 0x545B variables_rotulo Lo que lleva la cuenta del rotulo del titulo
+D 0x5615 0x562B quita_ceros Codigo que se salta: quitaba los ceros de delante de los numeros
+D 0x5654 0x57D4 figuras Por cada tipo, donde estan sus posturas; y por cada postura, donde esta su dibujo
+D 0x57E5 0x57E8 suelto_2 Un salto que nadie usa
+D 0x5A03 0x5A04 suelto_3 Un ret que nadie ejecuta
+D 0x5C02 0x5C0E no_les_hace_nada Los 11 tipos a los que no hace nada el laser
+D 0x5C0E 0x5C1B teclas Las seis teclas: bit y fila de ESC, ESPACIO, P, O, A y Q
+D 0x5C1B 0x5C21 pozo_a_la_derecha Salas con el pozo a la derecha: cuantas y cuales
+D 0x5C21 0x5C27 pozo_a_la_izquierda Salas con el pozo a la izquierda: cuantas y cuales
+D 0x5C27 0x5CEF tabla_salas Donde esta la ficha de cada sala; la 0 es la del titulo
+D 0x5CEF 0x5D27 puntos Los puntos de cada tipo, en BCD: 100 mas por cada dos tipos
+D 0x5D27 0x5D33 entradas Las 11 salas en las que se vuelve a empezar, y 0xFF
+D 0x5D33 0x5D48 trampillas Las nueve salas con trampilla; detras, donde se escriben los puntos, el record, la fuerza y el nivel
+D 0x5D48 0x5D58 marcador Donde se escribe cada cosa del marcador, y las cifras del nivel y las vidas
+D 0x5D58 0x5D5F sitio_de_la_base Donde esta la base: sala, tipo, postura, columna, linea y nivel
+D 0x5D5F 0x678D fichas_salas La ficha de cada sala: cuatro salidas (arriba, derecha, abajo, izquierda), cuantos enemigos, siete bytes de cada uno, cuantas rutinas y sus direcciones
+D 0x678D 0x679B sueltan Las fichas de la bola y de la bala recien soltadas
+D 0x679B 0x690C guiones El guion de cada enemigo: ritmo, posturas a cada lado, rutina, y su recorrido por tramos
+D 0x690C 0x6C8C sprites Los 28 dibujos de sprite de la nave
+D 0x6C8C 0x843F dibujos Los dibujos de los demas, y los colores de cada linea
+D 0x843F 0x8C3F losetas Las 256 losetas, ocho bytes cada una
+D 0x8C3F 0x943F colores_losetas Sus colores
+D 0x943F 0x9B71 piezas Las piezas de los decorados: ancho, alto y sus losetas; la 0 deja ver lo de debajo
+D 0x9B71 0xB352 decorados Los decorados: cuantas piezas, y por cada una columna, fila y la pieza (desde 0x943F)
+D 0xB352 0xB40A tabla_decorados Donde empieza el decorado de cada sala, desde 0x9B71
+D 0xB471 0xB4A7 restos_dibujo Codigo que nadie llama: otra manera de buscar la linea y el dibujo de una ficha
+D 0xB8A8 0xB8C1 restos_atras Codigo que nadie llama: deshace el movimiento, el tipo y la postura
+D 0xBA11 0xBA13 misiles Los dos tipos de misil
+D 0xBBBC 0xBD52 lineas_vram Donde empieza en la VRAM cada una de las lineas; solo lo usaba codigo que ya nadie llama
+D 0xBEC6 0xBED6 sprites_nave Los atributos de los cuatro sprites de la nave
+D 0xC24F 0xC25D variables_dibujo Lo que hace falta para las filas partidas; detras, un resto que multiplica por 32
+D 0xC297 0xC29D restos_bs Codigo que nadie llama: miraba la tecla BS
+D 0xC2A4 0xC2AB restos_espacio Codigo que nadie llama: miraba el espacio
+D 0xC309 0xC311 direcciones Los bits del mando de las ocho direcciones de la palanca
+D 0xC32D 0xC3CC restos_biblioteca Codigo que nadie llama: quitar sprites, repintar una ficha y una barra horizontal
+D 0xC462 0xC46E restos_bios_2 Codigo que nadie llama: DISSCR y ENASCR
+D 0xC4A0 0xC4A6 restos_bios_3 Codigo que nadie llama: LDIRMV
+D 0xC4D4 0xC4DD restos_bios_4 Codigo que nadie llama: WRTVDP, CHSNS y CHGET
+D 0xC4E2 0xC642 letras Los dibujos de las letras
+D 0xC642 0xC7A2 colores_letras Sus colores
+D 0xC7A2 0xC7A4 silencio Una partitura vacia
+D 0xC7A4 0xC7BD ordenes_musica La rutina de cada orden de la partitura, y una envolvente que no hace nada
+D 0xCB49 0xD6D5 musica La musica del titulo y del final, en tres canales, con sus envolventes
+D 0xD6D5 0xD6D8 envolvente_sin_uso Una envolvente que no usa nadie
+D 0xD6D8 0xD7BD efectos Los nueve efectos y sus envolventes
+D 0xD7BD 0xD8B2 texto_marcador El marcador: siete lineas de texto
+D 0xD8B2 0xD92B texto_teclas Las teclas y S PARA COMENZAR
+D 0xD92B 0xDB2C texto_final El mensaje a la nave Explorer, y detras lo que quedaba en la memoria
+D 0xDB2C 0xDC3B restos_memoria Restos: un programa de grabar en cinta, una lista de ceros y la pila
+D 0xDC3B 0xDD01 restos_msxdos Restos de MSX-DOS y de un programa en BASIC: PULSA RETURN, LAST-MISION y TECLEE MASTER
+C 0x4003 sin interrupciones mientras: la pila, justo debajo de las variables
+C 0x4004 la pila, justo debajo de las variables
+C 0x4007 las variables del juego
+C 0x400a la ficha de la nave
+C 0x400d 2067 bytes
+C 0x4010 0, en las variables del juego
+C 0x4012 copia las variables del juego en: la ficha de la nave
+C 0x4014 SCREEN 2, la interrupcion y los sprites
+C 0x4017 la pila, desde el principio
+C 0x401a dibujos y colores, a cero
+C 0x401d quita todas las fichas y los disparos, menos la nave
+C 0x4020 las doce fichas, a cero
+C 0x4023 el mapa anterior a 0xFF, para que se pinte todo
+C 0x4026 base en la sala 1, 5000 de fuerza y nivel 0
+C 0x4029 el titulo
+C 0x402c las doce fichas, a cero
+C 0x402f el mapa anterior a 0xFF, para que se pinte todo
+C 0x4032 1, para la sala
+C 0x4034 guarda la sala
+C 0x4037 3, para vueltas hasta que tire la gravedad
+C 0x4039 guarda vueltas hasta que tire la gravedad
+C 0x403c guarda cuenta de la gravedad, que solo se escribe
+C 0x403f monta el decorado de la sala con sus piezas
+C 0x4042 pinta las losetas que han cambiado
+C 0x4045 crea a los enemigos de la sala
+C 0x4048 0x31, para las decenas de las vidas
+C 0x404a guarda las decenas de las vidas
+C 0x404d 0x30, para las unidades de las vidas
+C 0x404f guarda las unidades de las vidas
+C 0x4052 el texto de las vidas
+C 0x4055 escribe el texto HL
+C 0x4058 la semilla del azar, a cero
+C 0x405b guarda la semilla del azar
+C 0x405e pinta las doce fichas
+C 0x4061 los diez enemigos, uno a uno
+C 0x4064 lee el mando y mueve la nave, con la base o sin ella
+C 0x4067 ejecuta las rutinas propias de la sala
+C 0x406a con la nave suelta, cada 160 vueltas gasta 4 de fuerza
+C 0x406d escribe el nivel
+C 0x4070 fila del teclado: 4
+C 0x4072 bit de la tecla: 0x10
+C 0x4074 fila A del teclado, teclas E
+C 0x4077 si: S quita el truco y STOP para la partida
+C 0x4079 fila del teclado: 4
+C 0x407b bit de la tecla: 0x20
+C 0x407d fila A del teclado, teclas E
+C 0x4080 si: S quita el truco y STOP para la partida
+C 0x4082 fila del teclado: 3
+C 0x4084 bit de la tecla: 4
+C 0x4086 fila A del teclado, teclas E
+C 0x4089 si: S quita el truco y STOP para la partida
+C 0x408b fila del teclado: 4
+C 0x408d bit de la tecla: 0x80
+C 0x408f fila A del teclado, teclas E
+C 0x4092 si: S quita el truco y STOP para la partida
+C 0x4094 fila del teclado: 2
+C 0x4096 bit de la tecla: 0x40
+C 0x4098 fila A del teclado, teclas E
+C 0x409b no: O, P, E, R y A a la vez
+C 0x409d fila 5, bit 0
+C 0x40a0 no: la S
+C 0x40a2 fila 7, bit 4
+C 0x40a5 si: adelante, a 0x40A9: el mando
+C 0x40a7 espera a que suelten STOP, lo pulsen y lo suelten
+C 0x40a9 el mando
+C 0x40ac ESC?
+C 0x40ae si: la vuelta principal
+C 0x40b0 el record, en BCD
+C 0x40b3 los puntos, en BCD
+C 0x40b6 cuantos bytes: 4
+C 0x40b8 copia HL en DE si es mayor
+C 0x40bb el titulo y otra partida
+C 0x40be 0xC9, para el principio de muere: nop o ret
+C 0x40c0 guarda el principio de muere: nop o ret
+C 0x40c3 guarda el principio de base_perdida: nop o ret
+C 0x40c6 la vuelta principal
+C 0x40c8 0, para el principio de muere: nop o ret
+C 0x40ca guarda el principio de muere: nop o ret
+C 0x40cd guarda el principio de base_perdida: nop o ret
+C 0x40d0 la vuelta principal
+C 0x40d2 espera a que la suelte
+C 0x40d5 no: espera a que suelten STOP, lo pulsen y lo suelten
+C 0x40d7 a que la pulse otra vez
+C 0x40da si: atras, a 0x40D7: a que la pulse otra vez
+C 0x40dc y a que la suelte
+C 0x40df no: atras, a 0x40DC: y a que la suelte
+C 0x40e1 la vuelta principal
+C 0x40e4 la ficha de la nave
+C 0x40e8 nave y base unidas?
+C 0x40ec no: adelante, a 0x40FD: sin acarreo si la nave toca a un enemigo
+C 0x40ee la sala donde esta la base
+C 0x40f1 la sala donde esta la base, a C
+C 0x40f2 la sala
+C 0x40f5 la sala - la sala donde esta la base
+C 0x40f6 si: adelante, a 0x40FD: sin acarreo si la nave toca a un enemigo
+C 0x40f8 la sala - la sala donde esta la base: 0x1E?
+C 0x40fa no: una vida menos
+C 0x40fd sin acarreo si la nave toca a un enemigo
+C 0x4100 una vida menos
+C 0x4103 enfria el laser y mueve los disparos dos veces
+C 0x4106 0xDE51
+C 0x4109 en la demostracion, el mando sale de una grabacion
+C 0x410c cada cuatro vueltas, la nave baja como si se pulsara abajo
+C 0x410f el mando
+C 0x4112 derecha?
+C 0x4114 si: adelante, a 0x4126: el mando
+C 0x4116 un paso a la derecha
+C 0x4119 NZ si algo corta el paso por la derecha
+C 0x411c si: adelante, a 0x4126: el mando
+C 0x411e 0xF5?
+C 0x4120 no: una vida menos
+C 0x4123 la nave y la base se quedan en su columna
+C 0x4126 el mando
+C 0x4129 izquierda?
+C 0x412b si: adelante, a 0x413D: el mando
+C 0x412d un paso a la izquierda
+C 0x4130 NZ si algo corta el paso por la izquierda
+C 0x4133 si: adelante, a 0x413D: el mando
+C 0x4135 0xF5?
+C 0x4137 no: una vida menos
+C 0x413a la nave y la base se quedan en su columna
+C 0x413d el mando
+C 0x4140 abajo?
+C 0x4142 si: adelante, a 0x4159: el mando
+C 0x4144 baja
+C 0x4147 entra en la sala de abajo, y un nivel menos
+C 0x414a si: adelante, a 0x4159: el mando
+C 0x414c NZ si algo corta el paso por abajo
+C 0x414f si: adelante, a 0x4159: el mando
+C 0x4151 0xF5?
+C 0x4153 no: una vida menos
+C 0x4156 la nave y la base se quedan en su linea
+C 0x4159 el mando
+C 0x415c arriba?
+C 0x415e si: adelante, a 0x4175: el mando
+C 0x4160 sube
+C 0x4163 entra en la sala de arriba, y un nivel mas
+C 0x4166 si: adelante, a 0x4175: el mando
+C 0x4168 NZ si algo corta el paso por arriba
+C 0x416b si: adelante, a 0x4175: el mando
+C 0x416d 0xF5?
+C 0x416f no: una vida menos
+C 0x4172 la nave y la base se quedan en su linea
+C 0x4175 el mando
+C 0x4178 disparo?
+C 0x417a un laser mas, y sube la temperatura
+C 0x417d fin de mueve_al_jugador
+C 0x417e vueltas hasta que tire la gravedad
+C 0x4181 vueltas hasta que tire la gravedad: es cero?
+C 0x4182 si: adelante, a 0x4189: vueltas hasta que tire la gravedad
+C 0x4184 vueltas hasta que tire la gravedad - 1
+C 0x4185 guarda vueltas hasta que tire la gravedad
+C 0x4188 fin de gravedad
+C 0x4189 3, para vueltas hasta que tire la gravedad
+C 0x418b guarda vueltas hasta que tire la gravedad
+C 0x418e el mando
+C 0x4191 pone: abajo
+C 0x4193 fin de gravedad
+C 0x4194 33, lo que ocupa una ficha; aqui no se usa
+C 0x4197 la ficha de la nave
+C 0x419b postura
+C 0x419e postura: es cero?
+C 0x419f no: adelante, a 0x41DC: postura nueva, uno menos
+C 0x41a1 columna
+C 0x41a4 columna + 1
+C 0x41a6 guarda columna nueva
+C 0x41a9 nave y base unidas?
+C 0x41ad no: adelante, a 0x41C1: columna de la base
+C 0x41af NZ si la base corta el paso por la derecha
+C 0x41b2 si: adelante, a 0x41BC: si la nave esta justo encima de la base
+C 0x41b4 columna
+C 0x41b7 guarda columna nueva
+C 0x41ba adelante, a 0x41D5: cuenta de la postura, uno menos
+C 0x41bc si la nave esta justo encima de la base, queda unida
+C 0x41bf no: adelante, a 0x41D5: cuenta de la postura, uno menos
+C 0x41c1 columna de la base
+C 0x41c4 columna de la base + 1
+C 0x41c6 guarda columna nueva de la base
+C 0x41c9 postura de la base
+C 0x41cc la otra postura de las orugas
+C 0x41cd postura de la base: solo los bits de 1
+C 0x41cf guarda postura nueva de la base
+C 0x41d2 guarda la sala y el sitio de la base
+C 0x41d5 cuenta de la postura, uno menos
+C 0x41d8 si la nave pasa del borde, entra en la sala de la derecha
+C 0x41db fin de derecha
+C 0x41dc postura nueva, uno menos
+C 0x41df 0, para cuenta de la postura
+C 0x41e1 guarda cuenta de la postura
+C 0x41e4 fin de derecha
+C 0x41e5 33, lo que ocupa una ficha; aqui no se usa
+C 0x41e8 la ficha de la nave
+C 0x41ec postura
+C 0x41ef postura: 6?
+C 0x41f1 no: adelante, a 0x422E: postura nueva, uno mas
+C 0x41f3 columna
+C 0x41f6 columna + 0xFF
+C 0x41f8 guarda columna nueva
+C 0x41fb nave y base unidas?
+C 0x41ff no: adelante, a 0x4213: columna de la base
+C 0x4201 NZ si la base corta el paso por la izquierda
+C 0x4204 si: adelante, a 0x420E: si la nave esta justo encima de la base
+C 0x4206 columna
+C 0x4209 guarda columna nueva
+C 0x420c adelante, a 0x4227: cuenta de la postura, uno menos
+C 0x420e si la nave esta justo encima de la base, queda unida
+C 0x4211 no: adelante, a 0x4227: cuenta de la postura, uno menos
+C 0x4213 columna de la base
+C 0x4216 columna de la base + 0xFF
+C 0x4218 guarda columna nueva de la base
+C 0x421b postura de la base
+C 0x421e la otra postura de las orugas
+C 0x421f postura de la base: solo los bits de 1
+C 0x4221 guarda postura nueva de la base
+C 0x4224 guarda la sala y el sitio de la base
+C 0x4227 cuenta de la postura, uno menos
+C 0x422a si la nave llega al borde, entra en la sala de la izquierda
+C 0x422d fin de izquierda
+C 0x422e postura nueva, uno mas
+C 0x4231 0, para cuenta de la postura
+C 0x4233 guarda cuenta de la postura
+C 0x4236 fin de izquierda
+C 0x4237 3, para vueltas hasta que tire la gravedad
+C 0x4239 guarda vueltas hasta que tire la gravedad
+C 0x423c guarda cuenta de la gravedad, que solo se escribe
+C 0x423f 33, lo que ocupa una ficha; aqui no se usa
+C 0x4242 la ficha de la nave
+C 0x4246 linea
+C 0x4249 linea + 0xFE
+C 0x424b guarda linea nueva
+C 0x424e nave y base unidas?
+C 0x4252 si: adelante, a 0x4267: la ficha de la nave
+C 0x4254 NZ si la base esta sobre la trampilla de la sala
+C 0x4257 no: adelante, a 0x4261: linea
+C 0x4259 el sonido de separarse
+C 0x425c quita la marca: nave y base unidas
+C 0x4260 fin de arriba
+C 0x4261 linea
+C 0x4264 guarda linea nueva
+C 0x4267 fin de arriba
+C 0x4268 la ficha de la nave
+C 0x426c 33, lo que ocupa una ficha; aqui no se usa
+C 0x426f nave y base unidas?
+C 0x4273 si: sale de abajo
+C 0x4274 mira si la base estorba a la nave
+C 0x4277 no: adelante, a 0x4285: si la nave esta justo encima de la base
+C 0x4279 la ficha de la nave
+C 0x427d linea
+C 0x4280 linea + 2
+C 0x4282 guarda linea nueva
+C 0x4285 si la nave esta justo encima de la base, queda unida
+C 0x4288 fin de abajo
+C 0x4289 2, para vueltas sin que se enfrie el laser
+C 0x428b guarda vueltas sin que se enfrie el laser
+C 0x428e retardo hasta el disparo siguiente
+C 0x4291 retardo hasta el disparo siguiente: es cero?
+C 0x4292 no: adelante, a 0x42B5: la temperatura del laser
+C 0x4294 la ficha de la nave
+C 0x4298 postura
+C 0x429b postura: 0?
+C 0x429d si: adelante, a 0x42A2: los siete disparos
+C 0x429f postura: 6?
+C 0x42a1 sale de dispara si no es igual
+C 0x42a2 los siete disparos
+C 0x42a6 7: para sumarlo
+C 0x42a9 7 vueltas
+C 0x42ab columna de la punta
+C 0x42ae columna de la punta: es cero?
+C 0x42af si: adelante, a 0x42C0: el efecto del laser
+C 0x42b1 IY, 7 mas: a lo que sigue
+C 0x42b3 repite desde 0x42AB, 7 vueltas: columna de la punta
+C 0x42b5 la temperatura del laser
+C 0x42b8 lee la temperatura del laser
+C 0x42b9 la temperatura del laser: 0xDF?
+C 0x42bb si: una vida menos
+C 0x42be la temperatura del laser + 1
+C 0x42bf fin de dispara
+C 0x42c0 el efecto del laser
+C 0x42c3 en que canal: 1
+C 0x42c5 la partitura HL en el canal A
+C 0x42c8 la ficha de la nave
+C 0x42cc postura
+C 0x42cf postura: 6?
+C 0x42d1 si: adelante, a 0x42E5: columna nueva
+C 0x42d3 columna nueva
+C 0x42d6 entre 2: columna nueva
+C 0x42d8 columna nueva + 4
+C 0x42da columna nueva: 0x1F?
+C 0x42dc sale de dispara si es mayor o igual
+C 0x42dd guarda columna de la punta
+C 0x42e0 guarda columna de la cola
+C 0x42e3 adelante, a 0x42F4: linea
+C 0x42e5 columna nueva
+C 0x42e8 entre 2: columna nueva
+C 0x42ea columna nueva: 3?
+C 0x42ec sale de dispara si es menor
+C 0x42ed columna nueva - 1
+C 0x42ee guarda columna de la punta
+C 0x42f1 guarda columna de la cola
+C 0x42f4 linea
+C 0x42f7 alto, en lineas
+C 0x42fa entre 2: alto, en lineas
+C 0x42fc linea + alto, en lineas
+C 0x42fd guarda linea
+C 0x4300 linea + alto, en lineas: entre 2
+C 0x4302 linea + alto, en lineas: entre 2
+C 0x4304 linea + alto, en lineas: entre 2
+C 0x4306 linea + alto, en lineas, a H
+C 0x4307 linea
+C 0x430a linea: solo los bits de 7
+C 0x430c guarda su sitio en la VRAM
+C 0x430f guarda su sitio en la VRAM, byte alto
+C 0x4312 A a cero, para 1 si ya solo se borra
+C 0x4313 guarda 1 si ya solo se borra
+C 0x4316 0x14, para retardo hasta el disparo siguiente
+C 0x4318 guarda retardo hasta el disparo siguiente
+C 0x431b postura
+C 0x431e guarda 0 va a la derecha
+C 0x4321 fin de dispara
+C 0x4322 la barra del laser en el marcador
+C 0x4325 vueltas sin que se enfrie el laser
+C 0x4328 vueltas sin que se enfrie el laser: es cero?
+C 0x4329 no: adelante, a 0x4335: retardo hasta el disparo siguiente
+C 0x432b la temperatura del laser
+C 0x432e la temperatura del laser: es cero?
+C 0x432f si: adelante, a 0x4335: retardo hasta el disparo siguiente
+C 0x4331 la temperatura del laser
+C 0x4334 la temperatura del laser - 1
+C 0x4335 retardo hasta el disparo siguiente
+C 0x4338 retardo hasta el disparo siguiente: es cero?
+C 0x4339 si: adelante, a 0x433F: los siete disparos, un paso
+C 0x433b retardo hasta el disparo siguiente - 1
+C 0x433c guarda retardo hasta el disparo siguiente
+C 0x433f los siete disparos, un paso
+C 0x4342 los siete disparos, un paso
+C 0x4345 los siete disparos
+C 0x4349 siete bytes por disparo
+C 0x434c 7 vueltas
+C 0x434e columna de la punta
+C 0x4351 columna de la punta: es cero?
+C 0x4352 si: adelante, a 0x435F
+C 0x4354 guarda DE mientras llama a mueve_laser
+C 0x4355 guarda BC mientras llama a mueve_laser
+C 0x4356 guarda IX mientras llama a mueve_laser
+C 0x4358 alarga la raya por delante y la borra por detras
+C 0x435b IX otra vez, como en 0x4356
+C 0x435d BC otra vez, como en 0x4355
+C 0x435e DE otra vez, como en 0x4354
+C 0x435f IX + DE
+C 0x4361 repite desde 0x434E, 7 vueltas: columna de la punta
+C 0x4363 fin de paso_de_lasers
+C 0x4364 0 va a la derecha
+C 0x4367 0 va a la derecha: es cero?
+C 0x4368 no: adelante, a 0x43DE: 1 si ya solo se borra
+C 0x436b 1 si ya solo se borra
+C 0x436e 1 si ya solo se borra: es cero?
+C 0x436f no: adelante, a 0x43A8: su sitio en la VRAM
+C 0x4371 su sitio en la VRAM
+C 0x4374 su sitio en la VRAM, byte alto
+C 0x4377 columna de la punta
+C 0x437a x 8: columna de la punta
+C 0x437b x 8: columna de la punta
+C 0x437c x 8: columna de la punta
+C 0x437d columna de la punta + columna + columna de la, a C
+C 0x437e B a cero: solo cuenta C
+C 0x4380 HL + BC
+C 0x4381 A, el byte HL de la VRAM
+C 0x4384 lo que hay pintado: es cero?
+C 0x4385 no: adelante, a 0x4397: dato de paso 1
+C 0x4387 el byte: 0xFF
+C 0x4389 A en la direccion HL de la VRAM
+C 0x438c columna de la punta, uno mas
+C 0x438f columna de la punta
+C 0x4392 columna de la punta: 0x1F?
+C 0x4394 si: adelante, a 0x4397: dato de paso 1
+C 0x4396 fin de mueve_laser
+C 0x4397 es 0xFF?
+C 0x4399 si: adelante, a 0x43A2: 1 si ya solo se borra
+C 0x439b A a cero, para dato de paso 1
+C 0x439c guarda dato de paso 1
+C 0x439f mira si el disparo toca a alguien, y lo revienta
+C 0x43a2 1, para 1 si ya solo se borra
+C 0x43a4 guarda 1 si ya solo se borra
+C 0x43a7 fin de mueve_laser
+C 0x43a8 su sitio en la VRAM
+C 0x43ab su sitio en la VRAM, byte alto
+C 0x43ae columna de la cola
+C 0x43b1 x 8: columna de la cola
+C 0x43b2 x 8: columna de la cola
+C 0x43b3 x 8: columna de la cola
+C 0x43b4 columna de la cola + columna + columna de la cola, a E
+C 0x43b5 D a cero: solo cuenta E
+C 0x43b7 HL + DE
+C 0x43b8 A, el byte HL de la VRAM
+C 0x43bb es 0xFF? (A, el byte HL de la VRAM)
+C 0x43bd no: adelante, a 0x43C5: dato de paso 1
+C 0x43bf A a cero, para A en la direccion HL de la VRAM
+C 0x43c0 A en la direccion HL de la VRAM
+C 0x43c3 adelante, a 0x43CD: columna de la cola
+C 0x43c5 1, para dato de paso 1
+C 0x43c7 guarda dato de paso 1
+C 0x43ca mira si el disparo toca a alguien, y lo revienta
+C 0x43cd columna de la cola
+C 0x43d0 columna de la punta
+C 0x43d3 si: adelante, a 0x43D9: columna de la punta, a cero
+C 0x43d5 columna de la cola, uno mas
+C 0x43d8 fin de mueve_laser
+C 0x43d9 columna de la punta, a cero
+C 0x43dd fin de mueve_laser
+C 0x43de 1 si ya solo se borra
+C 0x43e1 1 si ya solo se borra: es cero?
+C 0x43e2 no: adelante, a 0x441A: su sitio en la VRAM
+C 0x43e4 su sitio en la VRAM
+C 0x43e7 su sitio en la VRAM, byte alto
+C 0x43ea columna de la punta
+C 0x43ed x 8: columna de la punta
+C 0x43ee x 8: columna de la punta
+C 0x43ef x 8: columna de la punta
+C 0x43f0 columna de la punta + columna + columna de la, a E
+C 0x43f1 D a cero: solo cuenta E
+C 0x43f3 HL + DE
+C 0x43f4 A, el byte HL de la VRAM
+C 0x43f7 lo que hay pintado: es cero?
+C 0x43f8 no: adelante, a 0x4409: dato de paso 1
+C 0x43fa lo que hay pintado - 1
+C 0x43fb A en la direccion HL de la VRAM
+C 0x43fe columna de la punta, uno menos
+C 0x4401 columna de la punta
+C 0x4404 columna de la punta: 1?
+C 0x4406 si: adelante, a 0x4414: 1 si ya solo se borra
+C 0x4408 fin de mueve_laser
+C 0x4409 es 0xFF?
+C 0x440b si: adelante, a 0x4414: 1 si ya solo se borra
+C 0x440d A a cero, para dato de paso 1
+C 0x440e guarda dato de paso 1
+C 0x4411 mira si el disparo toca a alguien, y lo revienta
+C 0x4414 1, para 1 si ya solo se borra
+C 0x4416 guarda 1 si ya solo se borra
+C 0x4419 fin de mueve_laser
+C 0x441a su sitio en la VRAM
+C 0x441d su sitio en la VRAM, byte alto
+C 0x4420 columna de la cola
+C 0x4423 x 8: columna de la cola
+C 0x4424 x 8: columna de la cola
+C 0x4425 x 8: columna de la cola
+C 0x4426 columna de la cola + columna + columna de la cola, a E
+C 0x4427 D a cero: solo cuenta E
+C 0x4429 HL + DE
+C 0x442a A, el byte HL de la VRAM
+C 0x442d es 0xFF? (A, el byte HL de la VRAM)
+C 0x442f no: adelante, a 0x4437: dato de paso 1
+C 0x4431 A a cero, para A en la direccion HL de la VRAM
+C 0x4432 A en la direccion HL de la VRAM
+C 0x4435 adelante, a 0x443F: columna de la cola
+C 0x4437 1, para dato de paso 1
+C 0x4439 guarda dato de paso 1
+C 0x443c mira si el disparo toca a alguien, y lo revienta
+C 0x443f columna de la cola
+C 0x4442 columna de la punta
+C 0x4445 no: adelante, a 0x444C: columna de la cola, uno menos
+C 0x4447 columna de la punta, a cero
+C 0x444b fin de mueve_laser
+C 0x444c columna de la cola, uno menos
+C 0x444f fin de mueve_laser
+C 0x4450 los siete disparos
+C 0x4454 siete bytes por disparo
+C 0x4457 7 vueltas
+C 0x4459 borra la raya entera de un disparo
+C 0x445c IX, 7 mas: a lo que sigue
+C 0x445e repite desde 0x4459, 7 vueltas: borra la raya entera de un disparo
+C 0x4460 fin de borra_lasers
+C 0x4461 columna de la punta
+C 0x4464 columna de la punta: es cero?
+C 0x4465 sale de borra_laser si es cero: columna de la punta
+C 0x4466 guarda HL mientras llama a un_byte_a_vram
+C 0x4467 guarda DE mientras llama a un_byte_a_vram
+C 0x4468 guarda BC mientras llama a un_byte_a_vram
+C 0x4469 su sitio en la VRAM
+C 0x446c su sitio en la VRAM, byte alto
+C 0x446f columna de la punta
+C 0x4472 x 8: columna de la punta
+C 0x4473 x 8: columna de la punta
+C 0x4474 x 8: columna de la punta
+C 0x4475 columna de la punta + columna + columna de la, a E
+C 0x4476 D a cero: solo cuenta E
+C 0x4478 HL + DE
+C 0x4479 0 va a la derecha
+C 0x447c 0 va a la derecha: es cero?
+C 0x447d si: adelante, a 0x4499: columna de la punta
+C 0x447f columna de la cola
+C 0x4482 columna de la punta
+C 0x4485 columna de la cola, a B
+C 0x4486 columna de la cola + 1
+C 0x4487 A a cero, para A en la direccion HL de la VRAM
+C 0x4488 una columna a la derecha
+C 0x448b A en la direccion HL de la VRAM
+C 0x448e HL + DE
+C 0x448f repite desde 0x448B, B vueltas: A en la direccion HL de la VRAM
+C 0x4491 columna de la punta, a cero
+C 0x4495 BC otra vez, como en 0x4468
+C 0x4496 DE otra vez, como en 0x4467
+C 0x4497 HL otra vez, como en 0x4466
+C 0x4498 fin de borra_laser
+C 0x4499 columna de la punta
+C 0x449c columna de la cola
+C 0x449f columna de la punta, a B
+C 0x44a0 columna de la punta + 1
+C 0x44a1 una columna a la izquierda
+C 0x44a4 A a cero, para A en la direccion HL de la VRAM
+C 0x44a5 A en la direccion HL de la VRAM
+C 0x44a8 sin acarreo, para restar bien
+C 0x44a9 HL - DE
+C 0x44ab repite desde 0x44A5, B vueltas: A en la direccion HL de la VRAM
+C 0x44ad atras, a 0x4491: columna de la punta, a cero
+C 0x44af fila 19, columna 24 y dos lineas: la barra del marcador
+C 0x44b2 la temperatura del laser
+C 0x44b5 entre 32: la temperatura del laser
+C 0x44b7 entre 32: la temperatura del laser
+C 0x44b9 entre 32: la temperatura del laser
+C 0x44bb entre 32: la temperatura del laser
+C 0x44bd entre 32: la temperatura del laser
+C 0x44bf la temperatura del laser: es cero?
+C 0x44c0 sin interrupciones mientras: una loseta a la derecha
+C 0x44c1 si: adelante, a 0x44E6: la temperatura del laser
+C 0x44c3 la temperatura del laser, a B
+C 0x44c4 una loseta a la derecha
+C 0x44c7 la direccion de la VRAM, byte bajo
+C 0x44c8 al VDP
+C 0x44ca la direccion de la VRAM, byte alto
+C 0x44cb solo 14 bits de direccion
+C 0x44cd bit 6: es para escribir
+C 0x44cf al VDP
+C 0x44d1 una linea llena
+C 0x44d3 tiempo muerto: el VDP no va mas deprisa
+C 0x44d4 tiempo muerto: el VDP no va mas deprisa
+C 0x44d5 a la VRAM
+C 0x44d7 tiempo muerto: el VDP no va mas deprisa
+C 0x44d8 tiempo muerto: el VDP no va mas deprisa
+C 0x44d9 a la VRAM
+C 0x44db tiempo muerto: el VDP no va mas deprisa
+C 0x44dc tiempo muerto: el VDP no va mas deprisa
+C 0x44dd a la VRAM
+C 0x44df tiempo muerto: el VDP no va mas deprisa
+C 0x44e0 tiempo muerto: el VDP no va mas deprisa
+C 0x44e1 a la VRAM
+C 0x44e3 fila 19 + una loseta a la derecha
+C 0x44e4 repite desde 0x44C7, B vueltas: la direccion de la VRAM, byte bajo
+C 0x44e6 la temperatura del laser
+C 0x44e9 la temperatura del laser: solo los bits de 0x1F
+C 0x44eb la temperatura del laser: entre 2
+C 0x44ed la temperatura del laser: entre 2
+C 0x44ef cambia al otro juego de registros: H a cero: solo cuenta L
+C 0x44f0 la temperatura del laser, a L
+C 0x44f1 H a cero: solo cuenta L
+C 0x44f3 los dibujos de una barra a medio llenar
+C 0x44f6 HL + los dibujos de una barra a medio llenar
+C 0x44f7 lee el byte que toca
+C 0x44f8 vuelve a los de antes: al VDP
+C 0x44f9 los dibujos de una barra a medio llenar, a C
+C 0x44fa los dibujos de una barra a medio llenar, byte bajo, a A
+C 0x44fb al VDP
+C 0x44fd los dibujos de una barra a medio llenar, byte alto, a A
+C 0x44fe solo 14 bits de direccion
+C 0x4500 bit 6: es para escribir
+C 0x4502 al VDP
+C 0x4504 los dibujos de una barra a medio llenar, a A
+C 0x4505 4 vueltas
+C 0x4507 a la VRAM
+C 0x4509 tiempo muerto: el VDP no va mas deprisa
+C 0x450a tiempo muerto: el VDP no va mas deprisa
+C 0x450b repite desde 0x4507, 4 vueltas: a la VRAM
+C 0x450d vuelven las interrupciones, y con ellas la musica
+C 0x450e fin de pinta_temperatura
+C 0x4517 la ficha de la nave
+C 0x451a la columna de la nave
+C 0x451d 395 bytes
+C 0x4520 0, en la ficha de la nave
+C 0x4522 copia la ficha de la nave en: la columna de la nave
+C 0x4524 fin de borra_fichas
+C 0x4540 el mapa de losetas de la sala
+C 0x4543 el mapa de losetas de la sala, una despues
+C 0x4546 543 bytes
+C 0x4549 0xFF, en el mapa de losetas de la sala
+C 0x454b copia el mapa de losetas de la sala en: el mapa de losetas de la sala
+C 0x454d fin de olvida_pantalla
+C 0x454e la sala donde esta la base
+C 0x4551 la sala
+C 0x4554 la sala donde esta la base, contra la sala
+C 0x4555 sale de se_posa si no es igual (la sala donde esta la base)
+C 0x4556 la ficha de la nave
+C 0x455a linea
+C 0x455d alto, en lineas
+C 0x4560 linea de la base
+C 0x4563 sale de se_posa si no es igual (linea de la base)
+C 0x4564 columna
+C 0x4567 columna - 1
+C 0x4568 columna de la base
+C 0x456b sale de se_posa si no es igual (columna de la base)
+C 0x456c nave y base unidas?
+C 0x4570 al posarse en una sala con trampilla, la pone
+C 0x4573 pone la marca: nave y base unidas
+C 0x4577 fin de se_posa
+C 0x4578 NZ si la nave llega a la altura de la base
+C 0x457b sale de mira_base_debajo si a_la_altura_de_la_base vuelve con Z
+C 0x457c columna nueva
+C 0x457f columna nueva de la base
+C 0x4582 si: adelante, a 0x45BB: columna nueva de la base
+C 0x4585 adelante, a 0x45D6: columna nueva
+C 0x4588 la base esta en esta sala?
+C 0x458c no: sale de a_la_altura_de_la_base
+C 0x458d linea nueva
+C 0x4590 alto, en lineas
+C 0x4593 linea nueva + 1
+C 0x4594 linea nueva de la base
+C 0x4597 si: adelante, a 0x459D: A = 0: la nave pasa por encima
+C 0x4599 A = 1: la nave llega a la altura de la base
+C 0x459b sin acarreo; Z si A es cero
+C 0x459c fin de a_la_altura_de_la_base
+C 0x459d A = 0: la nave pasa por encima
+C 0x459f sin acarreo; Z si A es cero
+C 0x45a0 fin de a_la_altura_de_la_base
+C 0x45a1 la base esta en esta sala?
+C 0x45a5 no: sale de a_la_altura_de_la_base_2
+C 0x45a6 linea nueva
+C 0x45a9 alto, en lineas
+C 0x45ac linea nueva de la base
+C 0x45af si: atras, a 0x459D: A = 0: la nave pasa por encima
+C 0x45b1 si: atras, a 0x459D: A = 0: la nave pasa por encima
+C 0x45b3 A = 1: la nave llega a la altura de la base
+C 0x45b5 sin acarreo; Z si A es cero
+C 0x45b6 fin de a_la_altura_de_la_base_2
+C 0x45b7 lo mismo, contando el borde
+C 0x45ba sale de base_a_la_derecha si a_la_altura_de_la_base_2 vuelve con Z
+C 0x45bb columna nueva de la base
+C 0x45be columna nueva
+C 0x45c1 entre 2: columna nueva
+C 0x45c3 ancho, en columnas dobles
+C 0x45c6 si: adelante, a 0x45CE: A = 1: la base corta el paso
+C 0x45c8 si: adelante, a 0x45CE: A = 1: la base corta el paso
+C 0x45ca A = 0: hay sitio
+C 0x45cc sin acarreo; Z si A es cero
+C 0x45cd fin de base_a_la_derecha
+C 0x45ce A = 1: la base corta el paso
+C 0x45d0 sin acarreo; Z si A es cero
+C 0x45d1 fin de base_a_la_derecha
+C 0x45d2 lo mismo, contando el borde
+C 0x45d5 sale de base_a_la_izquierda si a_la_altura_de_la_base_2 vuelve con Z
+C 0x45d6 columna nueva
+C 0x45d9 columna nueva de la base
+C 0x45dc entre 2: columna nueva de la base
+C 0x45de ancho de la base
+C 0x45e1 si: adelante, a 0x45E9: A = 1: la base corta el paso
+C 0x45e3 si: adelante, a 0x45E9: A = 1: la base corta el paso
+C 0x45e5 A = 0: hay sitio
+C 0x45e7 sin acarreo; Z si A es cero
+C 0x45e8 fin de base_a_la_izquierda
+C 0x45e9 A = 1: la base corta el paso
+C 0x45eb sin acarreo; Z si A es cero
+C 0x45ec fin de base_a_la_izquierda
+C 0x45ed guarda IY mientras llama a nada_2
+C 0x45ef guarda IX mientras llama a nada_2
+C 0x45f1 la sala donde esta la base
+C 0x45f5 la sala
+C 0x45f8 guarda sala de la base
+C 0x45fb tipo de la base
+C 0x45fe guarda tipo de la base
+C 0x4601 postura de la base
+C 0x4604 guarda postura de la base
+C 0x4607 columna nueva de la base
+C 0x460a guarda columna de la base
+C 0x460d linea nueva de la base
+C 0x4610 guarda linea de la base
+C 0x4613 las decenas del nivel
+C 0x4616 guarda decenas del nivel de la base
+C 0x4619 las unidades del nivel
+C 0x461c guarda unidades del nivel de la base
+C 0x461f un ret
+C 0x4622 IX otra vez, como en 0x45EF
+C 0x4624 IY otra vez, como en 0x45ED
+C 0x4626 fin de apunta_base
+C 0x4627 la sala donde esta la base
+C 0x462b sala de la base: 1
+C 0x462f tipo de la base: 1
+C 0x4633 postura de la base, a cero
+C 0x4637 columna de la base: 0x1D
+C 0x463b linea de la base: 0x68
+C 0x463f los bytes 50 y 00: 5000 de fuerza
+C 0x4642 guarda la fuerza, en BCD
+C 0x4645 los puntos, en BCD
+C 0x4648 cuantos bytes: 4
+C 0x464b BC bytes a cero desde HL
+C 0x464e 0x30, para guardarloa en las decenas del nivel
+C 0x4650 las decenas del nivel
+C 0x4653 lo guarda en las decenas del nivel
+C 0x4654 HL al byte siguiente de las decenas del nivel
+C 0x4655 lo guarda en las decenas del nivel
+C 0x4656 fin de partida_nueva
+C 0x4657 la ficha de la nave
+C 0x465b la ficha de la nave
+C 0x465e guarda A y banderas mientras llama a pinta_fichas
+C 0x465f la ficha de la base
+C 0x4662 guarda A y banderas mientras llama a pinta_fichas
+C 0x4663 columna nueva
+C 0x4666 linea nueva
+C 0x4669 columna nueva de la base
+C 0x466c linea nueva de la base
+C 0x466f cambia al otro juego de registros: 12 vueltas
+C 0x4670 12 vueltas
+C 0x4672 33: para sumarlo
+C 0x4675 viva?
+C 0x4679 si: adelante, a 0x467F: pinta las doce fichas
+C 0x467b pone la marca: para borrar
+C 0x467f IX, 33 mas: a lo que sigue
+C 0x4681 repite desde 0x4675, 12 vueltas: viva
+C 0x4683 pinta las doce fichas
+C 0x4686 vuelve a los de antes: la ficha de la nave
+C 0x4687 la ficha de la nave
+C 0x468b guarda columna nueva
+C 0x468e guarda linea nueva
+C 0x4691 guarda columna nueva de la base
+C 0x4694 guarda linea nueva de la base
+C 0x4697 A y banderas otra vez: la ficha de la base
+C 0x4698 A es cero?
+C 0x4699 si: adelante, a 0x46A0: la ficha de la nave
+C 0x469b pone el bit 6 de A
+C 0x469d guarda la ficha de la base
+C 0x46a0 A y banderas otra vez: la ficha de la nave
+C 0x46a1 pone el bit 6 de A
+C 0x46a3 guarda la ficha de la nave
+C 0x46a6 borra de la pantalla los siete disparos
+C 0x46b8 tipo para puntos_de_tipo
+C 0x46b9 BC, los puntos del tipo A
+C 0x46bc donde se escriben los puntos, columna
+C 0x46bf guarda columna donde se escribe
+C 0x46c2 donde se escriben los puntos
+C 0x46c5 guarda fila donde se escribe
+C 0x46c8 los puntos, en BCD
+C 0x46cb cuantos bytes tiene: 4
+C 0x46cd suma BC a la cifra BCD de HL y la escribe
+C 0x46d0 fin de da_puntos
+C 0x46d1 lo que se suma, en BCD: 0
+C 0x46d4 donde se escribe el record
+C 0x46d7 guarda columna donde se escribe
+C 0x46da donde se escribe el record, fila
+C 0x46dd guarda fila donde se escribe
+C 0x46e0 el record, en BCD
+C 0x46e3 cuantos bytes tiene: 4
+C 0x46e5 suma BC a la cifra BCD de HL y la escribe
+C 0x46e8 fin de pinta_record
+C 0x46e9 vueltas hasta gastar fuerza
+C 0x46ec vueltas hasta gastar fuerza + 1
+C 0x46ed guarda vueltas hasta gastar fuerza
+C 0x46f0 vueltas hasta gastar fuerza: 0xA0?
+C 0x46f2 sale de gasta_fuerza si no es igual
+C 0x46f3 A a cero, para vueltas hasta gastar fuerza
+C 0x46f4 guarda vueltas hasta gastar fuerza
+C 0x46f7 la ficha de la nave
+C 0x46fb nave y base unidas?
+C 0x46ff si: adelante, a 0x4702: la fuerza, en BCD
+C 0x4701 fin de gasta_fuerza
+C 0x4702 lo que se suma, en BCD: 0x9996
+C 0x4705 la fuerza, en BCD
+C 0x4708 HL es cero? (la fuerza, en BCD)
+C 0x4709 cero si los dos bytes de HL lo son
+C 0x470a si: una vida menos
+C 0x470d la fuerza, en BCD
+C 0x4710 donde se escribe la fuerza
+C 0x4713 guarda columna donde se escribe
+C 0x4716 donde se escribe la fuerza, fila
+C 0x4719 guarda fila donde se escribe
+C 0x471c cuantos bytes tiene: 2
+C 0x471e suma BC a la cifra BCD de HL y la escribe
+C 0x4721 el texto del nivel
+C 0x4724 escribe el texto HL
+C 0x4727 fin de pinta_nivel
+C 0x4728 el truco pone aqui un ret
+C 0x4729 las decenas de las vidas
+C 0x472c las decenas de las vidas: 0x30?
+C 0x472e si: adelante, a 0x4744: las unidades de las vidas
+C 0x4730 las unidades de las vidas
+C 0x4733 las unidades de las vidas: 0x30?
+C 0x4735 no: adelante, a 0x474C: las unidades de las vidas
+C 0x4737 las decenas de las vidas
+C 0x473a las decenas de las vidas - 1
+C 0x473b guarda las decenas de las vidas
+C 0x473e un nueve: ha bajado la decena
+C 0x4740 un nueve: ha bajado la decena + 1
+C 0x4742 adelante, a 0x474C: las unidades de las vidas
+C 0x4744 las unidades de las vidas
+C 0x4747 las unidades de las vidas: 0x31?
+C 0x4749 si: el titulo y otra partida
+C 0x474c las unidades de las vidas - 1
+C 0x474d guarda las unidades de las vidas
+C 0x4750 el texto de las vidas
+C 0x4753 escribe el texto HL
+C 0x4756 la nave revienta, en cuatro posturas
+C 0x4759 nave y base en la entrada de la ultima zona
+C 0x475c fin de muere
+C 0x475d el efecto de reventar
+C 0x4760 efecto en el canal que este libre
+C 0x4763 la ficha de la nave
+C 0x4767 tipo nuevo: 0x17
+C 0x476b 0, para postura nueva
+C 0x476d guarda BC mientras llama a pinta_fichas y espera_16384
+C 0x476e la ficha de la nave
+C 0x4772 guarda postura nueva
+C 0x4775 pinta las doce fichas
+C 0x4778 cuenta 16384
+C 0x477b BC otra vez: la postura siguiente
+C 0x477c la postura siguiente
+C 0x477d cuantas van
+C 0x477e 4?
+C 0x4780 no: atras, a 0x476D: la ficha de la nave
+C 0x4782 fin de explota_la_nave
+C 0x4783 16384 vueltas
+C 0x4786 HL, al byte de antes de un jp a 0x4003, que nadie usa
+C 0x4787 queda algo en HL?
+C 0x4788 cero si los dos bytes de HL lo son
+C 0x4789 no: atras, a 0x4786
+C 0x478b fin de espera_16384
+C 0x478c quita todas las fichas y los disparos, menos la nave
+C 0x478f las diez fichas de los demas, a cero
+C 0x4792 A, la ultima entrada de zona por la que ha pasado la base
+C 0x4795 guarda la sala
+C 0x4798 la sala donde esta la base
+C 0x479c guarda sala de la base
+C 0x479f tipo de la base: 1
+C 0x47a3 postura de la base, a cero
+C 0x47a7 columna de la base: 0x1D
+C 0x47ab linea de la base: 0x68
+C 0x47af decenas del nivel de la base
+C 0x47b2 guarda las decenas del nivel
+C 0x47b5 unidades del nivel de la base
+C 0x47b8 guarda las unidades del nivel
+C 0x47bb la ficha de la nave
+C 0x47bf columna nueva: 0x1E
+C 0x47c3 linea nueva: 0x28
+C 0x47c7 columna: 0x1E
+C 0x47cb linea: 0x28
+C 0x47cf tipo nuevo, a cero
+C 0x47d3 postura nueva, a cero
+C 0x47d7 postura, a cero
+C 0x47db tipo, a cero
+C 0x47df estado, a cero
+C 0x47e3 pone la marca: viva
+C 0x47e7 pone la marca: recien puesta
+C 0x47eb el mapa anterior a 0xFF, para que se pinte todo
+C 0x47ee crea a los enemigos de la sala
+C 0x47f1 monta el decorado de la sala con sus piezas
+C 0x47f4 pinta las losetas que han cambiado
+C 0x47f7 fin de vuelve_a_salir
+C 0x47f8 el truco pone aqui un ret
+C 0x47f9 A, la ultima entrada de zona por la que ha pasado la base
+C 0x47fc la sala donde esta la base
+C 0x4800 guarda sala de la base
+C 0x4803 tipo de la base: 1
+C 0x4807 postura de la base, a cero
+C 0x480b columna de la base: 0x1D
+C 0x480f linea de la base: 0x68
+C 0x4813 la ficha de la base
+C 0x4816 pone: para borrar
+C 0x4818 la ficha de la nave
+C 0x481b quita: unida a la base
+C 0x481d crea la base y la hace explotar donde estaba
+C 0x4820 fin de base_perdida
+C 0x4821 tipo: la base reventando
+C 0x4823 IX, una ficha libre para el tipo A
+C 0x4826 la base que revienta
+C 0x482a llena una ficha con los siete bytes de la sala
+C 0x482d la columna nueva de la base
+C 0x4830 guarda columna nueva
+C 0x4833 guarda columna
+C 0x4836 la linea nueva de la base
+C 0x4839 guarda linea
+C 0x483c guarda linea nueva
+C 0x483f el efecto de reventar
+C 0x4842 efecto en el canal que este libre
+C 0x4845 fin de pone_base
+C 0x4846 la sala 69
+C 0x4848 la sala
+C 0x484b la sala 69, contra la sala
+C 0x484c si es la 69, la entrada es la 70
+C 0x484d sale de busca_entrada si hay acarreo: si es la 69, la entrada es la 70
+C 0x484e la sala donde esta la base
+C 0x4851 las entradas de zona
+C 0x4854 la sala donde esta la base, contra las entradas de zona
+C 0x4855 si: adelante, a 0x485A
+C 0x4857 HL al byte siguiente de las entradas de zona
+C 0x4858 atras, a 0x4854
+C 0x485a HL, al byte de antes de las entradas de zona
+C 0x485b lee las entradas de zona
+C 0x485c fin de busca_entrada
+C 0x485d A: solo los bits de 0xFE
+C 0x485f dos bytes por tipo: el numero ya viene par
+C 0x4860 D a cero: solo cuenta E
+C 0x4862 los puntos de cada tipo
+C 0x4865 los puntos de cada tipo + DE
+C 0x4866 C, byte bajo de los puntos de cada tipo
+C 0x4867 HL al byte siguiente de los puntos de cada tipo
+C 0x4868 B, byte alto de los puntos de cada tipo
+C 0x4869 fin de puntos_de_tipo
+C 0x486a las salas con trampilla
+C 0x486d C, de las salas con trampilla
+C 0x486e 0 vueltas
+C 0x4870 HL al byte siguiente de las salas con trampilla
+C 0x4871 la sala
+C 0x4874 busca la sala en la lista
+C 0x4876 no: adelante, a 0x4880: el efecto de posarse
+C 0x4878 Z si la trampilla ya esta puesta
+C 0x487b si: adelante, a 0x4880: el efecto de posarse
+C 0x487d crea la trampilla de la sala
+C 0x4880 el efecto de posarse
+C 0x4883 efecto en el canal que este libre
+C 0x4886 guarda IX: el bucle lo gasta
+C 0x4888 guarda DE: el bucle lo gasta
+C 0x4889 guarda BC: el bucle lo gasta
+C 0x488a 12 vueltas
+C 0x488c 33 bytes por ficha
+C 0x488f la ficha de la nave
+C 0x4893 viva?
+C 0x4897 si: adelante, a 0x48A0: A = 1: no hay trampilla
+C 0x4899 tipo
+C 0x489c tipo: montacargas o trampilla?
+C 0x489e si: adelante, a 0x48A7
+C 0x48a0 IX + DE
+C 0x48a2 repite desde 0x4893, 12 vueltas: viva
+C 0x48a4 A = 1: no hay trampilla
+C 0x48a6 A = 1: no hay trampilla: es cero?
+C 0x48a7 BC otra vez, como en 0x4889
+C 0x48a8 DE otra vez, como en 0x4888
+C 0x48a9 IX otra vez, como en 0x4886
+C 0x48ab fin de ya_hay_trampilla
+C 0x48ac guarda IX mientras llama a busca_hueco y abre_hueco
+C 0x48ae guarda IY mientras llama a busca_hueco y abre_hueco
+C 0x48b0 tipo: montacargas o trampilla
+C 0x48b2 IX, una ficha libre para el tipo A
+C 0x48b5 la sala
+C 0x48b8 x 2: la sala
+C 0x48b9 la sala + la sala, a L
+C 0x48ba H a cero: solo cuenta L
+C 0x48bc las fichas de las 91 salas
+C 0x48bf HL + las fichas de las 91 salas
+C 0x48c0 E, byte bajo de la direccion leida
+C 0x48c1 HL al byte siguiente, que es el que toca
+C 0x48c2 D, byte alto de la direccion leida
+C 0x48c3 HL pasa a DE, y al reves
+C 0x48c4 5: para sumarlo
+C 0x48c7 HL + 5: para sumarlo
+C 0x48c8 HL pasa a IY
+C 0x48c9 y ya esta en IY
+C 0x48cb marca como suelo las cinco losetas de la trampilla
+C 0x48ce llena una ficha con los siete bytes de la sala
+C 0x48d1 IY otra vez, como en 0x48AE
+C 0x48d3 IX otra vez, como en 0x48AC
+C 0x48d5 fin de pone_trampilla
+C 0x48d6 la fila 15 del mapa
+C 0x48d9 columna
+C 0x48dc columna: entre 2
+C 0x48de D a cero: solo cuenta E
+C 0x48e0 la fila 15 del mapa + DE
+C 0x48e1 la fila 15 del mapa, byte bajo, a E
+C 0x48e2 la fila 15 del mapa, byte alto, a D
+C 0x48e3 DE al byte siguiente, para la proxima
+C 0x48e4 4 bytes
+C 0x48e7 0xF5, en la fila 15 del mapa
+C 0x48e9 copia la fila 15 del mapa
+C 0x48eb fin de abre_hueco
+C 0x48ec el efecto de separarse
+C 0x48ef efecto en el canal que este libre
+C 0x48f2 la sala
+C 0x48f5 las salas con trampilla
+C 0x48f8 C, de las salas con trampilla
+C 0x48f9 HL al byte siguiente de las salas con trampilla
+C 0x48fa BC, cuantas salas hay en la lista
+C 0x48fc busca la sala en la lista
+C 0x48fe no: adelante, a 0x4923
+C 0x4900 la sala, a L
+C 0x4901 H a cero, para multiplicar solo L
+C 0x4903 x 2: busca la sala en la lista
+C 0x4904 las fichas de las 91 salas
+C 0x4907 HL + las fichas de las 91 salas
+C 0x4908 E, byte bajo de la direccion leida
+C 0x4909 HL al byte siguiente, que es el que toca
+C 0x490a D, byte alto: la columna de la base
+C 0x490b 8: a lo que se suma
+C 0x490e 8: a lo que se suma + DE
+C 0x490f B, de 8: a lo que se suma
+C 0x4910 la columna de la base
+C 0x4913 la columna de la base + 0x0A
+C 0x4915 la columna de la base, contra 8: a lo que se suma
+C 0x4916 si: adelante, a 0x4923
+C 0x4918 8: a lo que se suma, a A
+C 0x4919 8: a lo que se suma + 0x0A
+C 0x491b 8: a lo que se suma, a B
+C 0x491c la columna de la base
+C 0x491f la columna de la base, contra 8: a lo que se suma
+C 0x4920 no: adelante, a 0x4923
+C 0x4922 fin de en_la_trampilla
+C 0x4923 A a cero y Z
+C 0x4924 sale con A a cero y Z de en_la_trampilla
+C 0x4925 la musica, canal A
+C 0x4928 la musica, canal B
+C 0x492b la musica, canal C
+C 0x492e HL, DE y BC, las tres partituras
+C 0x4931 A a cero, para un dato que solo se borra
+C 0x4932 guarda un dato que solo se borra
+C 0x4935 guarda cuantas veces ha pasado el mensaje
+C 0x4938 borra la banda del mensaje
+C 0x493b pinta las doce fichas
+C 0x493e el mensaje final
+C 0x4941 guarda por donde va el mensaje final
+C 0x4944 un ret
+C 0x4947 la banda del mensaje, una letra mas a la derecha
+C 0x494a el mapa anterior, y el sitio donde se montan las figuras
+C 0x494d 256 bytes
+C 0x4950 copia la banda del mensaje en: el mapa anterior
+C 0x4952 los colores de la banda del mensaje
+C 0x4955 los colores de lo que se monta
+C 0x4958 256 bytes
+C 0x495b copia los colores de la banda del mensaje en: los colores de lo que se monta
+C 0x495d por donde va el mensaje final
+C 0x4960 lee por donde va el mensaje final
+C 0x4961 por donde va el mensaje final: 0x2F?
+C 0x4963 si: adelante, a 0x4977: el record y vuelve al titulo
+C 0x4966 por donde va el mensaje final: es cero?
+C 0x4967 si: atras, a 0x493E: el mensaje final
+C 0x4969 HL al byte siguiente de por donde va el mensaje final
+C 0x496a guarda por donde va el mensaje final
+C 0x496d corre_mensaje no lo mira
+C 0x496f corre_mensaje tampoco lo mira
+C 0x4971 mete la letra A por la derecha y corre el texto
+C 0x4974 atras, a 0x4944: un ret
+C 0x4977 guarda el record y vuelve al titulo
+C 0x498a A a cero, para BC bytes de VRAM con A
+C 0x498b direccion de la VRAM: 0x1100
+C 0x498e cuantos bytes: 0x0700
+C 0x4991 BC bytes de VRAM con A
+C 0x4994 A a cero, para BC bytes de VRAM con A
+C 0x4995 direccion de la VRAM: 0x3100
+C 0x4998 cuantos bytes: 0x0700
+C 0x499b BC bytes de VRAM con A
+C 0x499e el mapa anterior, y el sitio donde se montan las figuras
+C 0x49a1 el sitio donde se montan las figuras, una despues
+C 0x49a4 512 bytes
+C 0x49a7 0, en el mapa anterior
+C 0x49a9 copia el mapa anterior en: el sitio donde se montan las figuras
+C 0x49ab fin de borra_dos_tercios
+C 0x49ac 0x20?
+C 0x49ae no: adelante, a 0x49B2: que letra es
+C 0x49b0 el sitio del espacio en el juego de letras
+C 0x49b2 el sitio del espacio en el juego de letras - 0x30
+C 0x49b4 que letra es
+C 0x49b5 H a cero, para multiplicar solo L
+C 0x49b7 HL x 2, y quedan 2
+C 0x49b8 x 8: que letra es
+C 0x49b9 x 8: que letra es
+C 0x49ba su dibujo
+C 0x49bd HL + los dibujos de las letras
+C 0x49be 8 bytes
+C 0x49c1 la ultima columna de la banda
+C 0x49c4 guarda HL: el bucle lo gasta
+C 0x49c5 copia BC bytes de HL a DE en: la ultima columna de la banda
+C 0x49c7 HL otra vez: los colores de la ultima columna
+C 0x49c8 352: para sumarlo
+C 0x49cb HL + 352: para sumarlo
+C 0x49cc 8 bytes
+C 0x49cf los colores de la ultima columna
+C 0x49d2 copia BC bytes de HL a DE en: los colores de la ultima columna
+C 0x49d4 el mapa anterior, y el sitio donde se montan las figuras
+C 0x49d7 direccion de la VRAM: 0x1600
+C 0x49da cuantos bytes: 0x0100
+C 0x49dd espera al cuadro siguiente
+C 0x49de otro cuadro
+C 0x49df otro mas
+C 0x49e0 cuatro
+C 0x49e1 cinco
+C 0x49e2 seis cuadros por letra
+C 0x49e3 BC bytes de HL a la VRAM
+C 0x49e6 los colores de lo que se monta
+C 0x49e9 direccion de la VRAM: 0x1600
+C 0x49ec pone el bit 5 de direccion de la VRAM: 0x1600, byte alto
+C 0x49ee cuantos bytes: 0x0100
+C 0x49f1 BC bytes de HL a la VRAM
+C 0x49f4 fin de corre_mensaje
+C 0x49f5 1, es la demostracion
+C 0x49f8 1, es la demostracion: es cero?
+C 0x49f9 sale de demo si es cero: 1, es la demostracion
+C 0x49fa fila del teclado: 8
+C 0x49fc bit de la tecla: 0xFF
+C 0x49fe fila A del teclado, teclas E
+C 0x4a01 si: lee de la grabacion cuanto dura cada mando
+C 0x4a03 A a cero, para el mando
+C 0x4a04 pone el bit 5 de A
+C 0x4a06 guarda el mando
+C 0x4a09 fin de demo
+C 0x4a0a cuanto queda de este mando grabado
+C 0x4a0d cuanto queda de este mando grabado: es cero?
+C 0x4a0e si: adelante, a 0x4A1B: por donde va la grabacion
+C 0x4a10 cuanto queda de este mando grabado - 1
+C 0x4a11 guarda cuanto queda de este mando grabado
+C 0x4a14 el mando grabado
+C 0x4a17 guarda el mando
+C 0x4a1a fin de graba_demo
+C 0x4a1b por donde va la grabacion
+C 0x4a1e lee por donde va la grabacion
+C 0x4a1f por donde va la grabacion - 1
+C 0x4a20 guarda cuanto queda de este mando grabado
+C 0x4a23 HL al byte siguiente de por donde va la grabacion
+C 0x4a24 lee por donde va la grabacion
+C 0x4a25 guarda el mando grabado
+C 0x4a28 HL al byte siguiente de por donde va la grabacion
+C 0x4a29 guarda por donde va la grabacion
+C 0x4a2c guarda el mando
+C 0x4a2f fin de graba_demo
+C 0x527b FILVRM: llena un trozo de VRAM
+C 0x527f jp
+C 0x5282 LDIRVM: de la RAM a la VRAM
+C 0x5286 jp
+C 0x5289 direccion de la VRAM: 0x3138
+C 0x528c cuantos bytes: 0x06C7
+C 0x528f con que: 0xF0
+C 0x5291 FILVRM
+C 0x5294 el sitio donde se monta, a cero
+C 0x5297 1, para el rotulo esta girando
+C 0x5299 guarda el rotulo esta girando
+C 0x529c A a cero, para el rotulo, del derecho o del reves
+C 0x529d guarda el rotulo, del derecho o del reves
+C 0x52a0 guarda vueltas que ha dado el rotulo
+C 0x52a3 0x32, para altura del rotulo ahora
+C 0x52a5 guarda altura del rotulo ahora
+C 0x52a8 25 alturas, de grande a nada
+C 0x52aa A a cero, para el rotulo crece o mengua
+C 0x52ab guarda el rotulo crece o mengua
+C 0x52ae guarda BC mientras llama a borra_montaje y paso_de_escala
+C 0x52af el sitio donde se monta, a cero
+C 0x52b2 del derecho: empieza en la linea 0
+C 0x52b5 el rotulo, del derecho o del reves
+C 0x52b8 el rotulo, del derecho o del reves: es cero?
+C 0x52b9 si: adelante, a 0x52BF: linea del rotulo, con fraccion
+C 0x52bb del reves: empieza en la 49
+C 0x52bd sin fraccion
+C 0x52bf guarda linea del rotulo, con fraccion
+C 0x52c2 altura del rotulo ahora
+C 0x52c5 altura del rotulo ahora - 1
+C 0x52c6 altura del rotulo ahora - 1
+C 0x52c7 0x32 menos altura del rotulo ahora
+C 0x52c9 0x32 menos altura del rotulo ahora - altura del rotulo ahora
+C 0x52ca 0x32 menos altura del rotulo - altura del rotulo: entre 2
+C 0x52cc guarda linea donde se monta el rotulo
+C 0x52cf cuantas lineas del rotulo se saltan
+C 0x52d2 monta el rotulo con la altura de este momento
+C 0x52d5 el rotulo montado, a la VRAM
+C 0x52d8 fila 5, bit 0
+C 0x52db no: adelante, a 0x536B: el rotulo esta girando
+C 0x52de un ret
+C 0x52e1 BC otra vez: una altura menos
+C 0x52e2 una altura menos
+C 0x52e3 las que quedan
+C 0x52e4 1?
+C 0x52e6 un ret
+C 0x52e9 no: atras, a 0x52AE: el sitio donde se monta, a cero
+C 0x52eb 25 alturas, de nada a grande
+C 0x52ed 0, para altura del rotulo ahora
+C 0x52ef guarda altura del rotulo ahora
+C 0x52f2 1, para el rotulo crece o mengua
+C 0x52f4 guarda el rotulo crece o mengua
+C 0x52f7 guarda BC mientras llama a paso_de_escala y monta_rotulo
+C 0x52f8 del derecho: empieza en la linea 0
+C 0x52fb el rotulo, del derecho o del reves
+C 0x52fe el rotulo, del derecho o del reves: es cero?
+C 0x52ff si: adelante, a 0x5305: linea del rotulo, con fraccion
+C 0x5301 del reves: empieza en la 49
+C 0x5303 sin fraccion
+C 0x5305 guarda linea del rotulo, con fraccion
+C 0x5308 altura del rotulo ahora
+C 0x530b altura del rotulo ahora + 1
+C 0x530c altura del rotulo ahora + 1
+C 0x530d lee altura del rotulo ahora
+C 0x530e entre 2: altura del rotulo ahora
+C 0x5310 altura del rotulo ahora, a B
+C 0x5311 0x19, para linea donde se monta el rotulo
+C 0x5313 0x19 + altura del rotulo ahora
+C 0x5314 guarda linea donde se monta el rotulo
+C 0x5317 cuantas lineas del rotulo se saltan
+C 0x531a monta el rotulo con la altura de este momento
+C 0x531d el rotulo montado, a la VRAM
+C 0x5320 fila 5, bit 0
+C 0x5323 no: adelante, a 0x536B: el rotulo esta girando
+C 0x5325 un ret
+C 0x5328 BC otra vez: una altura menos
+C 0x5329 una altura menos
+C 0x532a las que quedan
+C 0x532b 1?
+C 0x532d no: atras, a 0x52F7: del derecho: empieza en la linea 0
+C 0x532f el rotulo, del derecho o del reves
+C 0x5332 el rotulo, del derecho o del reves, con los bits de 1 del reves
+C 0x5334 guarda el rotulo, del derecho o del reves
+C 0x5337 el rotulo, del derecho o del reves: es cero?
+C 0x5338 no: atras, a 0x52A3: altura del rotulo ahora
+C 0x533b espera 32768, mirando si pulsan S
+C 0x533e guarda HL mientras llama a tecla_s
+C 0x533f fila 5, bit 0
+C 0x5342 no: adelante, a 0x536B: el rotulo esta girando
+C 0x5344 HL otra vez, como en 0x533E
+C 0x5345 HL, al byte de antes
+C 0x5346 queda algo en HL?
+C 0x5347 cero si los dos bytes de HL lo son
+C 0x5348 si: adelante, a 0x534C: vueltas que ha dado el rotulo
+C 0x534a atras, a 0x533E: fila 5, bit 0
+C 0x534c vueltas que ha dado el rotulo
+C 0x534f vueltas que ha dado el rotulo + 1
+C 0x5350 guarda vueltas que ha dado el rotulo
+C 0x5353 vueltas que ha dado el rotulo: 7?
+C 0x5355 no: atras, a 0x52A3: altura del rotulo ahora
+C 0x5358 1, para 1, es la demostracion
+C 0x535a guarda 1, es la demostracion
+C 0x535d A a cero, para el rotulo esta girando
+C 0x535e guarda el rotulo esta girando
+C 0x5361 guarda cuanto queda de este mando grabado
+C 0x5364 la grabacion de la demostracion
+C 0x5367 guarda por donde va la grabacion
+C 0x536a fin de rotulo_que_gira
+C 0x536b A a cero, para el rotulo esta girando
+C 0x536c guarda el rotulo esta girando
+C 0x536f guarda 1, es la demostracion
+C 0x5372 la grabacion de la demostracion
+C 0x5375 guarda por donde va la grabacion
+C 0x5378 saca HL, que se guardo antes de llegar aqui
+C 0x5379 fin de rotulo_que_gira
+C 0x537a 50 lineas tiene el rotulo
+C 0x537c sin fraccion
+C 0x537e altura del rotulo ahora
+C 0x5381 altura del rotulo ahora, a C
+C 0x5382 HL = HL entre C
+C 0x5385 guarda cuanto se salta en cada linea del rotulo
+C 0x5388 fin de paso_de_escala
+C 0x5389 altura del rotulo ahora
+C 0x538c altura del rotulo ahora, a B
+C 0x538d guarda BC mientras llama a linea_del_rotulo
+C 0x538e copia una linea del rotulo
+C 0x5391 el rotulo crece o mengua
+C 0x5394 el rotulo crece o mengua: es cero?
+C 0x5395 no: adelante, a 0x53A0: linea donde se monta el rotulo
+C 0x5397 linea donde se monta el rotulo
+C 0x539a linea donde se monta el rotulo + 1
+C 0x539b guarda linea donde se monta el rotulo
+C 0x539e adelante, a 0x53A7: linea del rotulo, con fraccion
+C 0x53a0 linea donde se monta el rotulo
+C 0x53a3 linea donde se monta el rotulo - 1
+C 0x53a4 guarda linea donde se monta el rotulo
+C 0x53a7 linea del rotulo, con fraccion
+C 0x53aa cuanto se salta en cada linea del rotulo
+C 0x53ae el rotulo, del derecho o del reves
+C 0x53b1 el rotulo, del derecho o del reves: es cero?
+C 0x53b2 si: adelante, a 0x53B8: linea del rotulo, con fraccion
+C 0x53b4 linea del rotulo, con fraccion - cuanto se salta en cada linea del rotulo
+C 0x53b6 adelante, a 0x53B9: linea del rotulo, con fraccion
+C 0x53b8 linea del rotulo, con fraccion + cuanto se salta en cada linea del rotulo
+C 0x53b9 guarda linea del rotulo, con fraccion
+C 0x53bc BC otra vez, como en 0x538D
+C 0x53bd repite desde 0x538D, B vueltas: el rotulo crece o mengua
+C 0x53bf fin de monta_rotulo
+C 0x53c0 linea del rotulo que se copia
+C 0x53c3 HL, la linea A del dibujo del rotulo
+C 0x53c6 guarda HL, que saldra en DE
+C 0x53c7 linea donde se monta el rotulo
+C 0x53ca HL, la linea A del sitio donde se monta
+C 0x53cd DE, con lo que habia en HL
+C 0x53ce 17 vueltas
+C 0x53d0 guarda BC: hace falta para otra cosa
+C 0x53d1 lee el byte que toca
+C 0x53d2 lo guarda donde apunta HL
+C 0x53d3 8: para sumarlo
+C 0x53d6 HL + 8: para sumarlo
+C 0x53d7 BC otra vez, como en 0x53D0
+C 0x53d8 DE al byte siguiente, para la proxima
+C 0x53d9 repite desde 0x53D0, 17 vueltas
+C 0x53db fin de linea_del_rotulo
+C 0x53dc lo que se multiplica: 0x0011
+C 0x53df HL = A x DE
+C 0x53e2 el dibujo del rotulo LAST MISSION
+C 0x53e5 DE al byte siguiente de el dibujo del rotulo LAST MISSION
+C 0x53e6 DE al byte siguiente de el dibujo del rotulo LAST MISSION
+C 0x53e7 el producto + el dibujo del rotulo LAST MISSION
+C 0x53e8 fin de linea_origen
+C 0x53e9 guarda A y banderas mientras llama a multiplica
+C 0x53ea A: solo los bits de 0xF8
+C 0x53ec lo que se multiplica: 0x0011
+C 0x53ef HL = A x DE
+C 0x53f2 A y banderas otra vez: la linea dentro de la loseta
+C 0x53f3 A: solo los bits de 7
+C 0x53f5 la linea dentro de la loseta
+C 0x53f6 D a cero: solo cuenta E
+C 0x53f8 el producto + DE
+C 0x53f9 el mapa anterior, y el sitio donde se montan las figuras
+C 0x53fc el producto + el mapa anterior
+C 0x53fd fin de linea_destino
+C 0x53fe aqui se borraba lo que sobraba del rotulo; ya no
+C 0x5429 7 vueltas
+C 0x542b direccion de la VRAM: 0x1138
+C 0x542e de donde: 0xE097
+C 0x5431 guarda BC mientras llama a copia_a_vram
+C 0x5432 cuantos bytes: 0x0088
+C 0x5435 de donde: 0xE097 + cuantos bytes: 0x0088
+C 0x5436 guarda HL mientras llama a copia_a_vram
+C 0x5437 guarda DE mientras llama a copia_a_vram
+C 0x5438 LDIRVM
+C 0x543b DE otra vez: 256 bytes mas: la fila siguiente
+C 0x543c 256 bytes mas: la fila siguiente
+C 0x543d HL otra vez, como en 0x5436
+C 0x543e BC otra vez, como en 0x5431
+C 0x543f repite desde 0x5431, 7 vueltas
+C 0x5441 fin de vuelca_rotulo
+C 0x5442 el mapa anterior, y el sitio donde se montan las figuras
+C 0x5445 el sitio donde se montan las figuras, una despues
+C 0x5448 952 bytes
+C 0x544b 0, en el mapa anterior
+C 0x544d copia el mapa anterior en: el sitio donde se montan las figuras
+C 0x544f fin de borra_montaje
+C 0x545b la ficha de la nave
+C 0x545e unida a la base?
+C 0x5460 sale de sube_por_la_izquierda si es cero: la ficha de la nave
+C 0x5461 la ficha de la base
+C 0x5465 columna nueva
+C 0x5468 columna nueva: 5?
+C 0x546a sale de sube_por_la_izquierda si es mayor o igual (columna nueva)
+C 0x546b 4, para la columna del montacargas
+C 0x546d guarda la columna del montacargas
+C 0x5470 lleva la nave y la base a la planta de arriba
+C 0x5472 la ficha de la nave
+C 0x5475 unida a la base?
+C 0x5477 sale de sube_por_la_derecha si es cero: la ficha de la nave
+C 0x5478 la ficha de la base
+C 0x547c columna nueva
+C 0x547f columna nueva: 0x32?
+C 0x5481 sale de sube_por_la_derecha si es menor (columna nueva)
+C 0x5482 0x30, para la columna del montacargas
+C 0x5484 guarda la columna del montacargas
+C 0x5487 la ficha de la nave
+C 0x548b linea
+C 0x548e guarda dato de paso 1
+C 0x5491 linea de la base
+C 0x5494 guarda dato de paso 2
+C 0x5497 marca para borrar las otras nueve fichas
+C 0x549a pinta las doce fichas
+C 0x549d la columna del montacargas
+C 0x54a0 la ficha del montacargas, en la columna A
+C 0x54a3 el efecto del montacargas
+C 0x54a6 en que canal: 1
+C 0x54a8 la partitura HL en el canal A
+C 0x54ab nave, base y montacargas, una linea mas arriba
+C 0x54ae Z si la nave esta en la linea 0
+C 0x54b1 no: atras, a 0x54AB: nave
+C 0x54b3 entra en la sala de arriba, y un nivel mas
+C 0x54b6 coloca la nave, la base y el montacargas en la sala de arriba
+C 0x54b9 la sala
+C 0x54bc la sala: la que sale a la superficie?
+C 0x54be si: adelante, a 0x54C8: 8 vueltas
+C 0x54c0 el efecto del montacargas al llegar
+C 0x54c3 en que canal: 1
+C 0x54c5 la partitura HL en el canal A
+C 0x54c8 8 vueltas
+C 0x54ca guarda BC mientras llama a sube_un_punto
+C 0x54cb nave, base y montacargas, una linea mas arriba
+C 0x54ce BC otra vez: una espera mas corta cada vez
+C 0x54cf una espera mas corta cada vez
+C 0x54d2 repite desde 0x54CA, 8 vueltas: nave
+C 0x54d4 guarda la sala y el sitio de la base
+C 0x54d7 otra vida, y la escribe
+C 0x54da el efecto de llegar a la planta
+C 0x54dd en que canal: 1
+C 0x54df la partitura HL en el canal A
+C 0x54e2 fin de sube_de_planta
+C 0x54e3 la sala
+C 0x54e6 la sala: la que sale a la superficie?
+C 0x54e8 sale de espera_subida si es igual (la sala)
+C 0x54e9 0x11 menos B
+C 0x54eb 0x11 menos B - B
+C 0x54ec cuanto mas alto, menos espera
+C 0x54ed por 256
+C 0x54ef x 2: por 256
+C 0x54f0 HL, al byte de antes
+C 0x54f1 queda algo en HL?
+C 0x54f2 cero si los dos bytes de HL lo son
+C 0x54f3 no: atras, a 0x54F0
+C 0x54f5 fin de espera_subida
+C 0x54f6 las unidades de las vidas
+C 0x54f9 las unidades de las vidas: 0x39?
+C 0x54fb si: adelante, a 0x5508: las unidades de las vidas
+C 0x54fd las unidades de las vidas + 1
+C 0x54fe guarda las unidades de las vidas
+C 0x5501 el texto de las vidas
+C 0x5504 escribe el texto HL
+C 0x5507 fin de una_vida_mas
+C 0x5508 0x30, para las unidades de las vidas
+C 0x550a guarda las unidades de las vidas
+C 0x550d las decenas de las vidas
+C 0x5510 las decenas de las vidas + 1
+C 0x5511 guarda las decenas de las vidas
+C 0x5514 el texto de las vidas
+C 0x5517 escribe el texto HL
+C 0x551a fin de una_vida_mas
+C 0x551b las fichas de los enemigos
+C 0x551f guarda columna nueva
+C 0x5522 linea nueva: 0x78
+C 0x5526 postura nueva, a cero
+C 0x552a tipo nuevo: 0x15
+C 0x552e pone la marca: recien puesta
+C 0x5532 pone la marca: viva
+C 0x5536 pinta las doce fichas
+C 0x5539 la ficha de la nave
+C 0x553d 3 vueltas
+C 0x553f 33: para sumarlo
+C 0x5542 linea
+C 0x5545 linea - 1
+C 0x5546 guarda linea nueva
+C 0x5549 IX, 33 mas: a lo que sigue
+C 0x554b repite desde 0x5542, 3 vueltas: linea
+C 0x554d pinta las doce fichas
+C 0x5550 la ficha de la nave
+C 0x5554 linea
+C 0x5557 linea: 0?
+C 0x5559 sale con las banderas de esa comparacion de llega_arriba
+C 0x555a la ficha de la nave
+C 0x555e pone la marca: base recien puesta
+C 0x5562 pone la marca: la base esta en esta sala
+C 0x5566 dato de paso 2
+C 0x5569 dato de paso 2 + 8
+C 0x556b guarda linea nueva de la base
+C 0x556e dato de paso 1
+C 0x5571 dato de paso 1 + 8
+C 0x5573 guarda linea nueva
+C 0x5576 tipo: montacargas o trampilla
+C 0x5578 IX, una ficha libre para el tipo A
+C 0x557b la columna del montacargas
+C 0x557e guarda columna nueva
+C 0x5581 linea nueva: 0x80
+C 0x5585 postura nueva, a cero
+C 0x5589 tipo nuevo: 0x15
+C 0x558d el guion de lo que no se mueve
+C 0x5590 guarda su guion
+C 0x5593 guarda su guion, byte alto
+C 0x5596 pone la marca: recien puesta
+C 0x559a pone la marca: viva
+C 0x559e pinta las doce fichas
+C 0x55a1 fin de coloca_en_la_nueva
+C 0x55a2 las fichas de los enemigos, menos la primera
+C 0x55a6 33: para sumarlo
+C 0x55a9 9 vueltas
+C 0x55ab pone la marca: para borrar
+C 0x55af IX, 33 mas: a lo que sigue
+C 0x55b1 repite desde 0x55AB, 9 vueltas: pone la marca: para borrar
+C 0x55b3 fin de quita_las_demas
+C 0x55b4 HL pasa a DE
+C 0x55b5 y ya esta en DE
+C 0x55b6 DE al byte siguiente, para la proxima
+C 0x55b7 el primero, a cero
+C 0x55b9 BC, al byte de antes
+C 0x55ba copia BC bytes de HL a DE
+C 0x55bc fin de pon_a_cero
+C 0x55bd guarda HL mientras llama a suma_bcd
+C 0x55be guarda HL, que saldra en DE
+C 0x55bf el numero que se suma, en BCD
+C 0x55c2 el numero que se suma, un byte despues
+C 0x55c5 0, en el numero que se suma, en BCD
+C 0x55c7 guarda BC: el bucle lo gasta
+C 0x55c8 cuantos bytes tiene: 2, a C
+C 0x55c9 cuantos bytes tiene: 2 - 1
+C 0x55ca 0 vueltas
+C 0x55cc copia el numero que se suma, en BCD en: el numero que se suma
+C 0x55ce BC otra vez: el byte bajo de lo que se suma, al final
+C 0x55cf el byte bajo de lo que se suma, al final
+C 0x55d0 HL, al byte de antes
+C 0x55d1 y el alto, delante
+C 0x55d2 DE, con lo que habia en HL
+C 0x55d3 el numero que se suma, en BCD
+C 0x55d6 cuantos bytes tiene: 2, a B
+C 0x55d7 guarda A y banderas mientras llama a suma_bcd
+C 0x55d8 suma B bytes en BCD
+C 0x55db A y banderas otra vez: cuantos bytes tiene
+C 0x55dc cuantos bytes tiene
+C 0x55dd HL otra vez: escribe B bytes en BCD
+C 0x55de escribe B bytes en BCD, sin los ceros de delante
+C 0x55e1 fin de suma_y_escribe
+C 0x55e2 cuantos bytes tiene
+C 0x55e3 menos uno: el ultimo
+C 0x55e4 0 vueltas
+C 0x55e6 HL pasa a DE: 0 vueltas
+C 0x55e7 HL + BC
+C 0x55e8 HL pasa a DE, y al reves
+C 0x55e9 HL + BC
+C 0x55ea los que van detras
+C 0x55eb y el primero
+C 0x55ec lee el byte que toca: suma, con lo que se lleva
+C 0x55ed suma, con lo que se lleva
+C 0x55ee ajusta a decimal
+C 0x55ef lo guarda donde apunta DE: ajusta a decimal
+C 0x55f0 DE, al byte de antes
+C 0x55f1 HL, al byte de antes
+C 0x55f2 repite desde 0x55EC, B vueltas: suma, con lo que se lleva
+C 0x55f4 fin de suma_bcd
+C 0x55f5 A a cero, para ya se ha escrito una cifra que no es cero
+C 0x55f6 guarda ya se ha escrito una cifra que no es cero
+C 0x55f9 guarda BC mientras llama a dos_cifras
+C 0x55fa escribe las dos cifras del byte HL
+C 0x55fd BC otra vez, como en 0x55F9
+C 0x55fe repite desde 0x55F5, B vueltas: ya se ha escrito una cifra que no es
+C 0x5600 fin de escribe_bcd
+C 0x5601 lee el byte que toca
+C 0x5602 A: a la derecha: el bit 0 sale al acarreo
+C 0x5603 A: a la derecha: el bit 0 sale al acarreo
+C 0x5604 A: a la derecha: el bit 0 sale al acarreo
+C 0x5605 A: a la derecha: el bit 0 sale al acarreo
+C 0x5606 A: solo los bits de 0x0F
+C 0x5608 escribe la cifra A
+C 0x560b lee el byte que toca
+C 0x560c A: solo los bits de 0x0F
+C 0x560e escribe la cifra A
+C 0x5611 HL al byte siguiente, para la proxima
+C 0x5612 fin de dos_cifras
+C 0x5613 adelante, a 0x562B: escribe la letra A y avanza una columna
+C 0x562b guarda HL mientras llama a letra_del_marcador
+C 0x562c A, con los bits de 0x30 puestos
+C 0x562e escribe la letra A y avanza una columna
+C 0x5631 HL otra vez: ya se ha escrito una cifra que no es cero
+C 0x5632 1, para ya se ha escrito una cifra que no es cero
+C 0x5634 guarda ya se ha escrito una cifra que no es cero
+C 0x5637 fin de una_cifra
+C 0x5638 guarda HL: el bucle lo gasta
+C 0x5639 guarda DE: el bucle lo gasta
+C 0x563a guarda BC: el bucle lo gasta
+C 0x563b lee el byte que toca: cual es mayor
+C 0x563c cual es mayor?
+C 0x563d si: adelante, a 0x5645
+C 0x563f no: adelante, a 0x5650
+C 0x5641 HL al byte siguiente, para la proxima
+C 0x5642 DE al byte siguiente, para la proxima
+C 0x5643 repite desde 0x563B, B vueltas: cual es mayor
+C 0x5645 BC otra vez, como en 0x563A
+C 0x5646 DE otra vez, como en 0x5639
+C 0x5647 HL otra vez, como en 0x5638
+C 0x5648 lee el byte que toca
+C 0x5649 lo guarda donde apunta DE
+C 0x564a DE al byte siguiente, para la proxima
+C 0x564b HL al byte siguiente, para la proxima
+C 0x564c repite desde 0x5648, B vueltas
+C 0x564e acarreo: guarda_el_mayor dice que no
+C 0x564f sale con acarreo de guarda_el_mayor
+C 0x5650 saca BC, que se guardo antes de llegar aqui
+C 0x5651 saca DE, que se guardo antes de llegar aqui
+C 0x5652 saca HL, que se guardo antes de llegar aqui
+C 0x5653 fin de guarda_el_mayor
+C 0x57d4 guarda A en el otro juego: columna donde se escribe
+C 0x57d5 columna donde se escribe
+C 0x57d8 columna donde se escribe, a B
+C 0x57d9 columna donde se escribe + 1
+C 0x57da guarda columna donde se escribe
+C 0x57dd fila donde se escribe
+C 0x57e0 fila donde se escribe, a C
+C 0x57e1 recupera el A guardado
+C 0x57e2 una letra, con su color, en la columna B y la fila C
+C 0x57e8 columna para pon_letra
+C 0x57e9 HL al byte siguiente, que es el que toca
+C 0x57ea fila para pon_letra
+C 0x57eb HL al byte siguiente, que es el que toca
+C 0x57ec lee el byte que toca
+C 0x57ed A es cero?
+C 0x57ee sale de escribe_texto si es cero
+C 0x57ef una letra, con su color, en la columna B y la fila C
+C 0x57f2 la columna siguiente
+C 0x57f3 atras, a 0x57EB: una letra
+C 0x57f5 escribe el texto HL
+C 0x57f7 B y C, la fila y la columna de H y L
+C 0x57fa la fila
+C 0x57fb H a cero, para multiplicar solo L
+C 0x57fd x 32: la fila
+C 0x57fe x 32: la fila
+C 0x57ff x 32: la fila
+C 0x5800 x 32: la fila
+C 0x5801 x 32: la fila
+C 0x5802 B a cero: solo cuenta C
+C 0x5804 HL + BC
+C 0x5805 el mapa de losetas de la sala
+C 0x5808 HL + el mapa de losetas de la sala
+C 0x5809 fin de dir_mapa
+C 0x580a la linea
+C 0x580b A: solo los bits de 0xF8
+C 0x580d A: a la derecha: el bit 0 sale al acarreo
+C 0x580e A: a la derecha: el bit 0 sale al acarreo
+C 0x580f A: a la derecha: el bit 0 sale al acarreo
+C 0x5810 entre 8: la fila
+C 0x5811 guarda fila de la loseta
+C 0x5814 entre 2: fila de la loseta
+C 0x5816 la columna, entre 2
+C 0x5817 para guardarla
+C 0x5818 guarda columna de la loseta
+C 0x581b fin de a_losetas
+C 0x581c la sala
+C 0x581f salas con el pozo a la derecha
+C 0x5822 C, de salas con el pozo a la derecha
+C 0x5823 BC, cuantas salas hay en la lista
+C 0x5825 HL al byte siguiente de salas con el pozo a la derecha
+C 0x5826 busca la sala en la lista
+C 0x5828 no: adelante, a 0x583F: la ficha de la nave
+C 0x582a la ficha de la nave
+C 0x582e nave y base unidas?
+C 0x5832 si: adelante, a 0x583F: la ficha de la nave
+C 0x5834 columna nueva
+C 0x5837 columna nueva: 0x2A?
+C 0x5839 si: adelante, a 0x583F: la ficha de la nave
+C 0x583b A = 1: la base no cabe por el pozo
+C 0x583d sin acarreo; Z si A es cero
+C 0x583e fin de hay_pared_derecha
+C 0x583f la ficha de la nave
+C 0x5843 columna nueva
+C 0x5846 nave y base unidas?
+C 0x584a si: adelante, a 0x584E: ancho, en columnas dobles
+C 0x584c columna nueva + 2
+C 0x584e ancho, en columnas dobles
+C 0x5851 ancho, en columnas dobles
+C 0x5854 columna nueva, a L
+C 0x5855 guarda dato de paso 1
+C 0x5858 columna nueva: 0x40?
+C 0x585a si: adelante, a 0x585F: linea nueva
+C 0x585c A a cero, y sin acarreo
+C 0x585d sin acarreo; Z si A es cero
+C 0x585e fin de hay_pared_derecha
+C 0x585f linea nueva
+C 0x5862 HL, la loseta donde caen los puntos H y L
+C 0x5865 lee el byte que toca
+C 0x5866 la loseta del mapa: es cero?
+C 0x5867 sale de hay_pared_derecha si no es cero
+C 0x5868 32: una fila del mapa mas abajo
+C 0x586b la loseta del mapa + 32: una fila del mapa mas abajo
+C 0x586c lee el byte que toca
+C 0x586d la loseta del mapa: es cero?
+C 0x586e sale de hay_pared_derecha si no es cero
+C 0x586f linea nueva
+C 0x5872 alto, en lineas
+C 0x5875 linea nueva, a H
+C 0x5876 dato de paso 1
+C 0x5879 dato de paso 1, a L
+C 0x587a HL, la loseta donde caen los puntos H y L
+C 0x587d lee el byte que toca
+C 0x587e sin acarreo; Z si A es cero
+C 0x587f fin de hay_pared_derecha
+C 0x5880 la ficha de la nave
+C 0x5884 la sala
+C 0x5887 salas con el pozo a la izquierda
+C 0x588a C, de salas con el pozo a la izquierda
+C 0x588b BC, cuantas salas hay en la lista
+C 0x588d HL al byte siguiente de salas con el pozo a la izquierda
+C 0x588e busca la sala en la lista
+C 0x5890 no: adelante, a 0x58A7: columna nueva
+C 0x5892 la ficha de la nave
+C 0x5896 nave y base unidas?
+C 0x589a si: adelante, a 0x58A7: columna nueva
+C 0x589c columna nueva
+C 0x589f columna nueva: 0x10?
+C 0x58a1 no: adelante, a 0x58A7: columna nueva
+C 0x58a3 A = 1: la base no cabe por el pozo
+C 0x58a5 sin acarreo; Z si A es cero
+C 0x58a6 fin de hay_pared_izquierda
+C 0x58a7 columna nueva
+C 0x58aa nave y base unidas?
+C 0x58ae si: adelante, a 0x58B2: dato de paso 1
+C 0x58b0 columna nueva - 1
+C 0x58b2 columna nueva, a L
+C 0x58b3 guarda dato de paso 1
+C 0x58b6 columna nueva: 3?
+C 0x58b8 no: adelante, a 0x58BD: linea nueva
+C 0x58ba A a cero, y sin acarreo
+C 0x58bb sin acarreo; Z si A es cero
+C 0x58bc fin de hay_pared_izquierda
+C 0x58bd linea nueva
+C 0x58c0 HL, la loseta donde caen los puntos H y L
+C 0x58c3 lee el byte que toca
+C 0x58c4 la loseta del mapa: es cero?
+C 0x58c5 sale de hay_pared_izquierda si no es cero
+C 0x58c6 32: una fila del mapa mas abajo
+C 0x58c9 la loseta del mapa + 32: una fila del mapa mas abajo
+C 0x58ca lee el byte que toca
+C 0x58cb la loseta del mapa: es cero?
+C 0x58cc sale de hay_pared_izquierda si no es cero
+C 0x58cd linea nueva
+C 0x58d0 alto, en lineas
+C 0x58d3 linea nueva, a H
+C 0x58d4 dato de paso 1
+C 0x58d7 dato de paso 1, a L
+C 0x58d8 HL, la loseta donde caen los puntos H y L
+C 0x58db lee el byte que toca
+C 0x58dc sin acarreo; Z si A es cero
+C 0x58dd fin de hay_pared_izquierda
+C 0x58de la ficha de la nave
+C 0x58e2 nave y base unidas?
+C 0x58e6 si: adelante, a 0x58EA: columna nueva
+C 0x58e8 A a cero y Z
+C 0x58e9 sale con A a cero y Z de hay_techo
+C 0x58ea columna nueva
+C 0x58ed linea nueva
+C 0x58f0 linea nueva - 1
+C 0x58f1 sale de hay_techo si es cero: linea nueva
+C 0x58f2 linea nueva - 1
+C 0x58f3 sale de hay_techo si es cero
+C 0x58f4 HL, la loseta donde caen los puntos H y L
+C 0x58f7 ancho, en columnas dobles
+C 0x58fa lee el byte que toca
+C 0x58fb la loseta del mapa: es cero?
+C 0x58fc sale de hay_techo si no es cero
+C 0x58fd Z si se acaba la pantalla
+C 0x5900 sale de hay_techo si columna_siguiente vuelve con Z
+C 0x5901 HL al byte siguiente, que es el que toca
+C 0x5902 repite desde 0x58FA, B vueltas: Z si se acaba la pantalla
+C 0x5904 lee el byte que toca
+C 0x5905 sin acarreo; Z si A es cero
+C 0x5906 fin de hay_techo
+C 0x5907 la ficha de la nave
+C 0x590b nave y base unidas?
+C 0x590f si: adelante, a 0x5913: columna nueva
+C 0x5911 A a cero y Z
+C 0x5912 sale con A a cero y Z de hay_suelo
+C 0x5913 columna nueva
+C 0x5916 linea nueva
+C 0x5919 alto, en lineas
+C 0x591c linea nueva, a H
+C 0x591d HL, la loseta donde caen los puntos H y L
+C 0x5920 atras, a 0x58F7: ancho, en columnas dobles
+C 0x5923 columna de la loseta
+C 0x5926 columna de la loseta + 1
+C 0x5927 guarda columna de la loseta
+C 0x592a columna de la loseta: 0x20?
+C 0x592c si: adelante, a 0x5931
+C 0x592e A a cero, y sin acarreo
+C 0x592f sin acarreo; Z si A es cero
+C 0x5930 fin de columna_siguiente
+C 0x5931 sin acarreo; Z si A es cero
+C 0x5932 fin de columna_siguiente
+C 0x5933 la ficha de la nave
+C 0x5937 columna
+C 0x593a guarda columna nueva
+C 0x593d nave y base unidas?
+C 0x5941 no: sale de no_se_mueve_en_x
+C 0x5942 columna de la base
+C 0x5945 guarda columna nueva de la base
+C 0x5948 guarda la sala y el sitio de la base
+C 0x594b fin de no_se_mueve_en_x
+C 0x594c la ficha de la nave
+C 0x5950 linea
+C 0x5953 guarda linea nueva
+C 0x5956 nave y base unidas?
+C 0x595a no: sale de no_se_mueve_en_y
+C 0x595b linea de la base
+C 0x595e guarda linea nueva de la base
+C 0x5961 guarda la sala y el sitio de la base
+C 0x5964 fin de no_se_mueve_en_y
+C 0x5965 la ultima postura tambien vale
+C 0x5966 postura nueva
+C 0x5969 postura nueva, contra C
+C 0x596a si: adelante, a 0x596F: la primera postura
+C 0x596c postura nueva, contra B
+C 0x596d si: adelante, a 0x5986: cuenta de la postura
+C 0x596f la primera postura
+C 0x5970 A es cero?
+C 0x5971 si: adelante, a 0x5979: postura nueva
+C 0x5973 postura nueva
+C 0x5976 postura nueva + C
+C 0x5977 adelante, a 0x597D: postura nueva
+C 0x5979 postura nueva
+C 0x597c postura nueva - B
+C 0x597d guarda postura nueva
+C 0x5980 cuenta de la postura, a cero
+C 0x5984 A a cero y Z
+C 0x5985 sale con A a cero y Z de anima_una
+C 0x5986 cuenta de la postura
+C 0x5989 cuenta de la postura, contra E
+C 0x598a no: adelante, a 0x5991: postura nueva
+C 0x598c cuenta de la postura, uno mas
+C 0x598f A a cero y Z
+C 0x5990 sale con A a cero y Z de anima_una
+C 0x5991 postura nueva
+C 0x5994 postura nueva + 1
+C 0x5995 postura nueva, contra B
+C 0x5996 no: adelante, a 0x59A1: la ultima postura, otra vez
+C 0x5998 guarda postura nueva
+C 0x599b A a cero, para cuenta de la postura
+C 0x599c guarda cuenta de la postura
+C 0x599f acarreo: anima_una dice que no
+C 0x59a0 sale con acarreo de anima_una
+C 0x59a1 la ultima postura, otra vez
+C 0x59a2 A, la ultima postura
+C 0x59a3 guarda postura nueva
+C 0x59a6 cuenta de la postura, a cero
+C 0x59aa acarreo: anima_una dice que no
+C 0x59ab sale con acarreo de anima_una
+C 0x59ac guarda HL: hace falta para otra cosa (la semilla del azar)
+C 0x59ad guarda DE: hace falta para otra cosa (la semilla del azar)
+C 0x59ae la semilla del azar
+C 0x59b2 la semilla del azar, byte bajo, a H
+C 0x59b3 la semilla por 256, que luego pierde tres veces lo que habia: por 253
+C 0x59b5 la semilla del azar, byte alto, a A
+C 0x59b6 HL - la semilla del azar
+C 0x59b8 la semilla del azar, byte alto - 0, con el acarreo
+C 0x59ba HL - la semilla del azar
+C 0x59bc la semilla del azar, byte alto - 0, con el acarreo
+C 0x59be la semilla del azar, byte alto, a E
+C 0x59bf lo que se ha llevado la resta
+C 0x59c1 HL - DE
+C 0x59c3 no: adelante, a 0x59C6: la semilla del azar
+C 0x59c5 HL al byte siguiente, para la proxima
+C 0x59c6 guarda la semilla del azar
+C 0x59c9 la semilla por 256, a A
+C 0x59ca DE otra vez, como en 0x59AD
+C 0x59cb HL otra vez, como en 0x59AC
+C 0x59cc fin de azar
+C 0x59cd tipo
+C 0x59d0 tipo: el canon?
+C 0x59d2 si: el canon del suelo
+C 0x59d5 tipo: la bombilla que suelta la bola?
+C 0x59d7 no: adelante, a 0x59DD: su guion
+C 0x59d9 acarreo si ya hay una cayendo
+C 0x59dc sale de mueve_enemigo si ya_hay_bola vuelve con C
+C 0x59dd su guion
+C 0x59e0 su guion, byte alto
+C 0x59e3 guarda HL, que saldra en IY
+C 0x59e4 cuadros por postura para anima_una
+C 0x59e5 mira el bit 7: velocidad en X
+C 0x59e9 si: adelante, a 0x59ED: la primera
+C 0x59eb HL al byte siguiente, para la proxima
+C 0x59ec HL al byte siguiente, para la proxima
+C 0x59ed HL al byte siguiente: la primera
+C 0x59ee la primera
+C 0x59ef HL al byte siguiente: la ultima
+C 0x59f0 la ultima
+C 0x59f1 postura siguiente, de C a B, cada E pasos
+C 0x59f4 IY, con lo que habia en HL
+C 0x59f6 sale de mueve_enemigo si no hay acarreo: postura siguiente, de C a B, cada E pasos
+C 0x59f7 5: para sumarlo
+C 0x59fa IY, 5 mas: a lo que sigue
+C 0x59fc la rutina de su guion
+C 0x59ff la rutina, byte alto
+C 0x5a02 salta a donde diga HL
+C 0x5a04 0: a lo que se suma
+C 0x5a07 8 vueltas
+C 0x5a09 A: a la derecha: el bit 0 sale al acarreo
+C 0x5a0a no: adelante, a 0x5A0D
+C 0x5a0c 0: a lo que se suma + DE
+C 0x5a0d E: a la izquierda, con el acarreo
+C 0x5a0f D: a la izquierda, con el acarreo
+C 0x5a11 repite desde 0x5A09, 8 vueltas
+C 0x5a13 fin de multiplica
+C 0x5a14 A a cero, y sin acarreo
+C 0x5a15 entre cero no se puede
+C 0x5a16 si: adelante, a 0x5A3D: entre cero: lo mayor que hay
+C 0x5a18 16 vueltas
+C 0x5a1a el resto, a cero
+C 0x5a1d sin acarreo: entra un cero en el bit 0
+C 0x5a1e L: a la izquierda, con el acarreo
+C 0x5a20 H: a la izquierda, con el acarreo
+C 0x5a22 el resto, a cero, byte bajo: a la izquierda, con el acarreo
+C 0x5a24 el resto, a cero, byte alto: a la izquierda, con el acarreo
+C 0x5a26 guarda HL: hace falta para otra cosa (0 vueltas)
+C 0x5a27 guarda BC: hace falta para otra cosa (0 vueltas)
+C 0x5a28 0 vueltas
+C 0x5a2a HL, el resto
+C 0x5a2b y su byte bajo
+C 0x5a2c sin acarreo, para restar bien
+C 0x5a2d HL - BC
+C 0x5a2f el acarreo, del reves: ahora avisa de lo contrario
+C 0x5a30 no: adelante, a 0x5A34
+C 0x5a32 cabe: el resto baja
+C 0x5a33 y su byte bajo
+C 0x5a34 BC otra vez, como en 0x5A27
+C 0x5a35 HL otra vez, como en 0x5A26
+C 0x5a36 repite desde 0x5A1E, 16 vueltas
+C 0x5a38 L: a la izquierda, con el acarreo
+C 0x5a3a H: a la izquierda, con el acarreo
+C 0x5a3c fin de divide
+C 0x5a3d entre cero: lo mayor que hay
+C 0x5a40 fin de divide
+C 0x5a41 guarda IY mientras llama a punta_dentro
+C 0x5a43 IX pasa a IY
+C 0x5a45 y ya esta en IY
+C 0x5a47 guarda IX mientras llama a punta_dentro
+C 0x5a49 guarda DE mientras llama a punta_dentro
+C 0x5a4a guarda BC mientras llama a punta_dentro
+C 0x5a4b la ficha de la base
+C 0x5a4f 33 bytes por ficha
+C 0x5a52 12 vueltas
+C 0x5a54 viva?
+C 0x5a58 si: adelante, a 0x5A67
+C 0x5a5a guarda IX mientras llama a punta_dentro
+C 0x5a5c guarda DE mientras llama a punta_dentro
+C 0x5a5d guarda BC mientras llama a punta_dentro
+C 0x5a5e Z si la punta del laser cae dentro de la ficha
+C 0x5a61 BC otra vez, como en 0x5A5D
+C 0x5a62 DE otra vez, como en 0x5A5C
+C 0x5a63 IX otra vez, como en 0x5A5A
+C 0x5a65 si: adelante, a 0x5A72: tipo
+C 0x5a67 IX + DE
+C 0x5a69 repite desde 0x5A54, 12 vueltas: viva
+C 0x5a6b BC otra vez, como en 0x5A4A
+C 0x5a6c DE otra vez, como en 0x5A49
+C 0x5a6d IX otra vez, como en 0x5A47
+C 0x5a6f IY otra vez, como en 0x5A41
+C 0x5a71 fin de laser_da_en_algo
+C 0x5a72 tipo
+C 0x5a75 tipo: la base?
+C 0x5a77 no: adelante, a 0x5A7E: los tipos a los que no hace nada el laser
+C 0x5a79 un laser ha dado a la base
+C 0x5a7c adelante, a 0x5AB3
+C 0x5a7e los tipos a los que no hace nada el laser
+C 0x5a81 C, de los tipos a los que no hace nada el laser
+C 0x5a82 tipo: la nave
+C 0x5a84 HL al byte siguiente de los tipos a los que no hace nada el laser
+C 0x5a85 busca el tipo en la lista
+C 0x5a87 si: atras, a 0x5A6B
+C 0x5a89 tipo: los ladrillos rojos?
+C 0x5a8b si: adelante, a 0x5ABA: postura
+C 0x5a8d tipo
+C 0x5a90 postura
+C 0x5a93 tipo nuevo: 2
+C 0x5a97 postura nueva, a cero
+C 0x5a9b el guion de reventar
+C 0x5a9e guarda su guion
+C 0x5aa1 guarda su guion, byte alto
+C 0x5aa4 cuenta de la postura, a cero
+C 0x5aa8 suma los puntos del tipo B
+C 0x5aab el efecto de reventar
+C 0x5aae en que canal: 2
+C 0x5ab0 la partitura HL en el canal A
+C 0x5ab3 saca BC, que se guardo antes de llegar aqui
+C 0x5ab4 saca DE, que se guardo antes de llegar aqui
+C 0x5ab5 saca IX, que se guardo antes de llegar aqui
+C 0x5ab7 saca IY, que se guardo antes de llegar aqui
+C 0x5ab9 fin de laser_da_en_algo
+C 0x5aba postura
+C 0x5abd postura: es cero?
+C 0x5abe no: adelante, a 0x5AF0: tipo nuevo: 7
+C 0x5ac0 columna
+C 0x5ac3 columna - 2
+C 0x5ac5 guarda columna nueva
+C 0x5ac8 tipo nuevo: 7
+C 0x5acc postura nueva, a cero
+C 0x5ad0 cuenta de la postura, a cero
+C 0x5ad4 el guion de reventar
+C 0x5ad7 guarda su guion
+C 0x5ada guarda su guion, byte alto
+C 0x5add columna nueva
+C 0x5ae0 linea nueva
+C 0x5ae3 HL, la loseta donde caen los puntos H y L
+C 0x5ae6 0, en la loseta del mapa
+C 0x5ae8 32: una fila del mapa mas abajo
+C 0x5aeb la loseta del mapa + 32: una fila del mapa mas abajo
+C 0x5aec 0, en la loseta del mapa
+C 0x5aee adelante, a 0x5B18: el efecto de reventar
+C 0x5af0 tipo nuevo: 7
+C 0x5af4 postura nueva, a cero
+C 0x5af8 cuenta de la postura, a cero
+C 0x5afc el guion de reventar
+C 0x5aff guarda su guion
+C 0x5b02 guarda su guion, byte alto
+C 0x5b05 columna nueva
+C 0x5b08 columna nueva + 1
+C 0x5b09 columna nueva + 1
+C 0x5b0a linea nueva
+C 0x5b0d HL, la loseta donde caen los puntos H y L
+C 0x5b10 0, en la loseta del mapa
+C 0x5b12 32: una fila del mapa mas abajo
+C 0x5b15 la loseta del mapa + 32: una fila del mapa mas abajo
+C 0x5b16 0, en la loseta del mapa
+C 0x5b18 el efecto de reventar
+C 0x5b1b en que canal: 2
+C 0x5b1d la partitura HL en el canal A
+C 0x5b20 saca BC, que se guardo antes de llegar aqui
+C 0x5b21 saca DE, que se guardo antes de llegar aqui
+C 0x5b22 saca IX, que se guardo antes de llegar aqui
+C 0x5b24 saca IY, que se guardo antes de llegar aqui
+C 0x5b26 fin de laser_da_en_algo
+C 0x5b27 dato de paso 1
+C 0x5b2a dato de paso 1: es cero?
+C 0x5b2b si: adelante, a 0x5B32: columna de la punta
+C 0x5b2d columna de la cola
+C 0x5b30 adelante, a 0x5B35: columna
+C 0x5b32 columna de la punta
+C 0x5b35 columna de la punta: x 2
+C 0x5b37 columna de la punta + 1
+C 0x5b38 columna
+C 0x5b3b columna, a B
+C 0x5b3c ancho, en columnas dobles
+C 0x5b3f ancho, en columnas dobles
+C 0x5b42 columna, a C
+C 0x5b43 Z si E esta entre B y C
+C 0x5b46 sale de punta_dentro si entre_b_y_c vuelve con NZ
+C 0x5b47 linea
+C 0x5b4a linea
+C 0x5b4d linea, a B
+C 0x5b4e alto, en lineas
+C 0x5b51 linea, a C
+C 0x5b52 Z si E esta entre B y C
+C 0x5b55 fin de punta_dentro
+C 0x5b56 lo que se mira
+C 0x5b57 pasa del principio?
+C 0x5b58 sale de entre_b_y_c si no llega
+C 0x5b59 sale de entre_b_y_c si es cero: lo que se mira
+C 0x5b5a otra vez lo que se mira
+C 0x5b5b no llega al final?
+C 0x5b5c sale de entre_b_y_c si pasa de ahi, o es igual
+C 0x5b5d A a cero, y sin acarreo
+C 0x5b5e sin acarreo; Z si A es cero
+C 0x5b5f fin de entre_b_y_c
+C 0x5b60 aqui debia de haber algo: no hace nada
+C 0x5b61 las fichas de los enemigos
+C 0x5b65 10 vueltas
+C 0x5b67 33 bytes por ficha
+C 0x5b6a viva?
+C 0x5b6e si: adelante, a 0x5B8F
+C 0x5b70 tipo
+C 0x5b73 tipo: reventando?
+C 0x5b75 si: adelante, a 0x5B8F
+C 0x5b77 tipo: humo?
+C 0x5b79 si: adelante, a 0x5B8F
+C 0x5b7b tipo: la base reventando?
+C 0x5b7d si: adelante, a 0x5B8F
+C 0x5b7f guarda IX mientras llama a se_tocan
+C 0x5b81 guarda DE mientras llama a se_tocan
+C 0x5b82 guarda BC mientras llama a se_tocan
+C 0x5b83 la ficha de la nave
+C 0x5b87 sin acarreo si se cortan los rectangulos de IX e IY
+C 0x5b8a BC otra vez, como en 0x5B82
+C 0x5b8b DE otra vez, como en 0x5B81
+C 0x5b8c IX otra vez, como en 0x5B7F
+C 0x5b8e sale de choca_con_alguien si no hay acarreo
+C 0x5b8f IX + DE
+C 0x5b91 repite desde 0x5B6A, 10 vueltas: viva
+C 0x5b93 acarreo: choca_con_alguien dice que no
+C 0x5b94 sale con acarreo de choca_con_alguien
+C 0x5b95 columna nueva
+C 0x5b98 ancho, en columnas dobles
+C 0x5b9b ancho, en columnas dobles
+C 0x5b9e columna nueva
+C 0x5ba1 sale de se_tocan si es menor (columna nueva)
+C 0x5ba2 columna nueva
+C 0x5ba5 ancho, en columnas dobles
+C 0x5ba8 columna nueva
+C 0x5bab sale de se_tocan si es menor (columna nueva)
+C 0x5bac linea nueva
+C 0x5baf alto, en lineas
+C 0x5bb2 linea nueva
+C 0x5bb5 sale de se_tocan si es menor (linea nueva)
+C 0x5bb6 linea nueva
+C 0x5bb9 alto, en lineas
+C 0x5bbc linea nueva
+C 0x5bbf fin de se_tocan
+C 0x5bc0 guarda HL mientras llama a se_tocan
+C 0x5bc1 guarda DE mientras llama a se_tocan
+C 0x5bc2 guarda BC mientras llama a se_tocan
+C 0x5bc3 guarda IY mientras llama a se_tocan
+C 0x5bc5 11 vueltas
+C 0x5bc7 la ficha de la base
+C 0x5bcb 33: una fila mas arriba
+C 0x5bce guarda IX, que saldra en HL
+C 0x5bd0 IY pasa a DE
+C 0x5bd2 y ya esta en DE
+C 0x5bd3 HL, con lo que habia en IX
+C 0x5bd4 sin acarreo, para restar bien
+C 0x5bd5 HL - DE
+C 0x5bd7 si: adelante, a 0x5BE4
+C 0x5bd9 viva?
+C 0x5bdd si: adelante, a 0x5BE4
+C 0x5bdf sin acarreo si se cortan los rectangulos de IX e IY
+C 0x5be2 no: adelante, a 0x5BF2: tipo
+C 0x5be4 33: para sumarlo
+C 0x5be7 IY, 33 mas: a lo que sigue
+C 0x5be9 repite desde 0x5BCE, 11 vueltas
+C 0x5beb acarreo: choca_entre_ellos dice que no
+C 0x5bec IY otra vez, como en 0x5BC3
+C 0x5bee BC otra vez, como en 0x5BC2
+C 0x5bef DE otra vez, como en 0x5BC1
+C 0x5bf0 HL otra vez, como en 0x5BC0
+C 0x5bf1 fin de choca_entre_ellos
+C 0x5bf2 tipo
+C 0x5bf5 tipo: la base?
+C 0x5bf7 no: adelante, a 0x5BFF
+C 0x5bf9 un laser ha dado a la base
+C 0x5bfc acarreo: choca_entre_ellos dice que no
+C 0x5bfd atras, a 0x5BEC
+C 0x5bff tipo: es cero?
+C 0x5c00 atras, a 0x5BEC
+C 0xb40a columna
+C 0xb40d velocidad en X
+C 0xb410 guarda columna nueva
+C 0xb413 linea
+C 0xb416 velocidad en Y
+C 0xb419 guarda linea nueva
+C 0xb41c fin de avanza
+C 0xb41d guarda HL: hace falta para otra cosa (la ficha de la nave)
+C 0xb41e guarda DE: hace falta para otra cosa (la ficha de la nave)
+C 0xb41f guarda BC: hace falta para otra cosa (la ficha de la nave)
+C 0xb420 la ficha de la nave
+C 0xb424 9 vueltas
+C 0xb426 33 bytes por ficha
+C 0xb429 1?
+C 0xb42b si: adelante, a 0xB446
+C 0xb42d 0?
+C 0xb42f si: adelante, a 0xB441
+C 0xb431 0x15?
+C 0xb433 si: adelante, a 0xB44A
+C 0xb435 IX + DE
+C 0xb437 IX + DE
+C 0xb439 IX + DE
+C 0xb43b viva?
+C 0xb43f no: adelante, a 0xB450
+C 0xb441 BC otra vez, como en 0xB41F
+C 0xb442 DE otra vez, como en 0xB41E
+C 0xb443 HL otra vez, como en 0xB41D
+C 0xb444 sin acarreo; Z si A es cero
+C 0xb445 fin de busca_hueco
+C 0xb446 IX + DE
+C 0xb448 atras, a 0xB441
+C 0xb44a IX + DE
+C 0xb44c IX + DE
+C 0xb44e atras, a 0xB441
+C 0xb450 IX + DE
+C 0xb452 repite desde 0xB43B, B vueltas: viva
+C 0xb454 saca BC, que se guardo antes de llegar aqui
+C 0xb455 saca DE, que se guardo antes de llegar aqui
+C 0xb456 saca HL, que se guardo antes de llegar aqui
+C 0xb457 acarreo: busca_hueco dice que no
+C 0xb458 sale con acarreo de busca_hueco
+C 0xb459 guarda IX mientras llama a pinta_ficha
+C 0xb45b guarda DE mientras llama a pinta_ficha
+C 0xb45c guarda HL mientras llama a pinta_ficha
+C 0xb45d estado
+C 0xb460 guarda A y banderas mientras llama a pinta_ficha
+C 0xb461 pone la marca: para borrar
+C 0xb465 pinta una ficha en su sitio nuevo
+C 0xb468 A y banderas otra vez: estado
+C 0xb469 HL otra vez: estado
+C 0xb46a DE otra vez: estado
+C 0xb46b IX otra vez: estado
+C 0xb46d guarda estado
+C 0xb470 fin de repinta_ficha
+C 0xb4a7 el mapa de losetas de la sala
+C 0xb4aa el mapa anterior, y el sitio donde se montan las figuras
+C 0xb4ad 544 bytes
+C 0xb4b0 copia el mapa de losetas de la sala en: el mapa anterior
+C 0xb4b2 el mapa de losetas de la sala
+C 0xb4b5 el mapa de losetas de la sala, una despues
+C 0xb4b8 543 bytes
+C 0xb4bb 0, en el mapa de losetas de la sala
+C 0xb4bd copia el mapa de losetas de la sala en: el mapa de losetas de la sala
+C 0xb4bf la sala
+C 0xb4c2 dos bytes por decorado
+C 0xb4c4 la sala, a E
+C 0xb4c5 D a cero: solo cuenta E
+C 0xb4c7 donde empieza cada uno
+C 0xb4ca donde empieza cada decorado + DE
+C 0xb4cb E, byte bajo de donde empieza cada decorado
+C 0xb4cc HL al byte siguiente de donde empieza cada decorado
+C 0xb4cd D, byte alto de donde empieza cada decorado
+C 0xb4ce el decorado
+C 0xb4d2 IY + DE
+C 0xb4d4 cuantas piezas lleva
+C 0xb4d7 IY al byte siguiente: fila de la pieza
+C 0xb4d9 la fila
+C 0xb4da H a cero, para multiplicar solo L
+C 0xb4dc fila de la pieza
+C 0xb4df HL x 2, y quedan 4
+C 0xb4e0 x 32: fila de la pieza
+C 0xb4e1 x 32: fila de la pieza
+C 0xb4e2 x 32: fila de la pieza
+C 0xb4e3 x 32: fila de la pieza
+C 0xb4e4 cuantas piezas, o la columna de la pieza
+C 0xb4e7 D a cero: solo cuenta E
+C 0xb4e9 mas la columna
+C 0xb4ea el mapa de losetas de la sala
+C 0xb4ed HL + el mapa de losetas de la sala
+C 0xb4ee HL pasa a DE: el mapa de losetas de la sala
+C 0xb4ef que pieza
+C 0xb4f2 que pieza, byte alto
+C 0xb4f5 la pieza
+C 0xb4f8 HL + las piezas de los decorados
+C 0xb4f9 su ancho
+C 0xb4fa HL al byte siguiente: y su alto
+C 0xb4fb y su alto
+C 0xb4fc HL al byte siguiente: una loseta
+C 0xb4fd las filas de la pieza
+C 0xb4fe guarda DE: el bucle lo gasta
+C 0xb4ff una loseta
+C 0xb500 las piezas de los decorados: es cero?
+C 0xb501 la 0 no tapa
+C 0xb503 la pone en el mapa
+C 0xb504 HL al byte siguiente, para la proxima
+C 0xb505 DE al byte siguiente, para la proxima
+C 0xb506 hasta el ancho de la pieza
+C 0xb508 a la fila siguiente
+C 0xb509 32: la fila siguiente
+C 0xb50b en el mapa
+C 0xb50c DE, ya en la fila de abajo
+C 0xb50d no: adelante, a 0xB510: quedan filas en la pieza
+C 0xb50f el acarreo pasa a D
+C 0xb510 BC otra vez: quedan filas en la pieza
+C 0xb511 quedan filas en la pieza?
+C 0xb512 no: atras, a 0xB4FD: las filas de la pieza
+C 0xb514 cuatro bytes por pieza
+C 0xb517 IY, 4 mas: a lo que sigue
+C 0xb519 BC otra vez: la pieza siguiente
+C 0xb51a la pieza siguiente
+C 0xb51c fin de monta_decorado
+C 0xb51d la sala
+C 0xb520 la sala donde esta la base
+C 0xb524 sala de la base
+C 0xb527 no: adelante, a 0xB530: la sala
+C 0xb529 la ficha de la base
+C 0xb52d llena una ficha con los siete bytes de la sala
+C 0xb530 la sala
+C 0xb533 la sala: x 2
+C 0xb535 D a cero: solo cuenta E
+C 0xb537 la sala, a E
+C 0xb538 las fichas de las 91 salas
+C 0xb53c IY + DE
+C 0xb53e la ficha de la sala, o cuantos hay
+C 0xb541 byte alto
+C 0xb544 guarda la ficha de la sala
+C 0xb548 DE pasa a IY
+C 0xb549 y ya esta en IY
+C 0xb54b 4: para sumarlo
+C 0xb54e IY, 4 mas: a lo que sigue
+C 0xb550 cuantos son
+C 0xb553 cuantos son, a B
+C 0xb554 IY al byte siguiente: mira el bit 7: marcas
+C 0xb556 cuantos son: es cero?
+C 0xb557 si: adelante, a 0xB584: las rutinas propias de la sala
+C 0xb559 guarda BC mientras llama a ya_esta_ese_tipo y abre_hueco
+C 0xb55a mira el bit 7: marcas
+C 0xb55e acarreo si ya hay una ficha de ese tipo
+C 0xb561 si: adelante, a 0xB57C: las rutinas propias de la sala
+C 0xb563 mira el bit 6: marcas
+C 0xb567 si: adelante, a 0xB573: tipo
+C 0xb569 la ficha de la nave
+C 0xb56c unida a la base?
+C 0xb56e si: adelante, a 0xB57C: las rutinas propias de la sala
+C 0xb570 marca como suelo las cinco losetas de la trampilla
+C 0xb573 tipo
+C 0xb576 IX, una ficha libre para el tipo A
+C 0xb579 llena una ficha con los siete bytes de la sala
+C 0xb57c 7: para sumarlo
+C 0xb57f IY, 7 mas: a lo que sigue
+C 0xb581 BC otra vez: las rutinas propias de la sala
+C 0xb582 repite desde 0xB559, B vueltas: mira el bit 7: marcas
+C 0xb584 guarda las rutinas propias de la sala
+C 0xb588 fin de crea_gente
+C 0xb589 las rutinas propias de la sala
+C 0xb58d cuantas rutinas
+C 0xb590 cuantas rutinas: es cero?
+C 0xb591 sale de rutinas_sala si es cero: cuantas rutinas
+C 0xb592 una por una
+C 0xb593 IY al byte siguiente
+C 0xb595 guarda BC mientras llama a rutina_iy
+C 0xb596 guarda IY mientras llama a rutina_iy
+C 0xb598 salta a la que apunta IY
+C 0xb59b IY otra vez, como en 0xB596
+C 0xb59d IY al byte siguiente
+C 0xb59f IY al byte siguiente
+C 0xb5a1 BC otra vez, como en 0xB595
+C 0xb5a2 repite desde 0xB595, B vueltas: salta a la que apunta IY
+C 0xb5a4 fin de rutinas_sala
+C 0xb5a5 cuantas rutinas, o su direccion
+C 0xb5a8 byte alto
+C 0xb5ab salta a donde diga HL
+C 0xb5ac guarda IX, que saldra en DE
+C 0xb5ae IX pasa a HL
+C 0xb5b0 y ya esta en HL
+C 0xb5b1 DE, con lo que habia en IX
+C 0xb5b2 DE al byte siguiente, para la proxima
+C 0xb5b3 32 bytes
+C 0xb5b6 la ficha, a cero
+C 0xb5b8 copia BC bytes de HL a DE
+C 0xb5ba tipo
+C 0xb5bd guarda tipo nuevo
+C 0xb5c0 postura
+C 0xb5c3 guarda postura nueva
+C 0xb5c6 columna
+C 0xb5c9 guarda columna nueva
+C 0xb5cc linea
+C 0xb5cf guarda linea nueva
+C 0xb5d2 su guion
+C 0xb5d5 guarda su guion
+C 0xb5d8 su guion, byte alto
+C 0xb5db guarda su guion, byte alto
+C 0xb5de su guion, byte alto: es cero?
+C 0xb5df su guion
+C 0xb5e2 su guion + 7, con el acarreo
+C 0xb5e4 guarda por donde va su recorrido
+C 0xb5e7 su guion, byte alto
+C 0xb5ea su guion, byte alto + 0, con el acarreo
+C 0xb5ec guarda su recorrido, byte alto
+C 0xb5ef pone la marca: recien puesta
+C 0xb5f3 pone la marca: viva
+C 0xb5f7 fin de ficha_de_sala
+C 0xb5f8 la ficha de la nave
+C 0xb5fc columna
+C 0xb5ff nave y base unidas?
+C 0xb603 no: adelante, a 0xB607: la ficha de la sala
+C 0xb605 columna - 2
+C 0xb607 columna: 0x36?
+C 0xb609 sale de sale_por_la_derecha si es menor
+C 0xb60a la ficha de la sala
+C 0xb60e la sala de la derecha
+C 0xb611 la sala de la derecha: es cero?
+C 0xb612 si: la nave y la base se quedan en su columna
+C 0xb615 Z si la base estorba en la salida de la derecha
+C 0xb618 si: la nave y la base se quedan en su columna
+C 0xb61b la sala de la derecha
+C 0xb61e guarda la sala
+C 0xb621 quita todas las fichas y los disparos, menos la nave
+C 0xb624 la ficha de la nave
+C 0xb628 2, para columna nueva
+C 0xb62a guarda columna nueva
+C 0xb62d nave y base unidas?
+C 0xb631 si: adelante, a 0xB63D: quita la marca: la base esta en esta sala
+C 0xb633 1, para columna nueva de la base
+C 0xb635 guarda columna nueva de la base
+C 0xb638 guarda la sala y el sitio de la base
+C 0xb63b adelante, a 0xB641: las diez fichas de los demas, a cero
+C 0xb63d quita la marca: la base esta en esta sala
+C 0xb641 las diez fichas de los demas, a cero
+C 0xb644 monta el decorado de la sala con sus piezas
+C 0xb647 crea a los enemigos de la sala
+C 0xb64a pinta las losetas que han cambiado
+C 0xb64d sin acarreo; Z si A es cero
+C 0xb64e fin de sale_por_la_derecha
+C 0xb64f la ficha de la nave
+C 0xb653 columna
+C 0xb656 columna: 1?
+C 0xb658 sale de sale_por_la_izquierda si no es igual (columna)
+C 0xb659 la ficha de la sala
+C 0xb65d la sala de la izquierda
+C 0xb660 la sala de la izquierda: es cero?
+C 0xb661 si: la nave y la base se quedan en su columna
+C 0xb664 Z si la base estorba en la salida de la izquierda
+C 0xb667 si: la nave y la base se quedan en su columna
+C 0xb66a la sala de la izquierda
+C 0xb66d guarda la sala
+C 0xb670 quita todas las fichas y los disparos, menos la nave
+C 0xb673 la ficha de la nave
+C 0xb677 0x34, para columna nueva
+C 0xb679 guarda columna nueva
+C 0xb67c 0x34, para columna nueva + 1
+C 0xb67d guarda columna
+C 0xb680 nave y base unidas?
+C 0xb684 si: atras, a 0xB63D: quita la marca: la base esta en esta sala
+C 0xb686 0x33, para columna nueva de la base
+C 0xb688 guarda columna nueva de la base
+C 0xb68b 0x33, para columna nueva de la base + 1
+C 0xb68c guarda columna de la base
+C 0xb68f guarda la sala y el sitio de la base
+C 0xb692 atras, a 0xB641: las diez fichas de los demas, a cero
+C 0xb694 la ficha de la nave
+C 0xb698 linea nueva
+C 0xb69b linea nueva: es cero?
+C 0xb69c sale de sale_por_arriba si no es cero: linea nueva
+C 0xb69d la ficha de la sala
+C 0xb6a1 la sala de arriba
+C 0xb6a4 la sala de arriba: es cero?
+C 0xb6a5 si: la nave y la base se quedan en su linea
+C 0xb6a8 guarda la sala
+C 0xb6ab quita todas las fichas y los disparos, menos la nave
+C 0xb6ae la ficha de la nave
+C 0xb6b2 0x72, para linea nueva
+C 0xb6b4 guarda linea nueva
+C 0xb6b7 0x72, para linea nueva + 1
+C 0xb6b8 guarda linea
+C 0xb6bb las unidades del nivel
+C 0xb6be lee las unidades del nivel
+C 0xb6bf las unidades del nivel: 0x39?
+C 0xb6c1 si: adelante, a 0xB6C7
+C 0xb6c3 las unidades del nivel + 1
+C 0xb6c4 atras, a 0xB63D: quita la marca: la base esta en esta sala
+C 0xb6c7 0x30, para guardarloa en las unidades del nivel
+C 0xb6c9 lo guarda en las unidades del nivel
+C 0xb6ca HL, al byte de antes de las unidades del nivel
+C 0xb6cb las unidades del nivel + 1
+C 0xb6cc atras, a 0xB63D: quita la marca: la base esta en esta sala
+C 0xb6cf la ficha de la nave
+C 0xb6d3 linea
+C 0xb6d6 linea: 0x74?
+C 0xb6d8 sale de sale_por_abajo si no es igual (linea)
+C 0xb6d9 la ficha de la sala
+C 0xb6dd la sala de abajo
+C 0xb6e0 la sala de abajo: es cero?
+C 0xb6e1 sale de sale_por_abajo si es cero: la sala de abajo
+C 0xb6e2 guarda la sala
+C 0xb6e5 quita todas las fichas y los disparos, menos la nave
+C 0xb6e8 la ficha de la nave
+C 0xb6ec 2, para linea nueva
+C 0xb6ee guarda linea nueva
+C 0xb6f1 A a cero, para linea
+C 0xb6f2 guarda linea
+C 0xb6f5 las unidades del nivel
+C 0xb6f8 lee las unidades del nivel
+C 0xb6f9 las unidades del nivel: 0x30?
+C 0xb6fb si: adelante, a 0xB701
+C 0xb6fd las unidades del nivel - 1
+C 0xb6fe atras, a 0xB63D: quita la marca: la base esta en esta sala
+C 0xb701 0x39, para guardarloa en las unidades del nivel
+C 0xb703 lo guarda en las unidades del nivel
+C 0xb704 HL, al byte de antes de las unidades del nivel
+C 0xb705 las unidades del nivel - 1
+C 0xb706 atras, a 0xB63D: quita la marca: la base esta en esta sala
+C 0xb709 las fichas de los enemigos
+C 0xb70c las fichas de los enemigos, una despues
+C 0xb70f 0, en las fichas de los enemigos
+C 0xb711 329 bytes
+C 0xb714 copia las fichas de los enemigos en: las fichas de los enemigos
+C 0xb716 fin de borra_enemigos
+C 0xb717 guarda IX: el bucle lo gasta
+C 0xb719 guarda DE: el bucle lo gasta
+C 0xb71a guarda BC: el bucle lo gasta
+C 0xb71b 12 vueltas
+C 0xb71d 33 bytes por ficha
+C 0xb720 la ficha de la nave
+C 0xb724 tipo
+C 0xb727 viva?
+C 0xb72b si: adelante, a 0xB732
+C 0xb72d tipo nuevo
+C 0xb730 si: adelante, a 0xB73C
+C 0xb732 IX + DE
+C 0xb734 repite desde 0xB727, 12 vueltas: viva
+C 0xb736 tipo: es cero?
+C 0xb737 BC otra vez, como en 0xB71A
+C 0xb738 DE otra vez, como en 0xB719
+C 0xb739 IX otra vez, como en 0xB717
+C 0xb73b fin de ya_esta_ese_tipo
+C 0xb73c acarreo: ya_esta_ese_tipo dice que no
+C 0xb73d atras, a 0xB737
+C 0xb73f la sala donde esta la base
+C 0xb742 A, contra la sala donde esta la base
+C 0xb743 sale de pasa_por_la_izquierda si no es igual
+C 0xb744 guarda IX: hace falta para otra cosa (la ficha de la nave)
+C 0xb746 la ficha de la nave
+C 0xb74a linea
+C 0xb74d linea: 0x5A?
+C 0xb74f si: adelante, a 0xB761: A = 1: se puede pasar
+C 0xb751 la sala donde esta la base
+C 0xb755 columna de la base
+C 0xb758 columna de la base: 0x38?
+C 0xb75a si: adelante, a 0xB761: A = 1: se puede pasar
+C 0xb75c A a cero, y sin acarreo
+C 0xb75d sin acarreo
+C 0xb75e IX otra vez, como en 0xB744
+C 0xb760 fin de pasa_por_la_izquierda
+C 0xb761 A = 1: se puede pasar
+C 0xb763 A = 1: se puede pasar: es cero?
+C 0xb764 saca IX, que se guardo antes de llegar aqui
+C 0xb766 fin de pasa_por_la_izquierda
+C 0xb767 la sala donde esta la base
+C 0xb76a A, contra la sala donde esta la base
+C 0xb76b sale de pasa_por_la_derecha si no es igual
+C 0xb76c guarda IX: hace falta para otra cosa (la ficha de la nave)
+C 0xb76e la ficha de la nave
+C 0xb772 linea
+C 0xb775 linea: 0x5A?
+C 0xb777 si: atras, a 0xB761: A = 1: se puede pasar
+C 0xb779 la sala donde esta la base
+C 0xb77d columna de la base
+C 0xb780 columna de la base: 0x0F?
+C 0xb782 no: atras, a 0xB761: A = 1: se puede pasar
+C 0xb784 A a cero, y sin acarreo
+C 0xb785 sin acarreo
+C 0xb786 IX otra vez, como en 0xB76C
+C 0xb788 fin de pasa_por_la_derecha
+C 0xb789 las fichas de los enemigos
+C 0xb78d 33 bytes por ficha; se repite mas abajo
+C 0xb790 10 vueltas
+C 0xb792 viva?
+C 0xb796 si: adelante, a 0xB7A1
+C 0xb798 guarda IX mientras llama a mueve_enemigo
+C 0xb79a guarda BC mientras llama a mueve_enemigo
+C 0xb79b anima al enemigo y llama a la rutina de su guion
+C 0xb79e BC otra vez, como en 0xB79A
+C 0xb79f IX otra vez, como en 0xB798
+C 0xb7a1 33: para sumarlo
+C 0xb7a4 IX, 33 mas: a lo que sigue
+C 0xb7a6 repite desde 0xB792, 10 vueltas: viva
+C 0xb7a8 fin de mueve_enemigos
+C 0xb7a9 por donde va su recorrido
+C 0xb7ac su recorrido, byte alto
+C 0xb7af lo que queda de este tramo
+C 0xb7b2 lo que queda de este tramo: es cero?
+C 0xb7b3 si: adelante, a 0xB7BB: lo que queda de este tramo
+C 0xb7b5 lo que queda de este tramo, uno menos
+C 0xb7b8 suma las dos velocidades a la posicion
+C 0xb7bb lee el byte que toca
+C 0xb7bc A es cero?
+C 0xb7bd si: adelante, a 0xB7D6: su guion
+C 0xb7bf guarda lo que queda de este tramo
+C 0xb7c2 HL al byte siguiente, que es el que toca
+C 0xb7c3 lee el byte que toca: velocidad en X
+C 0xb7c4 guarda velocidad en X
+C 0xb7c7 HL al byte siguiente, que es el que toca
+C 0xb7c8 lee el byte que toca: velocidad en Y
+C 0xb7c9 guarda velocidad en Y
+C 0xb7cc HL al byte siguiente, para la proxima
+C 0xb7cd guarda por donde va su recorrido
+C 0xb7d0 guarda su recorrido, byte alto
+C 0xb7d3 suma las dos velocidades a la posicion
+C 0xb7d6 su guion
+C 0xb7d9 su guion: es cero?
+C 0xb7da su guion + 7, con el acarreo
+C 0xb7dc guarda por donde va su recorrido
+C 0xb7df su guion, byte alto
+C 0xb7e2 su guion, byte alto + 0, con el acarreo
+C 0xb7e4 guarda su recorrido, byte alto
+C 0xb7e7 fin de g_recorrido
+C 0xb7e8 lo que queda de este tramo
+C 0xb7eb lo que queda de este tramo: es cero?
+C 0xb7ec si: adelante, a 0xB7F5: un numero al azar en A
+C 0xb7ee lo que queda de este tramo, uno menos
+C 0xb7f1 avanza
+C 0xb7f4 sale de g_al_azar si avanza_si_puede vuelve con Z
+C 0xb7f5 un numero al azar en A
+C 0xb7f8 numero al azar: solo los bits de 0x1F
+C 0xb7fa numero al azar: 0x0F?
+C 0xb7fc no: adelante, a 0xB800: lo que queda de este tramo
+C 0xb7fe 0x0F, para lo que queda de este tramo
+C 0xb800 guarda lo que queda de este tramo
+C 0xb803 un numero al azar en A
+C 0xb806 numero al azar: solo los bits de 3
+C 0xb808 numero al azar: 2?
+C 0xb80a no: adelante, a 0xB811: velocidad en X
+C 0xb80c guarda velocidad en X
+C 0xb80f adelante, a 0xB816: un numero al azar en A
+C 0xb811 0xFF, para velocidad en X
+C 0xb813 guarda velocidad en X
+C 0xb816 un numero al azar en A
+C 0xb819 numero al azar: solo los bits de 3
+C 0xb81b numero al azar: 2?
+C 0xb81d no: adelante, a 0xB825: velocidad en Y
+C 0xb81f numero al azar: x 2
+C 0xb821 guarda velocidad en Y
+C 0xb824 fin de g_al_azar
+C 0xb825 0xFE, para velocidad en Y
+C 0xb827 guarda velocidad en Y
+C 0xb82a avanza
+C 0xb82d sale de g_al_azar si avanza_si_puede vuelve con Z
+C 0xb82e atras, a 0xB7F5: un numero al azar en A
+C 0xb830 suma las dos velocidades a la posicion
+C 0xb833 Z si no toca nada
+C 0xb836 sale de avanza_si_puede si ha_chocado vuelve con Z
+C 0xb837 la posicion nueva vuelve a ser la anterior
+C 0xb83a A = 1: no ha podido
+C 0xb83c sin acarreo; Z si A es cero
+C 0xb83d fin de avanza_si_puede
+C 0xb83e acarreo si el enemigo toca a otro
+C 0xb841 no: adelante, a 0xB863: A = 1: choca
+C 0xb843 columna nueva
+C 0xb846 linea nueva
+C 0xb849 linea nueva - 1
+C 0xb84a HL, la loseta donde caen los puntos H y L
+C 0xb84d columna de la loseta
+C 0xb850 columna de la loseta: 0?
+C 0xb852 si: adelante, a 0xB863: A = 1: choca
+C 0xb854 columna de la loseta: 0x1D?
+C 0xb856 si: adelante, a 0xB863: A = 1: choca
+C 0xb858 fila de la loseta
+C 0xb85b fila de la loseta: 0?
+C 0xb85d si: adelante, a 0xB863: A = 1: choca
+C 0xb85f fila de la loseta: 0x0D?
+C 0xb861 no: adelante, a 0xB867: ancho, en columnas dobles
+C 0xb863 A = 1: choca
+C 0xb865 sin acarreo; Z si A es cero
+C 0xb866 fin de ha_chocado
+C 0xb867 ancho, en columnas dobles
+C 0xb86a alto, en lineas
+C 0xb86d alto, en lineas: a la derecha, con el acarreo
+C 0xb86f alto, en lineas: a la derecha, con el acarreo
+C 0xb871 alto, en lineas: a la derecha, con el acarreo
+C 0xb873 alto, en lineas: solo los bits de 0x1F
+C 0xb875 alto, en lineas, a D
+C 0xb876 alto, en lineas + 1
+C 0xb877 alto, en lineas + 1
+C 0xb878 ancho, en columnas dobles, a A
+C 0xb879 ancho, en columnas dobles: solo los bits de 0x7F
+C 0xb87b ancho, en columnas dobles, a E
+C 0xb87c ancho, en columnas dobles + 1
+C 0xb87d guarda DE: hace falta para otra cosa
+C 0xb87e guarda HL: hace falta para otra cosa
+C 0xb87f lee el byte que toca
+C 0xb880 la loseta del mapa: es cero?
+C 0xb881 no: adelante, a 0xB895: A = 1: hay pared
+C 0xb883 HL al byte siguiente, para la proxima
+C 0xb884 ancho, en columnas dobles - 1
+C 0xb885 ancho, en columnas dobles, a A
+C 0xb886 ancho, en columnas dobles: es cero?
+C 0xb887 no: atras, a 0xB87F
+C 0xb889 HL otra vez: una fila menos
+C 0xb88a 32: una fila del mapa mas abajo
+C 0xb88d HL + 32: una fila del mapa mas abajo
+C 0xb88e DE otra vez: una fila menos
+C 0xb88f una fila menos
+C 0xb890 las que quedan
+C 0xb891 A es cero?
+C 0xb892 no: atras, a 0xB87D
+C 0xb894 fin de ha_chocado
+C 0xb895 saca HL, que se guardo antes de llegar aqui
+C 0xb896 saca DE, que se guardo antes de llegar aqui
+C 0xb897 A = 1: hay pared
+C 0xb899 sin acarreo; Z si A es cero
+C 0xb89a fin de ha_chocado
+C 0xb89b columna
+C 0xb89e guarda columna nueva
+C 0xb8a1 linea
+C 0xb8a4 guarda linea nueva
+C 0xb8a7 fin de vuelve_atras
+C 0xb8c1 postura nueva
+C 0xb8c4 postura nueva: es cero?
+C 0xb8c5 sale de g_se_acaba si no es cero: postura nueva
+C 0xb8c6 pone la marca: para borrar
+C 0xb8ca fin de g_se_acaba
+C 0xb8cb lo que queda de este tramo
+C 0xb8ce lo que queda de este tramo: es cero?
+C 0xb8cf si: adelante, a 0xB8D8: quita la marca: no ha podido en X
+C 0xb8d1 lo que queda de este tramo, uno menos
+C 0xb8d4 avanza
+C 0xb8d7 sale de g_persigue si avanza_si_puede vuelve con Z
+C 0xb8d8 guarda IY mientras llama a ha_chocado
+C 0xb8da quita la marca: no ha podido en X
+C 0xb8de la ficha de la nave
+C 0xb8e2 columna
+C 0xb8e5 columna
+C 0xb8e8 si: adelante, a 0xB8F2: velocidad en X: 1
+C 0xb8ea si: adelante, a 0xB90E: linea
+C 0xb8ec velocidad en X: 0xFF
+C 0xb8f0 adelante, a 0xB8F6: columna
+C 0xb8f2 velocidad en X: 1
+C 0xb8f6 columna
+C 0xb8f9 velocidad en X
+C 0xb8fc guarda columna nueva
+C 0xb8ff Z si no toca nada
+C 0xb902 si: adelante, a 0xB90E: linea
+C 0xb904 columna
+C 0xb907 guarda columna nueva
+C 0xb90a pone la marca: no ha podido en X
+C 0xb90e linea
+C 0xb911 linea
+C 0xb914 si: adelante, a 0xB91E: velocidad en Y: 2
+C 0xb916 si: adelante, a 0xB93F
+C 0xb918 velocidad en Y: 0xFE
+C 0xb91c adelante, a 0xB922: linea
+C 0xb91e velocidad en Y: 2
+C 0xb922 linea
+C 0xb925 velocidad en Y
+C 0xb928 guarda linea nueva
+C 0xb92b Z si no toca nada
+C 0xb92e IY otra vez: linea
+C 0xb930 sale de g_persigue si es cero: Z si no toca nada
+C 0xb931 linea
+C 0xb934 guarda linea nueva
+C 0xb937 no ha podido en X?
+C 0xb93b no: sale de g_persigue
+C 0xb93c atras, a 0xB7F5: un numero al azar en A
+C 0xb93f saca IY, que se guardo antes de llegar aqui
+C 0xb941 atras, a 0xB937: no ha podido en X
+C 0xb943 quieto: solo cambia de postura
+C 0xb944 acarreo si ya hay una cayendo
+C 0xb947 sale de g_suelta_bola si ya_hay_bola vuelve con C
+C 0xb948 postura
+C 0xb94b postura: 5?
+C 0xb94d sale de g_suelta_bola si no es igual (postura)
+C 0xb94e postura nueva
+C 0xb951 sale de g_suelta_bola si es igual (postura nueva)
+C 0xb952 guarda IY mientras llama a pon_efecto y busca_hueco
+C 0xb954 guarda IX mientras llama a pon_efecto y busca_hueco
+C 0xb956 el efecto de soltar la bola
+C 0xb959 efecto en el canal que este libre
+C 0xb95c alto, en lineas
+C 0xb95f linea
+C 0xb962 columna
+C 0xb965 alto, en lineas, a B
+C 0xb966 alto, en lineas + 1
+C 0xb967 guarda BC mientras llama a busca_hueco
+C 0xb968 tipo: la bola
+C 0xb96a IX, una ficha libre para el tipo A
+C 0xb96d BC otra vez: la bola que cae, recien soltada
+C 0xb96e si: adelante, a 0xB988
+C 0xb970 la bola que cae, recien soltada
+C 0xb974 guarda BC mientras llama a ficha_de_sala
+C 0xb975 llena una ficha con los siete bytes de la sala
+C 0xb978 BC otra vez: columna nueva
+C 0xb979 guarda columna nueva
+C 0xb97c guarda linea nueva
+C 0xb97f acarreo si el enemigo toca a otro
+C 0xb982 si: adelante, a 0xB988
+C 0xb984 A a cero, para estado
+C 0xb985 guarda estado
+C 0xb988 IX otra vez, como en 0xB954
+C 0xb98a IY otra vez, como en 0xB952
+C 0xb98c fin de g_suelta_bola
+C 0xb98d guarda IX: el bucle lo gasta
+C 0xb98f la ficha de la nave
+C 0xb993 33 bytes por ficha
+C 0xb996 12 vueltas
+C 0xb998 viva?
+C 0xb99c si: adelante, a 0xB9A8
+C 0xb99e tipo nuevo
+C 0xb9a1 tipo nuevo: la bola?
+C 0xb9a3 no: adelante, a 0xB9A8
+C 0xb9a5 acarreo: ya_hay_bola dice que no
+C 0xb9a6 adelante, a 0xB9AD
+C 0xb9a8 IX + DE
+C 0xb9aa repite desde 0xB998, 12 vueltas: viva
+C 0xb9ac sin acarreo
+C 0xb9ad IX otra vez, como en 0xB98D
+C 0xb9af fin de ya_hay_bola
+C 0xb9b0 por donde va su recorrido
+C 0xb9b3 su recorrido, byte alto
+C 0xb9b6 columna nueva
+C 0xb9b9 columna nueva: es cero?
+C 0xb9ba si: adelante, a 0xB9E2: borra la ficha de la pantalla sin quitarla
+C 0xb9bc la columna nueva de la nave
+C 0xb9bf columna nueva
+C 0xb9c2 no: adelante, a 0xB9D7: velocidad en X:
+C 0xb9c4 la linea nueva de la nave
+C 0xb9c7 linea nueva
+C 0xb9ca no: adelante, a 0xB9D7: velocidad en X:
+C 0xb9cc velocidad en X: 0xFF
+C 0xb9d0 velocidad en Y: 0xFF
+C 0xb9d4 suma las dos velocidades a la posicion
+C 0xb9d7 velocidad en X: 0xFF
+C 0xb9db velocidad en Y, a cero
+C 0xb9df suma las dos velocidades a la posicion
+C 0xb9e2 guarda HL mientras llama a repinta_ficha
+C 0xb9e3 borra la ficha de la pantalla sin quitarla
+C 0xb9e6 la linea nueva de la nave
+C 0xb9e9 HL otra vez: un numero al azar en A
+C 0xb9ea la linea nueva de la nave: solo los bits de 0x7F
+C 0xb9ec la linea nueva de la nave, contra .
+C 0xb9ed si: adelante, a 0xB9F8: linea nueva
+C 0xb9ef un numero al azar en A
+C 0xb9f2 numero al azar: solo los bits de 0x7F
+C 0xb9f4 numero al azar, contra .
+C 0xb9f5 si: adelante, a 0xB9F8: linea nueva
+C 0xb9f7 lee el byte que toca: linea nueva
+C 0xb9f8 guarda linea nueva
+C 0xb9fb columna nueva: 0x48
+C 0xb9ff A: solo los bits de 1
+C 0xba01 0 o 1: uno de los dos misiles
+C 0xba02 D a cero: solo cuenta E
+C 0xba04 los dos misiles
+C 0xba07 los dos misiles + DE
+C 0xba08 lee los dos misiles
+C 0xba09 guarda tipo nuevo
+C 0xba0c pone la marca: recien puesta
+C 0xba10 fin de g_misil
+C 0xba13 la postura del canon, segun donde esta la nave
+C 0xba16 A veces suelta una bala desde la boca del canon
+C 0xba19 fin de g_canon
+C 0xba1a la columna de la nave
+C 0xba1d la columna de la nave, a B
+C 0xba1e columna
+C 0xba21 columna, contra la columna de la nave
+C 0xba22 no: adelante, a 0xBA45
+C 0xba24 columna, a E
+C 0xba25 la columna de la nave, a A
+C 0xba26 la columna de la nave - columna
+C 0xba27 la columna de la nave - columna + la columna de la nave - columna
+C 0xba28 la columna de la nave - + la columna de + la columna de la nave - + la columna de
+C 0xba29 la columna de la nave - + la + la + la columna de la nave - + la + la
+C 0xba2a la columna de la nave - + la + la columna de la, a D
+C 0xba2b la linea de la nave
+C 0xba2e la linea de la nave, a E
+C 0xba2f linea
+C 0xba32 linea - la linea de la nave
+C 0xba33 linea - la linea de la nave, contra la columna de la nave - + la + la
+C 0xba34 no: adelante, a 0xBA3B: postura nueva: 1
+C 0xba36 postura nueva: 2
+C 0xba3a fin de apunta_canon
+C 0xba3b postura nueva: 1
+C 0xba3f fin de apunta_canon
+C 0xba40 postura nueva, a cero
+C 0xba44 fin de apunta_canon
+C 0xba45 columna - la columna de la nave
+C 0xba46 columna - la columna de la nave + columna - la columna de la nave
+C 0xba47 columna - la columna de la + columna - + columna - la columna de la + columna -
+C 0xba48 columna - la columna de la + + columna + columna - la columna de la + + columna
+C 0xba49 columna - la columna de la + + columna - la, a D
+C 0xba4a la linea de la nave
+C 0xba4d la linea de la nave, a E
+C 0xba4e linea
+C 0xba51 linea - la linea de la nave
+C 0xba52 linea - la linea de la nave, contra columna - la columna de la + + columna
+C 0xba53 no: atras, a 0xBA3B: postura nueva: 1
+C 0xba55 atras, a 0xBA40: postura nueva, a cero
+C 0xba57 un numero al azar en A
+C 0xba5a numero al azar: es cero?
+C 0xba5b sale de dispara_canon si no es cero: un numero al azar en A
+C 0xba5c guarda IX, que saldra en IY
+C 0xba5e tipo: la bala
+C 0xba60 IX, una ficha libre para el tipo A
+C 0xba63 IY, con lo que habia en IX
+C 0xba65 sale de dispara_canon si hay acarreo: IX, una ficha libre para el tipo A
+C 0xba66 guarda IY mientras llama a ficha_de_sala
+C 0xba68 la bala, recien disparada
+C 0xba6c llena una ficha con los siete bytes de la sala
+C 0xba6f IY otra vez: pone la marca: bala en el aire
+C 0xba71 pone la marca: bala en el aire
+C 0xba75 postura
+C 0xba78 postura: es cero?
+C 0xba79 no: adelante, a 0xBA98: linea nueva
+C 0xba7b columna nueva
+C 0xba7e columna nueva - 2
+C 0xba80 guarda columna nueva
+C 0xba83 linea nueva
+C 0xba86 guarda linea nueva
+C 0xba89 un numero al azar en A
+C 0xba8c numero al azar: solo los bits de 7
+C 0xba8e numero al azar, con el signo cambiado
+C 0xba90 guarda velocidad en X
+C 0xba93 velocidad en Y: 0xEC
+C 0xba97 fin de dispara_canon
+C 0xba98 postura: 1?
+C 0xba9a no: adelante, a 0xBAB3: linea nueva
+C 0xba9c linea nueva
+C 0xba9f guarda linea nueva
+C 0xbaa2 columna nueva
+C 0xbaa5 columna nueva + 1
+C 0xbaa7 guarda columna nueva
+C 0xbaaa velocidad en X, a cero
+C 0xbaae velocidad en Y: 0xEC
+C 0xbab2 fin de dispara_canon
+C 0xbab3 linea nueva
+C 0xbab6 guarda linea nueva
+C 0xbab9 columna nueva
+C 0xbabc columna nueva + 4
+C 0xbabe guarda columna nueva
+C 0xbac1 un numero al azar en A
+C 0xbac4 numero al azar: solo los bits de 7
+C 0xbac6 guarda velocidad en X
+C 0xbac9 velocidad en Y: 0xEC
+C 0xbacd fin de dispara_canon
+C 0xbace velocidad en Y
+C 0xbad1 velocidad en Y + 1
+C 0xbad2 velocidad en Y + 1
+C 0xbad3 guarda velocidad en Y
+C 0xbad6 velocidad en Y: es cero?
+C 0xbad7 si: adelante, a 0xBAFF: tipo nuevo: 2
+C 0xbad9 linea nueva
+C 0xbadc linea nueva: 0x0A?
+C 0xbade si: adelante, a 0xBAFF: tipo nuevo: 2
+C 0xbae0 linea nueva: 0x78?
+C 0xbae2 no: adelante, a 0xBAFF: tipo nuevo: 2
+C 0xbae4 columna nueva
+C 0xbae7 columna nueva: 5?
+C 0xbae9 si: adelante, a 0xBAFF: tipo nuevo: 2
+C 0xbaeb columna nueva: 0x4B?
+C 0xbaed no: adelante, a 0xBAFF: tipo nuevo: 2
+C 0xbaef un numero al azar en A
+C 0xbaf2 numero al azar: 0xFA?
+C 0xbaf4 si: suma las dos velocidades a la posicion
+C 0xbaf7 linea
+C 0xbafa linea: 0x40?
+C 0xbafc no: suma las dos velocidades a la posicion
+C 0xbaff tipo nuevo: 2
+C 0xbb03 postura nueva, a cero
+C 0xbb07 quita la marca: bala en el aire
+C 0xbb0b el guion de reventar
+C 0xbb0e guarda su guion
+C 0xbb11 guarda su guion, byte alto
+C 0xbb14 cuenta de la postura, a cero
+C 0xbb18 el efecto de reventar
+C 0xbb1b en que canal: 2
+C 0xbb1d la partitura HL en el canal A
+C 0xbb20 colores de la banda del rotulo del titulo
+C 0xbb23 0, para la sala
+C 0xbb25 guarda la sala
+C 0xbb28 monta el decorado de la sala con sus piezas
+C 0xbb2b crea a los enemigos de la sala
+C 0xbb2e pinta las losetas que han cambiado
+C 0xbb31 pinta las doce fichas
+C 0xbb34 la musica, canal A
+C 0xbb37 la musica, canal B
+C 0xbb3a la musica, canal C
+C 0xbb3d HL, DE y BC, las tres partituras
+C 0xbb40 el texto de las teclas
+C 0xbb43 lo mismo
+C 0xbb46 Q, arriba
+C 0xbb49 lo mismo
+C 0xbb4c O, izquierda
+C 0xbb4f lo mismo
+C 0xbb52 P, derecha
+C 0xbb55 lo mismo
+C 0xbb58 ESPACIO, fuego
+C 0xbb5b lo mismo
+C 0xbb5e ESC, abandonar
+C 0xbb61 lo mismo
+C 0xbb64 S para comenzar
+C 0xbb67 lo mismo
+C 0xbb6a el rotulo LAST MISSION da vueltas hasta que pulsan S
+C 0xbb6d 1, es la demostracion
+C 0xbb70 1, es la demostracion: es cero?
+C 0xbb71 no: adelante, a 0xBB78: el principio de muere: nop o ret
+C 0xbb73 fila 5, bit 0
+C 0xbb76 si: atras, a 0xBB6A: el rotulo LAST MISSION da vueltas hasta
+C 0xbb78 A a cero, para el principio de muere: nop o ret
+C 0xbb79 guarda el principio de muere: nop o ret
+C 0xbb7c guarda el principio de base_perdida: nop o ret
+C 0xbb7f dibujos y colores, a cero
+C 0xbb82 el silencio
+C 0xbb85 el silencio
+C 0xbb88 el silencio
+C 0xbb8b HL, DE y BC, las tres partituras
+C 0xbb8e el texto del marcador
+C 0xbb91 escribe el texto HL
+C 0xbb94 el marcador, segunda linea
+C 0xbb97 escribe el texto HL
+C 0xbb9a el nivel y el laser
+C 0xbb9d escribe el texto HL
+C 0xbba0 la fuerza y las vidas
+C 0xbba3 escribe el texto HL
+C 0xbba6 los puntos y el record
+C 0xbba9 escribe el texto HL
+C 0xbbac una linea vacia
+C 0xbbaf escribe el texto HL
+C 0xbbb2 el borde de abajo
+C 0xbbb5 escribe el texto HL
+C 0xbbb8 escribe el record
+C 0xbbbb fin de titulo
+C 0xbd52 un paso de los tres canales y sus registros del PSG
+C 0xbd55 vueltas sin que se enfrie el laser
+C 0xbd58 lee vueltas sin que se enfrie el laser
+C 0xbd59 vueltas sin que se enfrie el laser: 0?
+C 0xbd5b sale de interrupcion si es igual
+C 0xbd5c vueltas sin que se enfrie el laser - 1
+C 0xbd5d fin de interrupcion
+C 0xbd5e SCREEN 2 y sprites de 16 x 16
+C 0xbd61 pone el gancho 0xFD9F
+C 0xbd64 sin interrupciones mientras: los sprites de la nave
+C 0xbd65 los sprites de la nave
+C 0xbd68 0x3800: los dibujos de los sprites en la VRAM
+C 0xbd6b 896 bytes: 28 sprites
+C 0xbd6e la direccion de la VRAM, byte bajo
+C 0xbd6f al VDP
+C 0xbd71 la direccion de la VRAM, byte alto
+C 0xbd72 escribir en la VRAM
+C 0xbd74 escribir en la VRAM
+C 0xbd76 al VDP
+C 0xbd78 tiempo muerto: el VDP no va mas deprisa
+C 0xbd79 tiempo muerto: el VDP no va mas deprisa
+C 0xbd7a lee los sprites de la nave
+C 0xbd7b a la VRAM
+C 0xbd7d HL al byte siguiente de los sprites de la nave
+C 0xbd7e BC, una vuelta menos
+C 0xbd7f queda algo en BC?
+C 0xbd80 cero si los dos bytes de BC lo son
+C 0xbd81 no: atras, a 0xBD7A: a la VRAM
+C 0xbd83 fin de inicia_pantalla
+C 0xbd84 aqui debia de haber algo: no hace nada
+C 0xbd85 sin interrupciones mientras: la rutina
+C 0xbd86 0xC3, para el gancho de la interrupcion
+C 0xbd88 la rutina: toca la musica y descuenta el retardo del laser
+C 0xbd8b guarda el gancho de la interrupcion
+C 0xbd8e guarda el gancho de la interrupcion
+C 0xbd91 fin de pon_interrupcion
+C 0xbd92 elige el registro del PSG
+C 0xbd94 guarda A y banderas: hace falta para otra cosa (el valor)
+C 0xbd95 el valor
+C 0xbd96 su valor
+C 0xbd98 A y banderas otra vez, como en 0xBD94
+C 0xbd99 fin de pon_psg
+C 0xbd9a A a cero, para BC bytes de VRAM con A
+C 0xbd9b direccion de la VRAM: 0x2000
+C 0xbd9e cuantos bytes: 0x1800
+C 0xbda1 BC bytes de VRAM con A
+C 0xbda4 A a cero, para BC bytes de VRAM con A
+C 0xbda5 direccion de la VRAM: 0
+C 0xbda8 cuantos bytes: 0x1800
+C 0xbdab BC bytes de VRAM con A
+C 0xbdae la ficha de la nave
+C 0xbdb2 12 vueltas
+C 0xbdb4 viva?
+C 0xbdb8 si: adelante, a 0xBDD1
+C 0xbdba guarda IX mientras llama a pinta_ficha
+C 0xbdbc guarda BC mientras llama a pinta_ficha
+C 0xbdbd pinta una ficha en su sitio nuevo
+C 0xbdc0 BC otra vez: quita la marca: recien puesta
+C 0xbdc1 IX otra vez: quita la marca: recien puesta
+C 0xbdc3 quita la marca: recien puesta
+C 0xbdc7 para borrar?
+C 0xbdcb si: adelante, a 0xBDD1
+C 0xbdcd estado, a cero
+C 0xbdd1 33: para sumarlo
+C 0xbdd4 IX, 33 mas: a lo que sigue
+C 0xbdd6 repite desde 0xBDB4, 12 vueltas: viva
+C 0xbdd8 fin de pinta_fichas
+C 0xbdd9 la ficha, a la zona de trabajo 0xDDCA
+C 0xbddc losetas o sprites, segun el tipo
+C 0xbddf la posicion nueva pasa a ser la anterior
+C 0xbde2 la zona de trabajo, a su ficha
+C 0xbde5 IX pasa a HL
+C 0xbde7 y ya esta en HL
+C 0xbde8 HL al byte siguiente, para la proxima
+C 0xbde9 la ficha que se pinta: columna anterior
+C 0xbdec 32 bytes
+C 0xbdef copia BC bytes de HL a DE en: la ficha que se pinta
+C 0xbdf1 fin de trae_ficha
+C 0xbdf2 IX pasa a DE
+C 0xbdf4 y ya esta en DE
+C 0xbdf5 DE al byte siguiente, para la proxima
+C 0xbdf6 la ficha que se pinta: columna anterior
+C 0xbdf9 32 bytes
+C 0xbdfc copia la ficha que se pinta: columna anterior
+C 0xbdfe fin de devuelve_ficha
+C 0xbdff para borrar?
+C 0xbe03 la anterior vuelve a ser la nueva
+C 0xbe06 tipo de la ficha que se pinta
+C 0xbe09 tipo de la ficha que se pinta: es cero?
+C 0xbe0a si: adelante, a 0xBE37: para borrar
+C 0xbe0c tipo anterior
+C 0xbe0f tipo anterior: es cero?
+C 0xbe10 los cuatro sprites de la nave, fuera de la pantalla
+C 0xbe13 ancho y alto de la figura
+C 0xbe17 guarda ancho y alto que tenia la figura
+C 0xbe1b tipo de la ficha que se pinta
+C 0xbe1e tipo de la ficha que se pinta, a C
+C 0xbe1f postura de la ficha que se pinta
+C 0xbe22 del tipo y la postura, el dibujo y su tamano
+C 0xbe25 guarda el dibujo de la figura
+C 0xbe28 guarda los colores de la figura
+C 0xbe2c guarda ancho y alto de la figura
+C 0xbe30 acarreo si la ficha esta igual que antes
+C 0xbe33 sale de pinta_trabajo si no_ha_cambiado vuelve con C
+C 0xbe34 monta la figura y la vuelca, borrando la de antes
+C 0xbe37 para borrar?
+C 0xbe3b no: los cuatro sprites de la nave, fuera de la pantalla
+C 0xbe3d linea nueva
+C 0xbe40 BC, el alto en C
+C 0xbe43 linea nueva, a L
+C 0xbe44 columna nueva
+C 0xbe47 x 4: columna nueva
+C 0xbe48 x 4: columna nueva
+C 0xbe49 columna nueva + columna nueva + columna nueva + + 1
+C 0xbe4a columna nueva + columna nueva + columna nueva +, a H
+C 0xbe4b los cuatro sprites de la nave
+C 0xbe4f postura de la ficha que se pinta
+C 0xbe52 x 16: postura de la ficha que se pinta
+C 0xbe53 x 16: postura de la ficha que se pinta
+C 0xbe54 x 16: postura de la ficha que se pinta
+C 0xbe55 x 16: postura de la ficha que se pinta
+C 0xbe56 guarda postura nueva
+C 0xbe59 linea del cuarto sprite
+C 0xbe5c dibujo del cuarto sprite
+C 0xbe5f guarda tipo
+C 0xbe62 guarda linea nueva
+C 0xbe65 guarda sin uso
+C 0xbe68 guarda estado
+C 0xbe6b postura de la ficha que se + + postura de la + 4
+C 0xbe6d dibujo del tercer sprite
+C 0xbe70 postura de la ficha que se + + postura de la + 4
+C 0xbe72 guarda postura
+C 0xbe75 postura de la ficha que se + + postura de la + 4
+C 0xbe77 guarda linea
+C 0xbe7a columna nueva + columna nueva + columna nueva +, a A
+C 0xbe7b columna nueva + columna nueva + columna nueva + + 6
+C 0xbe7d linea del tercer sprite, 6 mas abajo
+C 0xbe80 guarda columna
+C 0xbe83 la ficha que se pinta: columna anterior
+C 0xbe86 la ficha que se pinta: columna anterior, a B
+C 0xbe87 columna nueva
+C 0xbe8a columna nueva, contra la ficha que se pinta: columna anterior
+C 0xbe8b si: adelante, a 0xBE8F: los cuatro sprites de la nave
+C 0xbe8d vuelven las interrupciones, y con ellas la musica
+C 0xbe8e espera al cuadro, para que no parpadee
+C 0xbe8f sin interrupciones mientras: los cuatro sprites de la nave
+C 0xbe90 los cuatro sprites de la nave
+C 0xbe93 0x1B00: los atributos de los sprites en la VRAM
+C 0xbe96 16 vueltas
+C 0xbe98 la direccion de la VRAM, byte bajo
+C 0xbe99 al VDP
+C 0xbe9b la direccion de la VRAM, byte alto
+C 0xbe9c escribir en la VRAM
+C 0xbe9e escribir en la VRAM
+C 0xbea0 al VDP
+C 0xbea2 tiempo muerto: el VDP no va mas deprisa
+C 0xbea3 tiempo muerto: el VDP no va mas deprisa
+C 0xbea4 lee los cuatro sprites de la nave
+C 0xbea5 a la VRAM
+C 0xbea7 HL al byte siguiente de los cuatro sprites de la nave
+C 0xbea8 tiempo muerto: el VDP no va mas deprisa
+C 0xbea9 tiempo muerto: el VDP no va mas deprisa
+C 0xbeaa repite desde 0xBEA4, B vueltas: a la VRAM
+C 0xbeac 12 vueltas
+C 0xbeae tres columnas de ancho
+C 0xbeb0 guarda ancho y alto de la figura
+C 0xbeb4 vuelven las interrupciones, y con ellas la musica
+C 0xbeb5 fin de pinta_trabajo
+C 0xbeb6 los cuatro sprites de la nave
+C 0xbeb9 4: para sumarlo
+C 0xbebc 4 vueltas
+C 0xbebe 0xD1, para guardarloa en los cuatro sprites de la nave
+C 0xbec0 lo guarda en los cuatro sprites de la nave
+C 0xbec1 los cuatro sprites de la nave + 4: para sumarlo
+C 0xbec2 repite desde 0xBEC0, 4 vueltas
+C 0xbec4 atras, a 0xBE8F: los cuatro sprites de la nave
+C 0xbed6 recien puesta?
+C 0xbeda no: adelante, a 0xBF0B
+C 0xbedc para borrar?
+C 0xbee0 no: adelante, a 0xBF0B
+C 0xbee2 la ficha que se pinta: columna anterior
+C 0xbee5 columna nueva
+C 0xbee8 la ficha que se pinta: columna anterior, contra columna nueva, byte bajo
+C 0xbee9 no: adelante, a 0xBF0B
+C 0xbeeb linea anterior
+C 0xbeee linea nueva
+C 0xbef1 linea anterior, contra linea nueva, byte bajo
+C 0xbef2 no: adelante, a 0xBF0B
+C 0xbef4 tipo anterior
+C 0xbef7 tipo de la ficha que se pinta
+C 0xbefa tipo anterior, contra tipo de la ficha que se pinta, byte bajo
+C 0xbefb no: adelante, a 0xBF0B
+C 0xbefd postura anterior
+C 0xbf00 postura de la ficha que se pinta
+C 0xbf03 postura anterior, contra postura de la ficha que se pinta
+C 0xbf04 no: adelante, a 0xBF0B
+C 0xbf06 la posicion nueva pasa a ser la anterior
+C 0xbf09 acarreo: no_ha_cambiado dice que no
+C 0xbf0a sale con acarreo de no_ha_cambiado
+C 0xbf0b sin acarreo; Z si A es cero
+C 0xbf0c fin de no_ha_cambiado
+C 0xbf0d la ficha que se pinta, una antes
+C 0xbf10 HL al byte siguiente de la ficha que se pinta, una antes
+C 0xbf11 la ficha que se pinta, una antes, byte bajo, a E
+C 0xbf12 la ficha que se pinta, una antes, byte alto, a D
+C 0xbf13 6: para sumarlo
+C 0xbf16 la ficha que se pinta, una antes + 6: para sumarlo
+C 0xbf17 copia la ficha que se pinta, una antes
+C 0xbf19 fin de lo_nuevo_a_viejo
+C 0xbf1a la ficha que se pinta, una antes
+C 0xbf1d HL al byte siguiente de la ficha que se pinta, una antes
+C 0xbf1e la ficha que se pinta, una antes, byte bajo, a E
+C 0xbf1f la ficha que se pinta, una antes, byte alto, a D
+C 0xbf20 6: para sumarlo
+C 0xbf23 la ficha que se pinta, una antes + 6: para sumarlo
+C 0xbf24 HL pasa a DE: la ficha que se pinta, una antes
+C 0xbf25 copia BC bytes de HL a DE
+C 0xbf27 fin de lo_viejo_a_nuevo
+C 0xbf28 columnas del rectangulo
+C 0xbf2b guarda columnas del rectangulo, guardadas
+C 0xbf2e columnas del rectangulo + columnas del rectangulo
+C 0xbf2f x 8: columnas del rectangulo
+C 0xbf30 x 8: columnas del rectangulo
+C 0xbf31 guarda columnas del rectangulo, por ocho
+C 0xbf34 fin de ancho_en_puntos
+C 0xbf35 las losetas que cogen la posicion vieja y la nueva
+C 0xbf38 sale de dibuja_figura si rectangulo vuelve con C
+C 0xbf39 el ancho del rectangulo, por ocho
+C 0xbf3c para borrar?
+C 0xbf40 no: lleva a la VRAM lo montado
+C 0xbf43 columna nueva
+C 0xbf46 entre 2: columna nueva
+C 0xbf48 columna del rectangulo
+C 0xbf4b columna nueva - columna del rectangulo, byte bajo
+C 0xbf4c guarda A en el otro juego: columna nueva
+C 0xbf4d columna nueva
+C 0xbf50 bit 0 de columna nueva?
+C 0xbf52 0, para 4 si la figura va corrida media loseta
+C 0xbf54 si: adelante, a 0xBF58: 4 si la figura va corrida media loseta
+C 0xbf56 por cuanto: 4
+C 0xbf58 guarda 4 si la figura va corrida media loseta
+C 0xbf5b linea nueva
+C 0xbf5e entre 8: linea nueva
+C 0xbf60 entre 8: linea nueva
+C 0xbf62 entre 8: linea nueva
+C 0xbf64 fila del rectangulo
+C 0xbf67 linea nueva - fila del rectangulo, byte bajo
+C 0xbf68 columnas del rectangulo, por ocho
+C 0xbf6c DE, el ancho en puntos
+C 0xbf6e filas por el ancho
+C 0xbf71 recupera el A guardado: x 8 puntos
+C 0xbf72 x 8 puntos
+C 0xbf73 x 8: filas por el ancho
+C 0xbf74 x 8: filas por el ancho
+C 0xbf75 D a cero: solo cuenta E
+C 0xbf77 las filas de puntos que hay por encima
+C 0xbf78 el producto + DE
+C 0xbf79 el sitio donde se monta
+C 0xbf7c el producto + el mapa anterior
+C 0xbf7d guarda donde se estampa
+C 0xbf80 linea nueva
+C 0xbf83 linea nueva: solo los bits de 7
+C 0xbf85 linea nueva, a E
+C 0xbf86 el producto + DE
+C 0xbf87 filas que quedan de la loseta
+C 0xbf89 filas que quedan de la loseta - linea nueva
+C 0xbf8a guarda lineas hasta la loseta siguiente
+C 0xbf8d guarda IX mientras llama a estampa
+C 0xbf8f estampa la figura linea a linea
+C 0xbf92 IX otra vez, como en 0xBF8D
+C 0xbf94 lleva a la VRAM lo montado
+C 0xbf97 es menor que B?
+C 0xbf98 sale de el_menor si pasa de ahi, o es igual
+C 0xbf99 si: pasa a ser B
+C 0xbf9a fin de el_menor
+C 0xbf9b es mayor que B?
+C 0xbf9c sale de el_mayor si no llega
+C 0xbf9d si: pasa a ser B
+C 0xbf9e fin de el_mayor
+C 0xbf9f recien puesta?
+C 0xbfa3 si: adelante, a 0xBFB8: la ficha que se pinta: columna anterior
+C 0xbfa5 columna nueva
+C 0xbfa8 guarda la ficha que se pinta: columna anterior
+C 0xbfab linea nueva
+C 0xbfae guarda linea anterior
+C 0xbfb1 no hay figura anterior que borrar
+C 0xbfb4 guarda ancho y alto que tenia la figura
+C 0xbfb8 la ficha que se pinta: columna anterior
+C 0xbfbb la ficha que se pinta: columna anterior, a B
+C 0xbfbc columna nueva
+C 0xbfbf B, el menor de A y B
+C 0xbfc2 la columna del borde izquierdo
+C 0xbfc3 entre 2: la columna del borde izquierdo
+C 0xbfc5 guarda columna del rectangulo
+C 0xbfc8 la ficha que se pinta: columna anterior
+C 0xbfcb ancho y alto que tenia la figura
+C 0xbfcf ancho y alto que tenia la figura, byte bajo: x 2
+C 0xbfd1 la ficha que se pinta: columna anterior + ancho y alto que tenia la figura
+C 0xbfd2 la ficha que se pinta + ancho y alto que tenia la, a B
+C 0xbfd3 ancho y alto de la figura
+C 0xbfd6 x 2: ancho y alto de la figura
+C 0xbfd7 columna nueva
+C 0xbfda ancho y alto de la figura + ancho y + columna nueva, byte bajo
+C 0xbfdb B, el mayor de A y B
+C 0xbfde B: entre 2
+C 0xbfe0 no: adelante, a 0xBFE3: la columna del borde derecho
+C 0xbfe2 redondea hacia arriba
+C 0xbfe3 la columna del borde derecho
+C 0xbfe4 0x20?
+C 0xbfe6 no: adelante, a 0xC06B
+C 0xbfe9 guarda columna derecha del rectangulo
+C 0xbfec linea anterior
+C 0xbfef linea anterior, a B
+C 0xbff0 linea nueva
+C 0xbff3 B, el menor de A y B
+C 0xbff6 la linea del borde de arriba
+C 0xbff7 guarda lineas que coge la fila partida
+C 0xbffa entre 8: la linea del borde de arriba
+C 0xbffc entre 8: la linea del borde de arriba
+C 0xbffe entre 8: la linea del borde de arriba
+C 0xc000 guarda fila del rectangulo
+C 0xc003 linea anterior
+C 0xc006 ancho y alto que tenia la figura
+C 0xc00a linea anterior + ancho y alto que tenia la figura
+C 0xc00b linea anterior + ancho y alto que tenia la, a B
+C 0xc00c alto de la figura
+C 0xc00f alto de la figura, a C
+C 0xc010 linea nueva
+C 0xc013 linea nueva + alto de la figura
+C 0xc014 B, el mayor de A y B
+C 0xc017 la linea del borde de abajo
+C 0xc018 guarda linea de abajo del rectangulo
+C 0xc01b B: entre 2
+C 0xc01d B: entre 2
+C 0xc01f B: entre 2
+C 0xc021 A: solo los bits de 7
+C 0xc023 si: adelante, a 0xC026: la fila del borde de abajo
+C 0xc025 redondea hacia arriba
+C 0xc026 la fila del borde de abajo
+C 0xc027 0x12?
+C 0xc029 no: adelante, a 0xC06B
+C 0xc02b guarda fila de abajo del rectangulo
+C 0xc02e columna del rectangulo
+C 0xc031 columna del rectangulo, a C
+C 0xc032 columna derecha del rectangulo
+C 0xc035 columna derecha del rectangulo - columna del rectangulo
+C 0xc036 guarda columnas del rectangulo
+C 0xc039 fila del rectangulo
+C 0xc03c fila del rectangulo, a B
+C 0xc03d fila de abajo del rectangulo
+C 0xc040 fila de abajo del rectangulo - fila del rectangulo
+C 0xc041 guarda filas del rectangulo
+C 0xc044 fila de abajo del rectangulo - fila del rectangulo + 1
+C 0xc045 fila de abajo del rectangulo - fila del + fila de abajo del rectangulo - fila del
+C 0xc046 fila de abajo del rectangulo + fila de + fila de abajo del rectangulo + fila de
+C 0xc047 fila de abajo del rectangulo + fila de + fila de abajo del rectangulo + fila de
+C 0xc048 columnas del rectangulo
+C 0xc04c D a cero: solo cuenta E
+C 0xc04e HL = A x DE
+C 0xc051 el producto, byte bajo, a C
+C 0xc052 el producto, byte alto, a B
+C 0xc053 guarda BC: el bucle lo gasta
+C 0xc054 el mapa anterior, y el sitio donde se montan las figuras
+C 0xc057 el sitio donde se montan las figuras, una despues
+C 0xc05a 0, en el mapa anterior
+C 0xc05c copia el mapa anterior en: el sitio donde se montan las figuras
+C 0xc05e BC otra vez: los colores de lo que se monta
+C 0xc05f los colores de lo que se monta
+C 0xc062 los colores de lo que se monta, una despues
+C 0xc065 0xF0, en los colores de lo que se monta
+C 0xc067 copia los colores de lo que se monta en: los colores de lo que se monta
+C 0xc069 sin acarreo; Z si A es cero
+C 0xc06a fin de rectangulo
+C 0xc06b acarreo: rectangulo dice que no
+C 0xc06c sale con acarreo de rectangulo
+C 0xc06d los colores van detras de los dos bytes del tamano
+C 0xc071 los colores de la figura
+C 0xc075 IY + DE
+C 0xc077 el dibujo de la figura
+C 0xc07b ancho y alto de la figura
+C 0xc07f guarda ancho y alto que tenia la figura
+C 0xc083 guarda BC mientras llama a linea_de_figura
+C 0xc084 guarda HL mientras llama a linea_de_figura
+C 0xc085 una fila de puntos
+C 0xc088 IY al byte siguiente
+C 0xc08a HL otra vez: lineas hasta la loseta siguiente
+C 0xc08b lineas hasta la loseta siguiente
+C 0xc08e lineas hasta la loseta siguiente - 1
+C 0xc08f no: adelante, a 0xC0A7: lineas hasta la loseta siguiente
+C 0xc091 a la loseta de debajo
+C 0xc094 columnas del rectangulo, por ocho
+C 0xc098 0 vueltas
+C 0xc09a donde se estampa + BC
+C 0xc09b guarda donde se estampa
+C 0xc09e 8, para lineas hasta la loseta siguiente
+C 0xc0a0 guarda lineas hasta la loseta siguiente
+C 0xc0a3 BC otra vez, como en 0xC083
+C 0xc0a4 repite desde 0xC083, B vueltas: una fila de puntos
+C 0xc0a6 fin de estampa
+C 0xc0a7 guarda lineas hasta la loseta siguiente
+C 0xc0aa HL al byte siguiente, para la proxima
+C 0xc0ab saca BC, que se guardo antes de llegar aqui
+C 0xc0ac repite desde 0xC083, B vueltas: una fila de puntos
+C 0xc0ae fin de estampa
+C 0xc0af las losetas de ancho
+C 0xc0b0 ocho puntos por loseta
+C 0xc0b2 4 si la figura va corrida media loseta
+C 0xc0b5 4 si la figura va corrida media loseta: es cero?
+C 0xc0b6 no: adelante, a 0xC0CF: la tinta de esa linea
+C 0xc0b8 la tinta de esa linea
+C 0xc0bb guarda A en el otro juego
+C 0xc0bc lee el byte que toca
+C 0xc0bd A es cero?
+C 0xc0be si: adelante, a 0xC0C6: la cuenta
+C 0xc0c0 lo guarda donde apunta HL
+C 0xc0c1 a los colores, 256 bytes mas alla
+C 0xc0c2 recupera el A guardado: de vuelta al dibujo
+C 0xc0c3 lo guarda donde apunta HL: a los colores, 256 bytes mas alla
+C 0xc0c4 guarda A en el otro juego: de vuelta al dibujo
+C 0xc0c5 de vuelta al dibujo
+C 0xc0c6 guarda la cuenta
+C 0xc0c7 0 vueltas
+C 0xc0c9 a la loseta de la derecha
+C 0xc0ca la cuenta de losetas
+C 0xc0cb DE al byte siguiente, para la proxima
+C 0xc0cc la siguiente
+C 0xc0ce fin de linea_de_figura
+C 0xc0cf la tinta de esa linea
+C 0xc0d2 recupera el A guardado: aun no sobra nada de la loseta anterior
+C 0xc0d3 cambia al otro juego de registros: aun no sobra nada de la loseta anterior
+C 0xc0d4 aun no sobra nada de la loseta anterior
+C 0xc0d6 vuelve a los de antes: C a cero: ahi entra lo que sobra
+C 0xc0d7 lee el byte que toca
+C 0xc0d8 cambia al otro juego de registros: C a cero: ahi entra lo que sobra
+C 0xc0d9 C a cero: ahi entra lo que sobra
+C 0xc0db A: a la derecha: el bit 0 sale al acarreo
+C 0xc0dc C a cero: ahi entra lo que sobra: a la derecha, con el acarreo
+C 0xc0de A: a la derecha: el bit 0 sale al acarreo
+C 0xc0df C a cero: ahi entra lo que sobra: a la derecha, con el acarreo
+C 0xc0e1 A: a la derecha: el bit 0 sale al acarreo
+C 0xc0e2 C a cero: ahi entra lo que sobra: a la derecha, con el acarreo
+C 0xc0e4 A: a la derecha: el bit 0 sale al acarreo
+C 0xc0e5 C a cero: ahi entra lo que sobra: a la derecha, con el acarreo
+C 0xc0e7 con lo que sobro de la anterior
+C 0xc0e8 y guarda lo que sobra
+C 0xc0e9 vuelve a los de antes: a los colores, 256 bytes mas alla
+C 0xc0ea si: adelante, a 0xC0F2: la siguiente
+C 0xc0ec lo guarda donde apunta HL: y guarda lo que sobra
+C 0xc0ed a los colores, 256 bytes mas alla
+C 0xc0ee guarda A en el otro juego: de vuelta al dibujo
+C 0xc0ef lo guarda donde apunta HL: a los colores, 256 bytes mas alla
+C 0xc0f0 recupera el A guardado: de vuelta al dibujo
+C 0xc0f1 de vuelta al dibujo
+C 0xc0f2 la siguiente
+C 0xc0f3 guarda la cuenta
+C 0xc0f4 0 vueltas
+C 0xc0f6 a la loseta de la derecha
+C 0xc0f7 la cuenta de losetas
+C 0xc0f8 repite desde 0xC0D7, B vueltas: C a cero: ahi entra lo que sobra
+C 0xc0fa cambia al otro juego de registros: lo que sobro de la ultima
+C 0xc0fb lo que sobro de la ultima
+C 0xc0fc vuelve a los de antes: cabia entera
+C 0xc0fd C a cero: ahi entra lo que sobra: es cero?
+C 0xc0fe cabia entera
+C 0xc0ff lo guarda donde apunta HL: cabia entera
+C 0xc100 a los colores, 256 bytes mas alla
+C 0xc101 guarda A en el otro juego: de vuelta al dibujo
+C 0xc102 lo guarda donde apunta HL: a los colores, 256 bytes mas alla
+C 0xc103 de vuelta al dibujo
+C 0xc104 fin de linea_de_figura
+C 0xc105 las filas que no empiezan o no acaban en loseta entera
+C 0xc108 filas del rectangulo
+C 0xc10b filas del rectangulo, a B
+C 0xc10c filas del rectangulo: es cero?
+C 0xc10d sale de vuelca_rectangulo si es cero
+C 0xc10e sin interrupciones mientras: al VDP
+C 0xc10f guarda BC: el bucle lo gasta
+C 0xc110 guarda HL: el bucle lo gasta
+C 0xc111 guarda HL: el bucle lo gasta
+C 0xc112 la direccion de la VRAM, byte bajo
+C 0xc113 al VDP
+C 0xc115 la direccion de la VRAM, byte alto
+C 0xc116 solo 14 bits de direccion
+C 0xc118 escribir en la VRAM
+C 0xc11a al VDP
+C 0xc11c ancho y alto que tenia la figura
+C 0xc11f ancho y alto que tenia la figura, a B
+C 0xc120 los dibujos
+C 0xc121 a la VRAM
+C 0xc123 HL al byte siguiente, para la proxima
+C 0xc124 repite desde 0xC120, B vueltas: los dibujos
+C 0xc126 los colores, 512 bytes mas alla
+C 0xc127 del dibujo a los colores
+C 0xc128 la direccion de la VRAM, byte bajo
+C 0xc129 al VDP
+C 0xc12b la direccion de la VRAM, byte alto
+C 0xc12c solo 14 bits de direccion
+C 0xc12e A, con los bits de 0x60 puestos
+C 0xc130 al VDP
+C 0xc132 ancho y alto que tenia la figura
+C 0xc135 ancho y alto que tenia la figura, a B
+C 0xc136 los dibujos
+C 0xc137 a la VRAM
+C 0xc139 HL al byte siguiente, para la proxima
+C 0xc13a repite desde 0xC136, B vueltas: los dibujos
+C 0xc13c los colores, 512 bytes mas alla
+C 0xc13d columnas del rectangulo, por ocho
+C 0xc141 0 vueltas
+C 0xc143 HL + BC
+C 0xc144 256 mas: la fila siguiente
+C 0xc145 BC otra vez, como en 0xC10F
+C 0xc146 repite desde 0xC10F, B vueltas: al VDP
+C 0xc148 vuelven las interrupciones, y con ellas la musica
+C 0xc149 fin de vuelca_rectangulo
+C 0xc14a el mapa anterior, y el sitio donde se montan las figuras
+C 0xc14d guarda donde empieza lo montado
+C 0xc150 lineas que coge la fila partida
+C 0xc153 lineas que coge la fila partida: solo los bits de 7
+C 0xc155 si: adelante, a 0xC1C5: linea de abajo del rectangulo
+C 0xc157 lineas que coge la fila partida, a C
+C 0xc158 guarda A en el otro juego: columnas del rectangulo, por ocho
+C 0xc159 columnas del rectangulo, por ocho
+C 0xc15d D a cero: solo cuenta E
+C 0xc15f el mapa anterior + DE
+C 0xc160 guarda donde empieza lo montado
+C 0xc163 filas del rectangulo
+C 0xc166 filas del rectangulo - 1
+C 0xc167 guarda filas del rectangulo
+C 0xc16a fila del rectangulo
+C 0xc16d fila del rectangulo, a H
+C 0xc16e fila del rectangulo + 1
+C 0xc16f guarda fila del rectangulo
+C 0xc172 columna del rectangulo
+C 0xc175 x 8: columna del rectangulo
+C 0xc176 x 8: columna del rectangulo
+C 0xc177 x 8: columna del rectangulo
+C 0xc178 columna del rectangulo + + + columna del, a L
+C 0xc179 recupera el A guardado: 0 vueltas
+C 0xc17a 0 vueltas
+C 0xc17c HL + BC
+C 0xc17d HL pasa a DE: 0 vueltas
+C 0xc17e el mapa anterior, y el sitio donde se montan las figuras
+C 0xc181 el mapa anterior + BC
+C 0xc182 lineas que coge la fila partida
+C 0xc186 lineas que coge la fila partida - 8
+C 0xc188 lineas que coge la fila partida, con el signo cambiado
+C 0xc18a guarda lineas que coge la fila partida
+C 0xc18d sin interrupciones mientras: al VDP
+C 0xc18e guarda BC: el bucle lo gasta
+C 0xc18f la direccion de la VRAM, byte bajo
+C 0xc190 al VDP
+C 0xc192 la direccion de la VRAM, byte alto
+C 0xc193 escribir en la VRAM
+C 0xc195 escribir en la VRAM
+C 0xc197 al VDP
+C 0xc199 lineas que coge la fila partida
+C 0xc19d lineas que coge la fila partida, byte bajo, a B
+C 0xc19e guarda HL: el bucle lo gasta
+C 0xc19f guarda HL: el bucle lo gasta
+C 0xc1a0 lee el mapa anterior, y el sitio donde se montan las figuras
+C 0xc1a1 a la VRAM
+C 0xc1a3 HL al byte siguiente de el mapa anterior
+C 0xc1a4 repite desde 0xC1A0, B vueltas: a la VRAM
+C 0xc1a6 HL otra vez: al VDP
+C 0xc1a7 la direccion de la VRAM, byte bajo
+C 0xc1a8 al VDP
+C 0xc1aa la direccion de la VRAM, byte alto
+C 0xc1ab solo 14 bits de direccion
+C 0xc1ad A, con los bits de 0x60 puestos
+C 0xc1af al VDP
+C 0xc1b1 las mismas lineas
+C 0xc1b2 los colores, 256 bytes mas alla
+C 0xc1b3 lee el byte que toca: a la VRAM
+C 0xc1b4 a la VRAM
+C 0xc1b6 HL al byte siguiente, para la proxima
+C 0xc1b7 repite desde 0xC1B3, B vueltas: a la VRAM
+C 0xc1b9 HL otra vez, como en 0xC19E
+C 0xc1ba 8: para sumarlo
+C 0xc1bd HL + 8: para sumarlo
+C 0xc1be HL pasa a DE, y al reves
+C 0xc1bf HL + 8: para sumarlo
+C 0xc1c0 HL pasa a DE, y al reves
+C 0xc1c1 BC otra vez: linea de abajo del rectangulo
+C 0xc1c2 repite desde 0xC18E, B vueltas: al VDP
+C 0xc1c4 vuelven las interrupciones, y con ellas la musica
+C 0xc1c5 linea de abajo del rectangulo
+C 0xc1c8 linea de abajo del rectangulo: solo los bits de 7
+C 0xc1ca si: adelante, a 0xC237: columna del rectangulo
+C 0xc1cc guarda A y banderas mientras llama a multiplica
+C 0xc1cd filas del rectangulo
+C 0xc1d0 filas del rectangulo: es cero?
+C 0xc1d1 si: adelante, a 0xC24D
+C 0xc1d3 filas del rectangulo - 1
+C 0xc1d4 guarda filas del rectangulo
+C 0xc1d7 filas del rectangulo, a B
+C 0xc1d8 fila del rectangulo
+C 0xc1db fila del rectangulo + filas del rectangulo
+C 0xc1dc fila del rectangulo + filas del rectangulo, a H
+C 0xc1dd columna del rectangulo
+C 0xc1e0 x 8: columna del rectangulo
+C 0xc1e1 x 8: columna del rectangulo
+C 0xc1e2 x 8: columna del rectangulo
+C 0xc1e3 columna del rectangulo + + + columna del, a L
+C 0xc1e4 guarda HL, que saldra en DE
+C 0xc1e5 filas del rectangulo
+C 0xc1e9 D a cero: solo cuenta E
+C 0xc1eb columnas del rectangulo, por ocho
+C 0xc1ee HL = A x DE
+C 0xc1f1 donde empieza lo montado
+C 0xc1f5 el producto + donde empieza lo montado
+C 0xc1f6 DE, con lo que habia en HL
+C 0xc1f7 lineas que coge la fila partida
+C 0xc1fb A y banderas otra vez: lineas que coge la fila partida
+C 0xc1fc guarda lineas que coge la fila partida
+C 0xc1ff sin interrupciones mientras: al VDP
+C 0xc200 guarda BC: el bucle lo gasta
+C 0xc201 la direccion de la VRAM, byte bajo
+C 0xc202 al VDP
+C 0xc204 la direccion de la VRAM, byte alto
+C 0xc205 escribir en la VRAM
+C 0xc207 escribir en la VRAM
+C 0xc209 al VDP
+C 0xc20b lineas que coge la fila partida
+C 0xc20f lineas que coge la fila partida, byte bajo, a B
+C 0xc210 guarda HL: el bucle lo gasta
+C 0xc211 guarda HL: el bucle lo gasta
+C 0xc212 lee el byte que toca: a la VRAM
+C 0xc213 a la VRAM
+C 0xc215 HL al byte siguiente, para la proxima
+C 0xc216 repite desde 0xC212, B vueltas: a la VRAM
+C 0xc218 HL otra vez: al VDP
+C 0xc219 la direccion de la VRAM, byte bajo
+C 0xc21a al VDP
+C 0xc21c la direccion de la VRAM, byte alto
+C 0xc21d solo 14 bits de direccion
+C 0xc21f A, con los bits de 0x60 puestos
+C 0xc221 al VDP
+C 0xc223 las mismas lineas
+C 0xc224 los colores, 256 bytes mas alla
+C 0xc225 lee el byte que toca: a la VRAM
+C 0xc226 a la VRAM
+C 0xc228 HL al byte siguiente, para la proxima
+C 0xc229 repite desde 0xC225, B vueltas: a la VRAM
+C 0xc22b HL otra vez, como en 0xC210
+C 0xc22c 8: para sumarlo
+C 0xc22f HL + 8: para sumarlo
+C 0xc230 HL pasa a DE, y al reves
+C 0xc231 HL + 8: para sumarlo
+C 0xc232 HL pasa a DE, y al reves
+C 0xc233 BC otra vez: columna del rectangulo
+C 0xc234 repite desde 0xC200, B vueltas: al VDP
+C 0xc236 vuelven las interrupciones, y con ellas la musica
+C 0xc237 columna del rectangulo
+C 0xc23a columna del rectangulo, a C
+C 0xc23b fila del rectangulo
+C 0xc23e fila del rectangulo, a B
+C 0xc23f columnas del rectangulo, por ocho
+C 0xc242 guarda ancho y alto que tenia la figura
+C 0xc245 HL, la direccion de la VRAM de la columna C y la fila B
+C 0xc248 HL pasa a DE: HL
+C 0xc249 donde empieza lo montado
+C 0xc24c fin de bordes_del_rectangulo
+C 0xc24d saca A y banderas, que se guardo antes de llegar aqui
+C 0xc24e fin de bordes_del_rectangulo
+C 0xc25d las figuras
+C 0xc260 B a cero: solo cuenta C
+C 0xc262 dos bytes por tipo
+C 0xc264 las figuras + BC
+C 0xc265 dos bytes por postura
+C 0xc266 dos bytes por postura
+C 0xc267 lee las figuras
+C 0xc268 HL al byte siguiente de las figuras
+C 0xc269 H, de las figuras
+C 0xc26a las figuras, a L
+C 0xc26b HL + BC
+C 0xc26c su dibujo
+C 0xc26d HL al byte siguiente, que es el que toca
+C 0xc26e D, byte alto de la direccion leida
+C 0xc26f HL pasa a DE, y al reves
+C 0xc270 E, byte bajo de la direccion leida
+C 0xc271 HL al byte siguiente, que es el que toca
+C 0xc272 D, byte alto: el bit 7: de losetas
+C 0xc273 HL al byte siguiente, para la proxima
+C 0xc274 lee el byte que toca: el bit 7: de losetas
+C 0xc275 el bit 7: de losetas
+C 0xc277 no: adelante, a 0xC286: el alto
+C 0xc279 DE al byte siguiente: el alto
+C 0xc27a quita la marca: dibujo del reves
+C 0xc27e el alto
+C 0xc27f B, el alto
+C 0xc280 DE al byte siguiente: el ancho
+C 0xc281 el ancho
+C 0xc282 C, el ancho
+C 0xc283 DE, al byte de antes
+C 0xc284 DE, al byte de antes
+C 0xc285 fin de busca_dibujo
+C 0xc286 el alto
+C 0xc287 quita el bit 7 de las figuras
+C 0xc289 B, el alto
+C 0xc28a DE al byte siguiente, que es el que toca
+C 0xc28b lee el byte que toca: C, el ancho
+C 0xc28c C, el ancho
+C 0xc28d DE, al byte de antes
+C 0xc28e guarda A en el otro juego
+C 0xc28f el bit del reves, en Z
+C 0xc290 una fila del teclado
+C 0xc293 A, con los bits de 0xFF del reves
+C 0xc295 solo la tecla que se mira
+C 0xc296 fin de mira_tecla
+C 0xc29d fila del teclado: 7
+C 0xc29f bit de la tecla: 0x10
+C 0xc2a1 fila A del teclado, teclas E
+C 0xc2ab fila del teclado: 5
+C 0xc2ad bit de la tecla: 1
+C 0xc2af fila A del teclado, teclas E
+C 0xc2b2 A a cero, para el mando
+C 0xc2b3 guarda el mando
+C 0xc2b6 el cursor y los dos mandos
+C 0xc2b8 guarda BC mientras llama a gtstck y suma_direccion
+C 0xc2b9 el cursor y los dos mandos, a A
+C 0xc2ba el cursor y los dos mandos - 1
+C 0xc2bb la palanca del mando A
+C 0xc2be la palanca esta quieta
+C 0xc2bf anade la direccion A del mando
+C 0xc2c2 BC otra vez: el mando que toca
+C 0xc2c3 el mando que toca
+C 0xc2c4 0, el cursor; 1 y 2, los mandos
+C 0xc2c5 guarda BC mientras llama a gttrig y suma_disparo
+C 0xc2c6 el disparo del mando A
+C 0xc2c9 sin pulsar
+C 0xc2ca anade el disparo
+C 0xc2cd BC otra vez: las seis teclas
+C 0xc2ce repite desde 0xC2B8, 3 vueltas: la palanca del mando A
+C 0xc2d0 las seis teclas
+C 0xc2d3 aun no hay ninguna pulsada
+C 0xc2d5 cuantas son
+C 0xc2d6 HL al byte siguiente: las teclas
+C 0xc2d7 las teclas
+C 0xc2d8 HL al byte siguiente: y su fila
+C 0xc2d9 y su fila
+C 0xc2da un bit por tecla
+C 0xc2dc guarda BC mientras llama a mira_tecla
+C 0xc2dd guarda HL mientras llama a mira_tecla
+C 0xc2de fila A del teclado, teclas E
+C 0xc2e1 HL otra vez: pulsada
+C 0xc2e2 BC otra vez: pulsada
+C 0xc2e3 si: adelante, a 0xC2E7: el mando
+C 0xc2e5 pulsada
+C 0xc2e7 repite desde 0xC2D6, B vueltas: las teclas
+C 0xc2e9 el mando
+C 0xc2ec junta mandos y teclas
+C 0xc2ed guarda el mando
+C 0xc2f0 fin de lee_mando
+C 0xc2f1 una antes de los bits de las direcciones
+C 0xc2f4 cuenta hasta la direccion
+C 0xc2f5 HL al byte siguiente: sus bits
+C 0xc2f6 repite desde 0xC2F5, B vueltas: el mando
+C 0xc2f8 el mando
+C 0xc2fb sus bits
+C 0xc2fc guarda el mando
+C 0xc2ff fin de suma_direccion
+C 0xc300 el mando
+C 0xc303 bit 4: disparo
+C 0xc305 guarda el mando
+C 0xc308 fin de suma_disparo
+C 0xc311 borde negro
+C 0xc313 guarda el color del borde
+C 0xc316 cambia los colores
+C 0xc319 el registro 1 del VDP, en la copia de la BIOS
+C 0xc31c el registro 1 del VDP, en la copia de la BIOS, con los bits de 2 puestos
+C 0xc31e guarda el registro 1 del VDP, en la copia de la BIOS
+C 0xc321 SCREEN 2
+C 0xc323 cambia de pantalla
+C 0xc326 la fila, por 256
+C 0xc327 la columna
+C 0xc328 x 8: la columna
+C 0xc329 x 8: la columna
+C 0xc32a x 8: la columna
+C 0xc32b por ocho
+C 0xc32c fin de dir_vram
+C 0xc3cc sin interrupciones mientras: el mapa de losetas, una antes
+C 0xc3cd el mapa de losetas, una antes
+C 0xc3d1 el mapa anterior, una antes
+C 0xc3d5 la primera loseta de la pantalla
+C 0xc3d8 544 losetas: 17 filas
+C 0xc3db a la loseta siguiente
+C 0xc3dc IY al byte siguiente: la loseta que hay pintada
+C 0xc3de IX al byte siguiente: la loseta que hay pintada
+C 0xc3e0 la loseta que hay pintada
+C 0xc3e3 la loseta del mapa
+C 0xc3e6 la misma: no se pinta
+C 0xc3e7 la misma: no se pinta
+C 0xc3e9 H a cero, para multiplicar solo L
+C 0xc3eb x 8: la misma: no se pinta
+C 0xc3ec x 8: la misma: no se pinta
+C 0xc3ed x 8: la misma: no se pinta
+C 0xc3ee su dibujo
+C 0xc3f1 HL + los dibujos de las losetas
+C 0xc3f2 guarda HL: el bucle lo gasta
+C 0xc3f3 la direccion de la VRAM, byte bajo
+C 0xc3f4 al VDP
+C 0xc3f6 la direccion de la VRAM, byte alto
+C 0xc3f7 solo 14 bits de direccion
+C 0xc3f9 escribir en la VRAM
+C 0xc3fb al VDP
+C 0xc3fd 8 vueltas
+C 0xc3ff un byte de dibujo
+C 0xc400 a la VRAM
+C 0xc402 HL al byte siguiente, para la proxima
+C 0xc403 repite desde 0xC3FF, 8 vueltas: un byte de dibujo
+C 0xc405 HL otra vez: 8 vueltas
+C 0xc406 8 vueltas
+C 0xc408 sus colores, 0x800 mas alla
+C 0xc409 8 vueltas + H
+C 0xc40a HL + 0x800: los colores
+C 0xc40b la direccion de la VRAM, byte bajo
+C 0xc40c al VDP
+C 0xc40e la direccion de la VRAM, byte alto
+C 0xc40f + 0x2000: la tabla de colores
+C 0xc411 solo 14 bits de direccion
+C 0xc413 bit 6: es para escribir
+C 0xc415 al VDP
+C 0xc417 lee el byte que toca: a la VRAM
+C 0xc418 a la VRAM
+C 0xc41a HL al byte siguiente, para la proxima
+C 0xc41b repite desde 0xC417, B vueltas: a la VRAM
+C 0xc41d ocho bytes por loseta
+C 0xc41f ocho bytes por loseta + la primera loseta de la pantalla
+C 0xc420 el dibujo siguiente
+C 0xc421 no: adelante, a 0xC424: queda mapa
+C 0xc423 el acarreo pasa a D
+C 0xc424 BC otra vez: queda mapa
+C 0xc425 BC, al byte de antes
+C 0xc426 queda mapa?
+C 0xc427 queda alguna?
+C 0xc428 no: atras, a 0xC3DB: a la loseta siguiente
+C 0xc42a vuelven las interrupciones, y con ellas la musica
+C 0xc42b fin de pinta_cambios
+C 0xc42c guarda HL mientras llama a vuelca
+C 0xc42d guarda DE mientras llama a vuelca
+C 0xc42e guarda BC mientras llama a vuelca
+C 0xc42f guarda A y banderas: hace falta para otra cosa
+C 0xc430 fila donde se escribe, a H
+C 0xc431 columna donde se escribe, a A
+C 0xc432 columna donde se escribe + columna donde se escribe
+C 0xc433 columna donde se escribe + columna + columna donde se escribe + columna
+C 0xc434 columna donde se escribe + + columna + columna donde se escribe + + columna
+C 0xc435 columna donde se escribe + + + columna donde se, a L
+C 0xc436 HL pasa a DE, y al reves
+C 0xc437 A y banderas otra vez: el sitio del espacio en el juego de letras
+C 0xc438 0x20?
+C 0xc43a no: adelante, a 0xC43E: que letra es
+C 0xc43c el sitio del espacio en el juego de letras
+C 0xc43e el sitio del espacio en el juego de letras - 0x30
+C 0xc440 que letra es
+C 0xc441 H a cero, para multiplicar solo L
+C 0xc443 HL x 2, y quedan 2
+C 0xc444 x 8: que letra es
+C 0xc445 x 8: que letra es
+C 0xc446 su dibujo
+C 0xc449 HL + los dibujos de las letras
+C 0xc44a cuantos bytes: 8
+C 0xc44d guarda HL mientras llama a vuelca
+C 0xc44e BC bytes de HL a la VRAM
+C 0xc451 HL otra vez, como en 0xC44D
+C 0xc452 pone el bit 5 de D
+C 0xc454 352: para sumarlo
+C 0xc457 HL + 352: para sumarlo
+C 0xc458 cuantos bytes: 8
+C 0xc45b BC bytes de HL a la VRAM
+C 0xc45e BC otra vez, como en 0xC42E
+C 0xc45f DE otra vez, como en 0xC42D
+C 0xc460 HL otra vez, como en 0xC42C
+C 0xc461 fin de pon_letra
+C 0xc46e sin interrupciones mientras: al VDP
+C 0xc46f guarda A y banderas: hace falta para otra cosa (al VDP)
+C 0xc470 direccion de la VRAM: 0, byte bajo, a A
+C 0xc471 al VDP
+C 0xc473 direccion de la VRAM: 0, byte alto, a A
+C 0xc474 solo 14 bits de direccion
+C 0xc476 bit 6: es para escribir
+C 0xc478 al VDP
+C 0xc47a A y banderas otra vez: con que se llena
+C 0xc47b tiempo muerto: el VDP no va mas deprisa
+C 0xc47c tiempo muerto: el VDP no va mas deprisa
+C 0xc47d con que se llena
+C 0xc47e otra vez el mismo byte
+C 0xc47f a la VRAM
+C 0xc481 BC, una vuelta menos
+C 0xc482 queda algo en BC?
+C 0xc483 cero si los dos bytes de BC lo son
+C 0xc484 no: atras, a 0xC47E: otra vez el mismo byte
+C 0xc486 vuelven las interrupciones, y con ellas la musica
+C 0xc487 fin de llena_vram_a
+C 0xc488 sin interrupciones mientras: al VDP
+C 0xc489 la direccion de la VRAM, byte bajo
+C 0xc48a al VDP
+C 0xc48c la direccion de la VRAM, byte alto
+C 0xc48d solo 14 bits de direccion
+C 0xc48f escribir en la VRAM
+C 0xc491 al VDP
+C 0xc493 tiempo muerto: el VDP no va mas deprisa
+C 0xc494 tiempo muerto: el VDP no va mas deprisa
+C 0xc495 lee el byte que toca: a la VRAM
+C 0xc496 a la VRAM
+C 0xc498 HL al byte siguiente, para la proxima
+C 0xc499 BC, al byte de antes
+C 0xc49a quedan bytes?
+C 0xc49b cero si no queda ninguno
+C 0xc49c no: atras, a 0xC495: a la VRAM
+C 0xc49e vuelven las interrupciones, y con ellas la musica
+C 0xc49f fin de vuelca
+C 0xc4a6 sin interrupciones mientras: la direccion, byte bajo
+C 0xc4a7 guarda A y banderas: hace falta para otra cosa (la direccion, byte bajo)
+C 0xc4a8 la direccion, byte bajo
+C 0xc4a9 al VDP
+C 0xc4ab la direccion, byte alto
+C 0xc4ac solo 14 bits de direccion
+C 0xc4ae bit 6: es para escribir
+C 0xc4b0 al VDP
+C 0xc4b2 A y banderas otra vez: a la VRAM
+C 0xc4b3 tiempo muerto: el VDP no va mas deprisa
+C 0xc4b4 tiempo muerto: el VDP no va mas deprisa
+C 0xc4b5 a la VRAM
+C 0xc4b7 vuelven las interrupciones, y con ellas la musica
+C 0xc4b8 fin de un_byte_a_vram
+C 0xc4b9 sin interrupciones mientras: la direccion, byte bajo
+C 0xc4ba la direccion, byte bajo
+C 0xc4bb al VDP
+C 0xc4bd la direccion, byte alto
+C 0xc4be solo 14 bits de direccion
+C 0xc4c0 al VDP
+C 0xc4c2 tiempo muerto: el VDP no va mas deprisa
+C 0xc4c3 tiempo muerto: el VDP no va mas deprisa
+C 0xc4c4 a la VRAM
+C 0xc4c6 vuelven las interrupciones, y con ellas la musica
+C 0xc4c7 fin de lee_vram
+C 0xc4c8 cambia de pantalla
+C 0xc4cb cambia los colores
+C 0xc4ce la palanca del mando
+C 0xc4d1 el disparo del mando
+C 0xc4dd lee una fila del teclado
+C 0xc4e0 la rutina que diga IX
+C 0xc7bd sin interrupciones mientras: borra los tres canales
+C 0xc7be guarda HL: el bucle lo gasta
+C 0xc7bf guarda DE: el bucle lo gasta
+C 0xc7c0 guarda BC: el bucle lo gasta
+C 0xc7c1 borra los tres canales
+C 0xc7c4 0, en el canal A
+C 0xc7c6 el byte siguiente: asi el ldir lo llena todo de ceros
+C 0xc7c9 75 bytes
+C 0xc7cc copia el canal A en: el canal A, una despues
+C 0xc7ce todos los tonos, sin ruido
+C 0xc7d0 guarda la mezcla del PSG: registro 7
+C 0xc7d3 BC otra vez: canal A
+C 0xc7d4 DE otra vez: canal A
+C 0xc7d5 HL otra vez: canal A
+C 0xc7d6 canal A
+C 0xc7d8 la partitura HL en el canal A
+C 0xc7db DE pasa a HL
+C 0xc7dc y ya esta en HL
+C 0xc7dd canal B
+C 0xc7df la partitura HL en el canal A
+C 0xc7e2 BC pasa a HL
+C 0xc7e3 y ya esta en HL
+C 0xc7e4 canal C
+C 0xc7e6 la partitura HL en el canal A
+C 0xc7e9 vuelven las interrupciones, y con ellas la musica
+C 0xc7ea fin de pon_musica
+C 0xc7eb A a cero, para Z si el canal A no esta sonando
+C 0xc7ec Z si el canal A no esta sonando
+C 0xc7ef si: la partitura HL en el canal A
+C 0xc7f2 el canal B
+C 0xc7f3 Z si el canal A no esta sonando
+C 0xc7f6 si: la partitura HL en el canal A
+C 0xc7f9 el canal C
+C 0xc7fa Z si el canal A no esta sonando
+C 0xc7fd si: la partitura HL en el canal A
+C 0xc800 fin de pon_efecto
+C 0xc801 C, el canal que se mira
+C 0xc802 A es cero?
+C 0xc803 si: adelante, a 0xC816: el canal A
+C 0xc805 1: el canal B
+C 0xc806 si: adelante, a 0xC80F: el canal B
+C 0xc808 el canal C
+C 0xc80b bit 7 del canal C?
+C 0xc80d A, otra vez el canal
+C 0xc80e fin de canal_libre
+C 0xc80f el canal B
+C 0xc812 bit 7 del canal B?
+C 0xc814 A, otra vez el canal
+C 0xc815 fin de canal_libre
+C 0xc816 el canal A
+C 0xc819 bit 7 del canal A?
+C 0xc81b A, otra vez el canal
+C 0xc81c fin de canal_libre
+C 0xc81d guarda IX: hace falta para otra cosa (el canal A)
+C 0xc81f guarda DE: hace falta para otra cosa (el canal A)
+C 0xc820 en que canal: 2: es cero?
+C 0xc821 no: adelante, a 0xC82C: 1: el canal B
+C 0xc823 el canal A
+C 0xc827 la pila del canal A
+C 0xc82a adelante, a 0xC83F: por donde va la partitura
+C 0xc82c 1: el canal B
+C 0xc82d no: adelante, a 0xC838: el canal C
+C 0xc82f el canal B
+C 0xc833 la pila del canal B
+C 0xc836 adelante, a 0xC83F: por donde va la partitura
+C 0xc838 el canal C
+C 0xc83c la pila del canal C
+C 0xc83f guarda por donde va la partitura
+C 0xc842 guarda la partitura, byte alto
+C 0xc845 una envolvente que no hace nada
+C 0xc848 guarda envolvente de volumen
+C 0xc84b guarda envolvente de volumen, byte alto
+C 0xc84e guarda envolvente de tono
+C 0xc851 guarda envolvente de tono, byte alto
+C 0xc854 guarda la pila del canal
+C 0xc857 guarda fondo de la pila
+C 0xc85a guarda la pila, byte alto
+C 0xc85d guarda fondo de la pila, byte alto
+C 0xc860 A a cero, para estado del canal
+C 0xc861 pone el bit 7 de A
+C 0xc863 guarda estado del canal
+C 0xc866 A a cero, para lo que queda de nota
+C 0xc867 guarda lo que queda de nota
+C 0xc86a guarda lo que queda, byte alto
+C 0xc86d DE otra vez, como en 0xC81F
+C 0xc86e IX otra vez, como en 0xC81D
+C 0xc870 fin de pon_canal
+C 0xc871 guarda IX mientras llama a paso_canal y escribe_psg
+C 0xc873 guarda IY mientras llama a paso_canal y escribe_psg
+C 0xc875 el canal A
+C 0xc879 1: el canal A
+C 0xc87b un paso de un canal
+C 0xc87e el canal B
+C 0xc882 2: el canal B
+C 0xc884 un paso de un canal
+C 0xc887 el canal C
+C 0xc88b 3: el canal C
+C 0xc88d un paso de un canal
+C 0xc890 periodos, volumenes, mezcla y ruido
+C 0xc893 IY otra vez, como en 0xC873
+C 0xc895 IX otra vez, como en 0xC871
+C 0xc897 fin de toca
+C 0xc898 el canal A
+C 0xc89c en silencio?
+C 0xc8a0 no: adelante, a 0xC8C0: el canal B
+C 0xc8a2 volumen del canal A
+C 0xc8a4 volumen que suena
+C 0xc8a7 escribe C en el registro A del PSG
+C 0xc8aa y su periodo
+C 0xc8ac periodo
+C 0xc8af el periodo, por dos
+C 0xc8b1 guarda A y banderas mientras llama a pon_psg
+C 0xc8b2 escribe C en el registro A del PSG
+C 0xc8b5 A y banderas otra vez: periodo, byte alto
+C 0xc8b6 registro del PSG: 5
+C 0xc8b8 periodo, byte alto
+C 0xc8bb y su byte alto, con lo que se lleva
+C 0xc8bd escribe C en el registro A del PSG
+C 0xc8c0 el canal B
+C 0xc8c4 en silencio?
+C 0xc8c8 no: adelante, a 0xC8E8: el canal C
+C 0xc8ca volumen del canal B
+C 0xc8cc volumen que suena
+C 0xc8cf escribe C en el registro A del PSG
+C 0xc8d2 y su periodo
+C 0xc8d4 periodo
+C 0xc8d7 el periodo, por dos
+C 0xc8d9 guarda A y banderas mientras llama a pon_psg
+C 0xc8da escribe C en el registro A del PSG
+C 0xc8dd A y banderas otra vez: periodo, byte alto
+C 0xc8de registro del PSG: 3
+C 0xc8e0 periodo, byte alto
+C 0xc8e3 y su byte alto
+C 0xc8e5 escribe C en el registro A del PSG
+C 0xc8e8 el canal C
+C 0xc8ec en silencio?
+C 0xc8f0 no: adelante, a 0xC910: la mezcla del PSG: registro 7
+C 0xc8f2 volumen del canal C
+C 0xc8f4 volumen que suena
+C 0xc8f7 escribe C en el registro A del PSG
+C 0xc8fa y su periodo
+C 0xc8fc periodo
+C 0xc8ff el periodo, por dos
+C 0xc901 guarda A y banderas mientras llama a pon_psg
+C 0xc902 escribe C en el registro A del PSG
+C 0xc905 A y banderas otra vez: periodo, byte alto
+C 0xc906 registro del PSG: 1
+C 0xc908 periodo, byte alto
+C 0xc90b y su byte alto
+C 0xc90d escribe C en el registro A del PSG
+C 0xc910 la mezcla del PSG: registro 7
+C 0xc913 la mezcla del PSG: registro 7, a C
+C 0xc914 la mezcla
+C 0xc916 escribe C en el registro A del PSG
+C 0xc919 periodo del ruido, con el bit 7 si ha cambiado
+C 0xc91c bit 7 de periodo del ruido, con el bit 7 si ha cambiado?
+C 0xc91e no ha cambiado
+C 0xc91f el ruido, si ha cambiado
+C 0xc921 guarda periodo del ruido, con el bit 7 si ha cambiado
+C 0xc924 periodo del ruido, con el bit 7 si ha cambiado, a C
+C 0xc925 registro del PSG: 6
+C 0xc927 escribe C en el registro A del PSG
+C 0xc92a fin de escribe_psg
+C 0xc92b sonando?
+C 0xc92f no: adelante, a 0xC936: que canal se esta tocando
+C 0xc931 pone la marca: en silencio
+C 0xc935 fin de paso_canal
+C 0xc936 guarda que canal se esta tocando
+C 0xc939 lo que queda de nota
+C 0xc93c lo que queda, byte alto
+C 0xc93f queda nota?
+C 0xc940 lo que queda de nota, junto con lo que queda, byte alto
+C 0xc941 si: adelante, a 0xC951: la partitura ha dicho que pare
+C 0xc943 BC, al byte de antes
+C 0xc944 guarda lo que queda de nota
+C 0xc947 guarda lo que queda, byte alto
+C 0xc94a suma al volumen el dato siguiente
+C 0xc94d lo mismo con el periodo
+C 0xc950 fin de paso_canal
+C 0xc951 la partitura ha dicho que pare
+C 0xc955 no: adelante, a 0xC95C: quita la marca: partitura acabada
+C 0xc957 ejecuta la orden siguiente de la partitura
+C 0xc95a sigue leyendo ordenes
+C 0xc95c quita la marca: partitura acabada
+C 0xc960 fin de paso_canal
+C 0xc961 envolvente de volumen acabada?
+C 0xc965 ya acabo
+C 0xc966 cuadros que faltan para el dato siguiente
+C 0xc969 cuadros que faltan para el dato siguiente: es cero?
+C 0xc96a si: adelante, a 0xC970: ritmo de la de volumen
+C 0xc96c una vuelta menos de espera
+C 0xc96f fin de envolvente_volumen
+C 0xc970 ritmo de la de volumen
+C 0xc973 vuelve a empezar la espera
+C 0xc976 por donde va la de volumen
+C 0xc979 por donde va, byte alto
+C 0xc97c 0x80: vuelta a empezar
+C 0xc97e 0x80: vuelta a empezar, contra .
+C 0xc97f no: adelante, a 0xC98B: 0x81: se queda asi
+C 0xc981 envolvente de volumen
+C 0xc984 envolvente de volumen, byte alto
+C 0xc987 0x80: vuelta a empezar, contra .
+C 0xc988 sale de envolvente_volumen si es igual
+C 0xc989 adelante, a 0xC995: lo que se suma al volumen
+C 0xc98b 0x81: se queda asi
+C 0xc98d 0x81: se queda asi, contra .
+C 0xc98e no: adelante, a 0xC995: lo que se suma al volumen
+C 0xc990 pone la marca: envolvente de volumen acabada
+C 0xc994 fin de envolvente_volumen
+C 0xc995 lo que se suma al volumen
+C 0xc996 HL al byte siguiente, para la proxima
+C 0xc997 guarda por donde va la de volumen
+C 0xc99a guarda por donde va, byte alto
+C 0xc99d volumen que suena
+C 0xc9a0 suma al volumen
+C 0xc9a1 de 0 a 15
+C 0xc9a3 guarda volumen que suena
+C 0xc9a6 fin de envolvente_volumen
+C 0xc9a7 envolvente de tono acabada?
+C 0xc9ab si: sale de envolvente_tono
+C 0xc9ac espera de la de tono
+C 0xc9af espera de la de tono: es cero?
+C 0xc9b0 si: adelante, a 0xC9B6: ritmo de la de tono
+C 0xc9b2 espera de la de tono, uno menos
+C 0xc9b5 fin de envolvente_tono
+C 0xc9b6 ritmo de la de tono
+C 0xc9b9 guarda espera de la de tono
+C 0xc9bc por donde va la de tono
+C 0xc9bf por donde va, byte alto
+C 0xc9c2 0x80: vuelta a empezar
+C 0xc9c4 0x80: vuelta a empezar, contra .
+C 0xc9c5 no: adelante, a 0xC9D1: 0x81: se queda asi
+C 0xc9c7 envolvente de tono
+C 0xc9ca envolvente de tono, byte alto
+C 0xc9cd 0x80: vuelta a empezar, contra .
+C 0xc9ce sale de envolvente_tono si es igual
+C 0xc9cf adelante, a 0xC9DB: lo que se suma al periodo
+C 0xc9d1 0x81: se queda asi
+C 0xc9d3 0x81: se queda asi, contra .
+C 0xc9d4 no: adelante, a 0xC9DB: lo que se suma al periodo
+C 0xc9d6 pone la marca: envolvente de tono acabada
+C 0xc9da fin de envolvente_tono
+C 0xc9db lo que se suma al periodo
+C 0xc9dc HL al byte siguiente, para la proxima
+C 0xc9dd guarda por donde va la de tono
+C 0xc9e0 guarda por donde va, byte alto
+C 0xc9e3 periodo
+C 0xc9e6 periodo, byte alto
+C 0xc9e9 B a cero: solo cuenta C
+C 0xc9eb con signo
+C 0xc9ed si: adelante, a 0xC9F0: suma al periodo
+C 0xc9ef B a cero: solo cuenta C - 1
+C 0xc9f0 suma al periodo
+C 0xc9f1 guarda periodo
+C 0xc9f4 guarda periodo, byte alto
+C 0xc9f7 fin de envolvente_tono
+C 0xc9f8 por donde va la partitura
+C 0xc9fb la partitura, byte alto
+C 0xc9fe la orden
+C 0xc9ff D a cero: solo cuenta E
+C 0xca01 guarda HL: hace falta para otra cosa (las rutinas de las ordenes de musica)
+C 0xca02 las rutinas de las ordenes de musica
+C 0xca05 dos bytes por orden
+C 0xca06 E, byte bajo de las rutinas de las ordenes de musica
+C 0xca07 HL al byte siguiente de las rutinas de las ordenes de musica
+C 0xca08 D, byte alto de las rutinas de las ordenes de musica
+C 0xca09 HL pasa a DE: las rutinas de las ordenes de musica
+C 0xca0a salta a donde diga HL
+C 0xca0b HL otra vez: estado del canal: 1
+C 0xca0c estado del canal: 1
+C 0xca10 volumen que suena, a cero
+C 0xca14 fin de mus_fin
+C 0xca15 saca HL, que se guardo antes de llegar aqui
+C 0xca16 HL al byte siguiente: la partitura a la que va
+C 0xca17 la partitura a la que va
+C 0xca18 HL al byte siguiente, que es el que toca
+C 0xca19 D, byte alto: por donde va la partitura
+C 0xca1a HL al byte siguiente, para la proxima
+C 0xca1b HL pasa a DE, y al reves
+C 0xca1c guarda por donde va la partitura
+C 0xca1f guarda la partitura, byte alto
+C 0xca22 guarda DE en la pila del canal
+C 0xca25 fin de mus_llama
+C 0xca26 saca HL, que se guardo antes de llegar aqui
+C 0xca27 estado del canal: 0x81
+C 0xca2b HL al byte siguiente: el periodo
+C 0xca2c el periodo
+C 0xca2d HL al byte siguiente, que es el que toca
+C 0xca2e D, byte alto: periodo
+C 0xca2f guarda periodo
+C 0xca32 guarda periodo, byte alto
+C 0xca35 HL al byte siguiente: lo que dura
+C 0xca36 lo que dura
+C 0xca37 HL al byte siguiente, que es el que toca
+C 0xca38 D, byte alto: lo que queda de nota
+C 0xca39 DE, al byte de antes
+C 0xca3a guarda lo que queda de nota
+C 0xca3d guarda lo que queda, byte alto
+C 0xca40 volumen de la nota
+C 0xca43 guarda volumen que suena
+C 0xca46 las envolventes, desde el principio
+C 0xca49 envolvente de volumen, byte alto
+C 0xca4c guarda por donde va la de volumen
+C 0xca4f guarda por donde va, byte alto
+C 0xca52 ritmo de la de volumen
+C 0xca55 la espera de volumen, desde el principio
+C 0xca58 envolvente de tono
+C 0xca5b envolvente de tono, byte alto
+C 0xca5e guarda por donde va la de tono
+C 0xca61 guarda por donde va, byte alto
+C 0xca64 ritmo de la de tono
+C 0xca67 guarda espera de la de tono
+C 0xca6a adelante, a 0xCB1F: por donde va la partitura
+C 0xca6d saca HL, que se guardo antes de llegar aqui
+C 0xca6e HL al byte siguiente, que es el que toca
+C 0xca6f lee el byte que toca: volumen de la nota
+C 0xca70 guarda volumen de la nota
+C 0xca73 adelante, a 0xCB1F: por donde va la partitura
+C 0xca76 la mezcla del PSG: registro 7
+C 0xca79 que canal es
+C 0xca7c que canal se esta tocando: 3?
+C 0xca7e no: adelante, a 0xCA85: canal B
+C 0xca80 canal C
+C 0xca82 apunta por donde va la partitura
+C 0xca85 que canal se esta tocando: 2?
+C 0xca87 no: adelante, a 0xCA8E: canal A
+C 0xca89 canal B
+C 0xca8b apunta por donde va la partitura
+C 0xca8e canal A
+C 0xca90 apunta por donde va la partitura
+C 0xca93 la mezcla del PSG: registro 7
+C 0xca96 que canal se esta tocando
+C 0xca99 que canal es
+C 0xca9b no: adelante, a 0xCAA2
+C 0xca9d quita el bit 3 de la mezcla del PSG: registro 7
+C 0xca9f apunta por donde va la partitura
+C 0xcaa2 que canal se esta tocando: 2?
+C 0xcaa4 no: adelante, a 0xCAAB
+C 0xcaa6 quita el bit 4 de la mezcla del PSG: registro 7
+C 0xcaa8 apunta por donde va la partitura
+C 0xcaab quita el bit 5 de la mezcla del PSG: registro 7
+C 0xcaad apunta por donde va la partitura
+C 0xcab0 saca HL, que se guardo antes de llegar aqui
+C 0xcab1 HL al byte siguiente, que es el que toca
+C 0xcab2 lee el byte que toca: marca que ha cambiado
+C 0xcab3 marca que ha cambiado
+C 0xcab5 guarda periodo del ruido, con el bit 7 si ha cambiado
+C 0xcab8 adelante, a 0xCB1F: por donde va la partitura
+C 0xcabb saca HL, que se guardo antes de llegar aqui
+C 0xcabc HL al byte siguiente, que es el que toca
+C 0xcabd lee el byte que toca: ritmo de la de volumen
+C 0xcabe guarda ritmo de la de volumen
+C 0xcac1 HL al byte siguiente, que es el que toca
+C 0xcac2 E, byte bajo: envolvente de volumen
+C 0xcac3 HL al byte siguiente, que es el que toca
+C 0xcac4 D, byte alto: envolvente de volumen
+C 0xcac5 guarda envolvente de volumen
+C 0xcac8 guarda envolvente de volumen, byte alto
+C 0xcacb adelante, a 0xCB1F: por donde va la partitura
+C 0xcace saca HL, que se guardo antes de llegar aqui
+C 0xcacf HL al byte siguiente, que es el que toca
+C 0xcad0 lee el byte que toca: ritmo de la de tono
+C 0xcad1 guarda ritmo de la de tono
+C 0xcad4 HL al byte siguiente, que es el que toca
+C 0xcad5 E, byte bajo: envolvente de tono
+C 0xcad6 HL al byte siguiente, que es el que toca
+C 0xcad7 D, byte alto: envolvente de tono
+C 0xcad8 guarda envolvente de tono
+C 0xcadb guarda envolvente de tono, byte alto
+C 0xcade adelante, a 0xCB1F: por donde va la partitura
+C 0xcae1 saca HL, que se guardo antes de llegar aqui
+C 0xcae2 HL al byte siguiente, que es el que toca
+C 0xcae3 E, byte bajo: por donde va la partitura
+C 0xcae4 HL al byte siguiente, que es el que toca
+C 0xcae5 D, byte alto: por donde va la partitura
+C 0xcae6 guarda por donde va la partitura
+C 0xcae9 guarda la partitura, byte alto
+C 0xcaec fin de mus_salta
+C 0xcaed saca HL, que se guardo antes de llegar aqui
+C 0xcaee la pila del canal
+C 0xcaf1 la pila, byte alto
+C 0xcaf4 fondo de la pila
+C 0xcaf7 fondo de la pila, byte alto
+C 0xcafa sin acarreo, para restar bien
+C 0xcafb HL - DE
+C 0xcafd la pila esta vacia: fin
+C 0xcaff saca DE de la pila del canal
+C 0xcb02 guarda por donde va la partitura
+C 0xcb05 guarda la partitura, byte alto
+C 0xcb08 fin de mus_vuelve
+C 0xcb09 estado del canal: 1
+C 0xcb0d volumen que suena, a cero
+C 0xcb11 fin de mus_vuelve
+C 0xcb12 saca HL, que se guardo antes de llegar aqui
+C 0xcb13 HL al byte siguiente, que es el que toca
+C 0xcb14 lee el byte que toca
+C 0xcb15 HL al byte siguiente: el valor
+C 0xcb16 el valor
+C 0xcb17 guarda HL: se saca mas adelante, en otra parte
+C 0xcb18 escribe C en el registro A del PSG
+C 0xcb1b apunta por donde va la partitura
+C 0xcb1e saca HL, que se guardo antes de llegar aqui
+C 0xcb1f HL al byte siguiente, para la proxima
+C 0xcb20 guarda por donde va la partitura
+C 0xcb23 guarda la partitura, byte alto
+C 0xcb26 fin de sigue_partitura
+C 0xcb27 la pila del canal
+C 0xcb2a la pila, byte alto
+C 0xcb2d byte bajo
+C 0xcb2e HL al byte siguiente: byte alto
+C 0xcb2f byte alto
+C 0xcb30 HL al byte siguiente, para la proxima
+C 0xcb31 guarda la pila del canal
+C 0xcb34 guarda la pila, byte alto
+C 0xcb37 fin de mete_vuelta
+C 0xcb38 la pila del canal
+C 0xcb3b la pila, byte alto
+C 0xcb3e HL, al byte de antes
+C 0xcb3f byte alto
+C 0xcb40 HL, al byte de antes
+C 0xcb41 byte bajo
+C 0xcb42 guarda la pila del canal
+C 0xcb45 guarda la pila, byte alto
+C 0xcb48 fin de saca_vuelta
+L 0x40a9 mira_s_y_pausa_1
+L 0x40d7 pausa_1
+L 0x40dc pausa_2
+L 0x40fd mueve_al_jugador_1
+L 0x4126 mueve_al_jugador_2
+L 0x413d mueve_al_jugador_3
+L 0x4159 mueve_al_jugador_4
+L 0x4175 mueve_al_jugador_5
+L 0x4189 gravedad_1
+L 0x41bc derecha_1
+L 0x41c1 derecha_2
+L 0x41d5 derecha_3
+L 0x41dc derecha_4
+L 0x420e izquierda_1
+L 0x4213 izquierda_2
+L 0x4227 izquierda_3
+L 0x422e izquierda_4
+L 0x4261 arriba_1
+L 0x4267 arriba_2
+L 0x4285 abajo_1
+L 0x42a2 dispara_1
+L 0x42ab dispara_2
+L 0x42b5 dispara_3
+L 0x42c0 dispara_4
+L 0x42e5 dispara_5
+L 0x42f4 dispara_6
+L 0x4335 mueve_lasers_1
+L 0x433f mueve_lasers_2
+L 0x434e paso_de_lasers_1
+L 0x435f paso_de_lasers_2
+L 0x4397 mueve_laser_1
+L 0x43a2 mueve_laser_2
+L 0x43a8 mueve_laser_3
+L 0x43c5 mueve_laser_4
+L 0x43cd mueve_laser_5
+L 0x43d9 mueve_laser_6
+L 0x43de mueve_laser_7
+L 0x4409 mueve_laser_8
+L 0x4414 mueve_laser_9
+L 0x441a mueve_laser_10
+L 0x4437 mueve_laser_11
+L 0x443f mueve_laser_12
+L 0x444c mueve_laser_13
+L 0x4459 borra_lasers_1
+L 0x448b borra_laser_1
+L 0x4491 borra_laser_2
+L 0x4499 borra_laser_3
+L 0x44a5 borra_laser_4
+L 0x44c7 pinta_temperatura_1
+L 0x44e6 pinta_temperatura_2
+L 0x4507 pinta_temperatura_3
+L 0x459d a_la_altura_de_la_base_1
+L 0x45bb base_a_la_derecha_1
+L 0x45ce base_a_la_derecha_2
+L 0x45d6 base_a_la_izquierda_1
+L 0x45e9 base_a_la_izquierda_2
+L 0x4675 borra_sala_1
+L 0x467f borra_sala_2
+L 0x46a0 borra_sala_3
+L 0x4702 gasta_fuerza_1
+L 0x4744 muere_1
+L 0x474c muere_2
+L 0x476d explota_la_nave_1
+L 0x4786 espera_16384_1
+L 0x4854 busca_entrada_1
+L 0x485a busca_entrada_2
+L 0x4880 se_abre_la_trampilla_1
+L 0x4893 ya_hay_trampilla_1
+L 0x48a0 ya_hay_trampilla_2
+L 0x48a7 ya_hay_trampilla_3
+L 0x4923 en_la_trampilla_1
+L 0x493e final_1
+L 0x4944 final_2
+L 0x4977 final_3
+L 0x49b2 corre_mensaje_1
+L 0x4a1b graba_demo_1
+L 0x52a3 rotulo_que_gira_1
+L 0x52ae rotulo_que_gira_2
+L 0x52bf rotulo_que_gira_3
+L 0x52f7 rotulo_que_gira_4
+L 0x5305 rotulo_que_gira_5
+L 0x533e rotulo_que_gira_6
+L 0x534c rotulo_que_gira_7
+L 0x536b rotulo_que_gira_8
+L 0x538d monta_rotulo_1
+L 0x53a0 monta_rotulo_2
+L 0x53a7 monta_rotulo_3
+L 0x53b8 monta_rotulo_4
+L 0x53b9 monta_rotulo_5
+L 0x53d0 linea_del_rotulo_1
+L 0x5431 vuelca_rotulo_1
+L 0x54ab sube_de_planta_1
+L 0x54c8 sube_de_planta_2
+L 0x54ca sube_de_planta_3
+L 0x54f0 espera_subida_1
+L 0x5508 una_vida_mas_1
+L 0x5542 sube_un_punto_1
+L 0x55ab quita_las_demas_1
+L 0x55ec suma_bcd_1
+L 0x562b una_cifra_1
+L 0x563b guarda_el_mayor_1
+L 0x5645 guarda_el_mayor_2
+L 0x5648 guarda_el_mayor_3
+L 0x5650 guarda_el_mayor_4
+L 0x57eb escribe_texto_1
+L 0x583f hay_pared_derecha_1
+L 0x584e hay_pared_derecha_2
+L 0x585f hay_pared_derecha_3
+L 0x58a7 hay_pared_izquierda_1
+L 0x58b2 hay_pared_izquierda_2
+L 0x58bd hay_pared_izquierda_3
+L 0x58ea hay_techo_1
+L 0x58f7 hay_techo_2
+L 0x58fa hay_techo_3
+L 0x5913 hay_suelo_1
+L 0x5931 columna_siguiente_1
+L 0x596f anima_una_1
+L 0x5979 anima_una_2
+L 0x597d anima_una_3
+L 0x5986 anima_una_4
+L 0x5991 anima_una_5
+L 0x59a1 anima_una_6
+L 0x59c6 azar_1
+L 0x59dd mueve_enemigo_1
+L 0x59ed mueve_enemigo_2
+L 0x5a09 multiplica_1
+L 0x5a0d multiplica_2
+L 0x5a1e divide_1
+L 0x5a34 divide_2
+L 0x5a3d divide_3
+L 0x5a54 laser_da_en_algo_1
+L 0x5a67 laser_da_en_algo_2
+L 0x5a6b laser_da_en_algo_3
+L 0x5a72 laser_da_en_algo_4
+L 0x5a7e laser_da_en_algo_5
+L 0x5ab3 laser_da_en_algo_6
+L 0x5aba laser_da_en_algo_7
+L 0x5af0 laser_da_en_algo_8
+L 0x5b18 laser_da_en_algo_9
+L 0x5b32 punta_dentro_1
+L 0x5b35 punta_dentro_2
+L 0x5b6a choca_con_alguien_1
+L 0x5b8f choca_con_alguien_2
+L 0x5bce choca_entre_ellos_1
+L 0x5be4 choca_entre_ellos_2
+L 0x5bec choca_entre_ellos_3
+L 0x5bf2 choca_entre_ellos_4
+L 0x5bff choca_entre_ellos_5
+L 0xb43b busca_hueco_1
+L 0xb441 busca_hueco_2
+L 0xb446 busca_hueco_3
+L 0xb44a busca_hueco_4
+L 0xb450 busca_hueco_5
+L 0xb4d9 monta_decorado_1
+L 0xb4fd monta_decorado_2
+L 0xb4ff monta_decorado_3
+L 0xb504 monta_decorado_4
+L 0xb510 monta_decorado_5
+L 0xb530 crea_gente_1
+L 0xb559 crea_gente_2
+L 0xb573 crea_gente_3
+L 0xb57c crea_gente_4
+L 0xb584 crea_gente_5
+L 0xb595 rutinas_sala_1
+L 0xb607 sale_por_la_derecha_1
+L 0xb63d sale_por_la_derecha_2
+L 0xb641 sale_por_la_derecha_3
+L 0xb6c7 sale_por_arriba_1
+L 0xb701 sale_por_abajo_1
+L 0xb727 ya_esta_ese_tipo_1
+L 0xb732 ya_esta_ese_tipo_2
+L 0xb737 ya_esta_ese_tipo_3
+L 0xb73c ya_esta_ese_tipo_4
+L 0xb761 pasa_por_la_izquierda_1
+L 0xb792 mueve_enemigos_1
+L 0xb7a1 mueve_enemigos_2
+L 0xb7bb g_recorrido_1
+L 0xb7d6 g_recorrido_2
+L 0xb7f5 g_al_azar_1
+L 0xb800 g_al_azar_2
+L 0xb811 g_al_azar_3
+L 0xb816 g_al_azar_4
+L 0xb825 g_al_azar_5
+L 0xb863 ha_chocado_1
+L 0xb867 ha_chocado_2
+L 0xb87d ha_chocado_3
+L 0xb87f ha_chocado_4
+L 0xb895 ha_chocado_5
+L 0xb8d8 g_persigue_1
+L 0xb8f2 g_persigue_2
+L 0xb8f6 g_persigue_3
+L 0xb90e g_persigue_4
+L 0xb91e g_persigue_5
+L 0xb922 g_persigue_6
+L 0xb937 g_persigue_7
+L 0xb93f g_persigue_8
+L 0xb988 g_suelta_bola_1
+L 0xb998 ya_hay_bola_1
+L 0xb9a8 ya_hay_bola_2
+L 0xb9ad ya_hay_bola_3
+L 0xb9d7 g_misil_1
+L 0xb9e2 g_misil_2
+L 0xb9f8 g_misil_3
+L 0xba3b apunta_canon_1
+L 0xba40 apunta_canon_2
+L 0xba45 apunta_canon_3
+L 0xba98 dispara_canon_1
+L 0xbab3 dispara_canon_2
+L 0xbaff g_bala_1
+L 0xbb6a titulo_1
+L 0xbb78 titulo_2
+L 0xbd7a inicia_pantalla_1
+L 0xbdb4 pinta_fichas_1
+L 0xbdd1 pinta_fichas_2
+L 0xbe37 pinta_trabajo_1
+L 0xbe8f pinta_trabajo_2
+L 0xbea4 pinta_trabajo_3
+L 0xbec0 esconde_nave_1
+L 0xbf0b no_ha_cambiado_1
+L 0xbf58 dibuja_figura_1
+L 0xbfb8 rectangulo_1
+L 0xbfe3 rectangulo_2
+L 0xc026 rectangulo_3
+L 0xc06b rectangulo_4
+L 0xc083 estampa_1
+L 0xc0a7 estampa_2
+L 0xc0bc linea_de_figura_1
+L 0xc0c6 linea_de_figura_2
+L 0xc0cf linea_de_figura_3
+L 0xc0d7 linea_de_figura_4
+L 0xc0f2 linea_de_figura_5
+L 0xc10f vuelca_rectangulo_1
+L 0xc120 vuelca_rectangulo_2
+L 0xc136 vuelca_rectangulo_3
+L 0xc18e bordes_del_rectangulo_1
+L 0xc1a0 bordes_del_rectangulo_2
+L 0xc1b3 bordes_del_rectangulo_3
+L 0xc1c5 bordes_del_rectangulo_4
+L 0xc200 bordes_del_rectangulo_5
+L 0xc212 bordes_del_rectangulo_6
+L 0xc225 bordes_del_rectangulo_7
+L 0xc237 bordes_del_rectangulo_8
+L 0xc24d bordes_del_rectangulo_9
+L 0xc286 busca_dibujo_1
+L 0xc2b8 lee_mando_1
+L 0xc2d6 lee_mando_2
+L 0xc2e7 lee_mando_3
+L 0xc2f5 suma_direccion_1
+L 0xc3db pinta_cambios_1
+L 0xc3ff pinta_cambios_2
+L 0xc417 pinta_cambios_3
+L 0xc41d pinta_cambios_4
+L 0xc424 pinta_cambios_5
+L 0xc43e pon_letra_1
+L 0xc47e llena_vram_a_1
+L 0xc495 vuelca_1
+L 0xc80f canal_libre_1
+L 0xc816 canal_libre_2
+L 0xc82c pon_canal_1
+L 0xc838 pon_canal_2
+L 0xc83f pon_canal_3
+L 0xc8c0 escribe_psg_1
+L 0xc8e8 escribe_psg_2
+L 0xc910 escribe_psg_3
+L 0xc936 paso_canal_1
+L 0xc951 paso_canal_2
+L 0xc95c paso_canal_3
+L 0xc970 envolvente_volumen_1
+L 0xc98b envolvente_volumen_2
+L 0xc995 envolvente_volumen_3
+L 0xc9b6 envolvente_tono_1
+L 0xc9d1 envolvente_tono_2
+L 0xc9db envolvente_tono_3
+L 0xc9f0 envolvente_tono_4
+L 0xca85 mus_sin_ruido_1
+L 0xca8e mus_sin_ruido_2
+L 0xcaa2 mus_ruido_1
+L 0xcaab mus_ruido_2
+L 0xcb09 mus_vuelve_1
+L 0xcb1f sigue_partitura_1
