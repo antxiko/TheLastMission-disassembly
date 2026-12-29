@@ -50,4 +50,4 @@ The title shows the keys to go up, sideways, fire and quit. The one to go down i
 
 - **One copy is misread.** In the TSX that goes around as the good one (v0.8.1), two bytes differ, at 0xAE94. They say how many pieces the backdrop of **room 71** has: 8 in the other copies and 136 in that one. On reaching the surface it paints rubbish. The other ten copies we looked at agree with each other, and those are the ones we work with.
 - In Italian magazines from 1988 and 1989 it appears under other names: *Seeker*, *Capsule* and *Semag*.
-- There is an MSX2 version on disk. It is a different program and is not here.
+- The MSX2 version, on disk and in 256 colours, has [its own site](https://antxiko.github.io/LastMissionMSX2-disassembly/). It is the same game, with several of these bugs fixed.

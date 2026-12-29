@@ -50,4 +50,4 @@ El título enseña las teclas para subir, ir a los lados, disparar y abandonar. 
 
 - **Hay una copia mal leída.** En la TSX que circula como buena (v0.8.1) cambian dos bytes, en 0xAE94. Son los que dicen cuántas piezas tiene el decorado de la **sala 71**: 8 en las demás copias y 136 en esa. Al llegar a la superficie pinta basura. Las otras diez copias que hemos mirado coinciden entre sí, y con esas trabajamos.
 - En revistas italianas de 1988 y 1989 sale con otros nombres: *Seeker*, *Capsule* y *Semag*.
-- Hay una versión para MSX2 en disco. Es otro programa y no está aquí.
+- La versión para MSX2, en disco y con 256 colores, tiene [su propia web](https://antxiko.github.io/LastMissionMSX2-disassembly/es/). Es el mismo juego, con varios de estos fallos arreglados.

@@ -182,7 +182,7 @@ ETIQUETA = re.compile(r"`([a-z][a-z0-9_]*)`,? \(?(0x[0-9A-F]{4})")
 
 
 def etiquetas():
-    """nombre -> direccion de cada etiqueta del listado (la de la primera instruccion de debajo)."""
+    """nombre -> direcciones de cada etiqueta (dos listados pueden llamar igual a la misma rutina) (la de la primera instruccion de debajo)."""
     filas = "\n".join(lee_texto(ASM[v]) for v in ASM).splitlines()
     out = {}
     for i, fila in enumerate(filas):
@@ -191,7 +191,7 @@ def etiquetas():
             for sig in filas[i + 1:i + 6]:
                 d = re.search(r";([0-9a-f]{4})\b", sig)
                 if d and not sig.startswith(";"):
-                    out[m.group(1)] = int(d.group(1), 16)
+                    out.setdefault(m.group(1), set()).add(int(d.group(1), 16))
                     break
     return out
 
@@ -206,7 +206,7 @@ class LasDirecciones(unittest.TestCase):
                     for nombre, dire in ETIQUETA.findall(lee_texto(os.path.join(raiz, fn))):
                         if nombre in et:
                             vistas += 1
-                            self.assertEqual(et[nombre], int(dire, 16), "%s: %s %s" % (fn, nombre, dire))
+                            self.assertIn(int(dire, 16), et[nombre], "%s: %s %s" % (fn, nombre, dire))
         self.assertGreater(vistas, 7)
 
 
